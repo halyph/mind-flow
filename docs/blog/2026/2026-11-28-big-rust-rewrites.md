@@ -13,6 +13,7 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 
 | # | Date | Rewrite | From | Result |
 | --- | --- | --- | --- | --- |
+| **2026** | | | | |
 | 1 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | 🤖 Python | 70% less CPU, 80% less memory per request |
 | 2 | 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | 🤖 Java (JVM) | Restarted after 3 months |
 | 3 | 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | 🤖 Electron / React | 4x less idle memory, ~194x faster on 10K logs |
@@ -37,6 +38,7 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 | 22 | 2026-01 | [**Yarn**: Yarn 6](#yarn-yarn-6) | TypeScript (Node.js) | Warm Next.js install 577 ms → 184 ms |
 | 23 | 2026-01 | [**WhatsApp**: media library](#whatsapp-media-library) | C++ | 160K → 90K lines |
 | 24 | 2026-01 | [**X**: For You algorithm](#x-for-you-algorithm) | Scala (JVM) | Rebuilt in Rust + Python |
+| **2025** | | | | |
 | 25 | 2025-12 | [**Microsoft**: research program](#microsoft-research-program) | 🤖 C / C++ | Goal: 1M lines per engineer-month |
 | 26 | 2025-10 | [**Vercel**: Next.js 16 / Turbopack](#vercel-nextjs-16--turbopack) | Webpack (JS) | 2–5x faster builds, up to 10x Fast Refresh |
 | 27 | 2025-10 | [**Canonical**: Ubuntu sudo and coreutils](#canonical-ubuntu-sudo-and-coreutils) | C | Default in Ubuntu 25.10 |
