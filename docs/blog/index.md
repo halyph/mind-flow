@@ -9,8 +9,9 @@ hide:
 
 <div class="note inline end"> <p><img alt="assets/logo.png" src="../assets/images/logo.png"></p> </div>
 
-## 2026 · 16
+## 2026 · 17
 
+- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](2026/2026-11-29-leaving-the-jvm.md)
 - 2026-11-28 - [Big Rust Rewrites, 2025–2026](2026/2026-11-28-big-rust-rewrites.md)
 - 2026-11-27 - [Go Parallel Builds: 14 Binaries, One go build](2026/2026-11-27-go-parallel-builds.md)
 - 2026-06-29 - [devbox: Personal Makefile Extensions Without Team Conflicts](2026/2026-06-29-devbox-personal-makefile-extensions.md)
