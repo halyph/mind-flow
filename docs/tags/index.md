@@ -2,13 +2,13 @@
 
 Browse blog posts by tag.
 
-**📊 186 posts • 84 tags**
+**📊 186 posts • 85 tags**
 
 **Top Tags**: [java (50)](#java) • [python (24)](#python) • [ruby (24)](#ruby) • [scala (21)](#scala) • [golang (17)](#golang) • [conference (14)](#conference) • [thoughts (14)](#thoughts)
 
 
 <div style="text-align: center;">
-  <object data="./cloud.svg" type="image/svg+xml" width="596" height="540" aria-label="Word Cloud">
+  <object data="./cloud.svg" type="image/svg+xml" width="596" height="529" aria-label="Word Cloud">
     <img src="./cloud.svg" width="596" alt="Word Cloud">
   </object>
 </div>
@@ -624,6 +624,12 @@ Browse blog posts by tag.
 - 2016-11-28 - [Reserved Words of Programming languages](../blog/2016/2016-11-28-prog-lang-reserved-words.md)
 - 2016-05-14 - [The state of Groovy and other JVM Languages](../blog/2016/2016-05-14-the-state-of-groovy-and-other-jvm-languages.md)
 - 2015-02-02 - [Scripting in Scala](../blog/2015/2015-02-02-scripting-in-scala.md)
+
+<a id="snapshot"></a>
+## snapshot (2) [↑](#tags)
+
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
+- 2026-11-28 - [Big Rust Rewrites, 2025–2026](../blog/2026/2026-11-28-big-rust-rewrites.md)
 
 <a id="spring"></a>
 ## spring (4) [↑](#tags)

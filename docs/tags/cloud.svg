@@ -1,4 +1,4 @@
-<svg width="596" height="540" viewBox="0 0 596 540"
+<svg width="596" height="529" viewBox="0 0 596 529"
      xmlns="http://www.w3.org/2000/svg">
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer; }
@@ -197,148 +197,152 @@
     <text x="230.39232977071538" y="311.0776153181877" font-size="12" fill="#F59E0B">r</text>
   </a>
 
+  <a href="./#snapshot" target="_parent">
+    <text x="162.62180031727019" y="111.55854667262413" font-size="12" fill="#EC4899">snapshot</text>
+  </a>
+
   <a href="./#techradar" target="_parent">
-    <text x="159.02180031727022" y="111.55854667262413" font-size="12" fill="#EC4899">techradar</text>
+    <text x="414.5420913688199" y="143.07771156269354" font-size="12" fill="#6366F1">techradar</text>
   </a>
 
   <a href="./#terminal" target="_parent">
-    <text x="418.14209136881993" y="143.07771156269354" font-size="12" fill="#6366F1">terminal</text>
+    <text x="282.1390118903652" y="460.32817441156084" font-size="12" fill="#007396">terminal</text>
   </a>
 
   <a href="./#textmate" target="_parent">
-    <text x="282.1390118903652" y="460.32817441156084" font-size="12" fill="#007396">textmate</text>
+    <text x="467.0983352635575" y="311.73221417548746" font-size="12" fill="#3776AB">textmate</text>
   </a>
 
   <a href="./#akka" target="_parent">
-    <text x="194.6178489852614" y="426.54915945261865" font-size="12" fill="#3776AB">akka</text>
+    <text x="194.6178489852614" y="426.54915945261865" font-size="12" fill="#CC342D">akka</text>
   </a>
 
   <a href="./#algorithm" target="_parent">
-    <text x="463.49833526355746" y="311.73221417548746" font-size="12" fill="#CC342D">algorithm</text>
+    <text x="101.17243515077374" y="150.18226232512995" font-size="12" fill="#DC322F">algorithm</text>
   </a>
 
   <a href="./#algorithms" target="_parent">
-    <text x="67.81591779742902" y="200.14661458851248" font-size="12" fill="#DC322F">algorithms</text>
+    <text x="67.81591779742902" y="200.14661458851248" font-size="12" fill="#8B5CF6">algorithms</text>
   </a>
 
   <a href="./#ant" target="_parent">
-    <text x="444.862886636996" y="367.3073287570551" font-size="12" fill="#8B5CF6">ant</text>
+    <text x="444.862886636996" y="367.3073287570551" font-size="12" fill="#10B981">ant</text>
   </a>
 
   <a href="./#api" target="_parent">
-    <text x="103.40281077009507" y="274.2943571228137" font-size="12" fill="#10B981">api</text>
+    <text x="103.40281077009507" y="274.2943571228137" font-size="12" fill="#00ADD8">api</text>
   </a>
 
   <a href="./#c" target="_parent">
-    <text x="236.48949046553162" y="91.41571737281582" font-size="12" fill="#00ADD8">c</text>
+    <text x="236.48949046553162" y="91.41571737281582" font-size="12" fill="#F59E0B">c</text>
   </a>
 
   <a href="./#cheatsheet" target="_parent">
-    <text x="430.07977547495295" y="395.5150876065374" font-size="12" fill="#F59E0B">cheatsheet</text>
+    <text x="430.07977547495295" y="395.5150876065374" font-size="12" fill="#EC4899">cheatsheet</text>
   </a>
 
   <a href="./#computation" target="_parent">
-    <text x="152.1572180774356" y="81.36048389461591" font-size="12" fill="#EC4899">computation</text>
+    <text x="152.1572180774356" y="81.36048389461591" font-size="12" fill="#6366F1">computation</text>
   </a>
 
   <a href="./#cygwin" target="_parent">
-    <text x="119.39372456728768" y="378.72873566449664" font-size="12" fill="#6366F1">cygwin</text>
+    <text x="119.39372456728768" y="378.72873566449664" font-size="12" fill="#007396">cygwin</text>
   </a>
 
   <a href="./#data-structure" target="_parent">
-    <text x="242.49255568371" y="50.8" font-size="12" fill="#007396">data structure</text>
+    <text x="242.49255568371" y="50.8" font-size="12" fill="#3776AB">data structure</text>
   </a>
 
   <a href="./#database" target="_parent">
-    <text x="104.77243515077373" y="150.18226232512995" font-size="12" fill="#3776AB">database</text>
+    <text x="354.3896284221981" y="458.77816953395387" font-size="12" fill="#CC342D">database</text>
   </a>
 
   <a href="./#devex" target="_parent">
-    <text x="476.4202095398872" y="212.78526717120644" font-size="12" fill="#CC342D">devex</text>
+    <text x="476.4202095398872" y="212.78526717120644" font-size="12" fill="#DC322F">devex</text>
   </a>
 
   <a href="./#diagram" target="_parent">
-    <text x="394.91580741884917" y="432.4060807774842" font-size="12" fill="#DC322F">diagram</text>
+    <text x="394.91580741884917" y="432.4060807774842" font-size="12" fill="#8B5CF6">diagram</text>
   </a>
 
   <a href="./#docker" target="_parent">
-    <text x="76.013976347131" y="302.65781486987845" font-size="12" fill="#8B5CF6">docker</text>
+    <text x="76.013976347131" y="302.65781486987845" font-size="12" fill="#10B981">docker</text>
   </a>
 
   <a href="./#gnu" target="_parent">
-    <text x="356.0740295592986" y="454.37024487460485" font-size="12" fill="#10B981">gnu</text>
+    <text x="165.58386931593645" y="422.73998351559993" font-size="12" fill="#00ADD8">gnu</text>
   </a>
 
   <a href="./#grafana" target="_parent">
-    <text x="489.7955155622934" y="240.62874677101092" font-size="12" fill="#00ADD8">grafana</text>
+    <text x="489.7955155622934" y="240.62874677101092" font-size="12" fill="#F59E0B">grafana</text>
   </a>
 
   <a href="./#kubernetes" target="_parent">
-    <text x="197.57833156388364" y="469.9566295663961" font-size="12" fill="#F59E0B">kubernetes</text>
+    <text x="197.57833156388364" y="469.9566295663961" font-size="12" fill="#EC4899">kubernetes</text>
   </a>
 
   <a href="./#markdown" target="_parent">
-    <text x="471.787508375456" y="346.0883694930521" font-size="12" fill="#EC4899">markdown</text>
+    <text x="471.787508375456" y="346.0883694930521" font-size="12" fill="#6366F1">markdown</text>
   </a>
 
   <a href="./#mingw" target="_parent">
-    <text x="81.7785556432338" y="244.65612616984794" font-size="12" fill="#6366F1">mingw</text>
+    <text x="81.7785556432338" y="244.65612616984794" font-size="12" fill="#007396">mingw</text>
   </a>
 
   <a href="./#mkdocs" target="_parent">
-    <text x="421.47539460636926" y="110.23546824720889" font-size="12" fill="#007396">mkdocs</text>
+    <text x="421.47539460636926" y="110.23546824720889" font-size="12" fill="#3776AB">mkdocs</text>
   </a>
 
   <a href="./#monitoring" target="_parent">
-    <text x="484.24075727535376" y="287.68187762602787" font-size="12" fill="#3776AB">monitoring</text>
+    <text x="484.24075727535376" y="287.68187762602787" font-size="12" fill="#CC342D">monitoring</text>
   </a>
 
   <a href="./#node.js" target="_parent">
-    <text x="117.81641637655918" y="412.5447356025937" font-size="12" fill="#CC342D">node.js</text>
+    <text x="479.0693219098821" y="180.05870606217013" font-size="12" fill="#DC322F">node.js</text>
   </a>
 
   <a href="./#objective-c" target="_parent">
-    <text x="317.23317393818246" y="483.4989435997473" font-size="12" fill="#DC322F">objective-c</text>
+    <text x="317.23317393818246" y="483.4989435997473" font-size="12" fill="#8B5CF6">objective-c</text>
   </a>
 
   <a href="./#observability" target="_parent">
-    <text x="40.0" y="174.06047449992104" font-size="12" fill="#8B5CF6">observability</text>
+    <text x="40.0" y="174.06047449992104" font-size="12" fill="#10B981">observability</text>
   </a>
 
   <a href="./#ocaml" target="_parent">
-    <text x="486.26932190988214" y="180.05870606217013" font-size="12" fill="#10B981">ocaml</text>
+    <text x="275.5603650295063" y="485.48845975507965" font-size="12" fill="#00ADD8">ocaml</text>
   </a>
 
   <a href="./#opencv" target="_parent">
-    <text x="63.9834943240337" y="335.52270768639806" font-size="12" fill="#00ADD8">opencv</text>
+    <text x="63.9834943240337" y="335.52270768639806" font-size="12" fill="#F59E0B">opencv</text>
   </a>
 
   <a href="./#otel" target="_parent">
-    <text x="385.9612523671324" y="461.81830374247915" font-size="12" fill="#F59E0B">otel</text>
+    <text x="128.61641637655916" y="412.5447356025937" font-size="12" fill="#EC4899">otel</text>
   </a>
 
   <a href="./#podcast" target="_parent">
-    <text x="52.28896234583755" y="223.27171614605294" font-size="12" fill="#EC4899">podcast</text>
+    <text x="52.28896234583755" y="223.27171614605294" font-size="12" fill="#6366F1">podcast</text>
   </a>
 
   <a href="./#postgresql" target="_parent">
-    <text x="396.8391300546558" y="76.54074442199148" font-size="12" fill="#6366F1">postgresql</text>
+    <text x="396.8391300546558" y="76.54074442199148" font-size="12" fill="#007396">postgresql</text>
   </a>
 
   <a href="./#prometheus" target="_parent">
-    <text x="221.7110510808883" y="496.67544691522306" font-size="12" fill="#007396">prometheus</text>
+    <text x="115.42372283487151" y="447.5986071164852" font-size="12" fill="#3776AB">prometheus</text>
   </a>
 
   <a href="./#til" target="_parent">
-    <text x="130.69359825689693" y="116.03687525393359" font-size="12" fill="#3776AB">til</text>
+    <text x="130.69359825689693" y="116.03687525393359" font-size="12" fill="#CC342D">til</text>
   </a>
 
   <a href="./#uml" target="_parent">
-    <text x="68.26391075044822" y="272.21749332274055" font-size="12" fill="#CC342D">uml</text>
+    <text x="68.26391075044822" y="272.21749332274055" font-size="12" fill="#DC322F">uml</text>
   </a>
 
   <a href="./#zsh" target="_parent">
-    <text x="203.88210329851898" y="53.006911809342924" font-size="12" fill="#DC322F">zsh</text>
+    <text x="203.88210329851898" y="53.006911809342924" font-size="12" fill="#8B5CF6">zsh</text>
   </a>
 
 </svg>
