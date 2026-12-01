@@ -1,27 +1,59 @@
 # Leaving the JVM: Public Migrations (2023–2026)
-<!-- tags: rust, golang, cpp, jvm, java, scala, kotlin -->
+<!-- tags: rust, golang, cpp, jvm, java, scala, kotlin, snapshot -->
 
-![thumbnail](2026-11-29-leaving-the-jvm/pic0.png)
+![thumbnail](2026-11-30-leaving-the-jvm/pic0.png)
 
 Public migrations from the JVM to non-JVM languages (Rust, Go, C++, ...), newest first.
 
-**Scope:** production rewrites, ports, or infrastructure replacements of a JVM workload (Java, Kotlin, Scala, Spark, Presto, Flink, Kafka, Cassandra, Elasticsearch) in a non-JVM language. Each entry has a primary public source.
+**Scope:** production rewrites, ports, or replacements of a JVM workload in a non-JVM language, each with a primary public source.
 
-**Related:** [Big Rust Rewrites, 2025–2026](2026-11-28-big-rust-rewrites.md) — Rust rewrites from any language. Confluent and LambdaWorks appear in both.
+**Related:** [Big Rust Rewrites, 2025–2026](2026-11-28-big-rust-rewrites.md) — Rust rewrites from any language; shares the JVM → Rust entries.
+
+## My read (Nov 2026)
+
+Interpretation, not data. Small, success-biased sample.
+
+- **Why teams leave:**
+  - Tail latency without GC tuning (Agoda, Momento, TypeDB).
+  - Throughput ceiling despite years of JVM tuning (Aurora DSQL).
+  - Memory and startup cost in the cloud (LambdaWorks, Locust, Datadog, croit, Playmat).
+  - Stateful JVM data infra replaced by stateless engines on object storage (Goldsky (WarpStream), Robinhood, Eternal, Radar, Kalvad, Red Hat).
+  - JVM query engines keep the coordinator, swap execution for native code (Meta, Uber, Comet).
+- **Target languages:**
+  - **Rust:** data planes, query/storage engines, static analyzers, shared FFI cores. No GC; CPU/memory drive unit cost.
+  - **Go:** Kubernetes operators, management backends, streaming/logging infra. Fast builds and ecosystem fit beat raw CPU.
+  - **C++:** native query engines (Velox) and drop-in database replacements (ScyllaDB, ClickHouse). Mostly product-led; Meta's Prestissimo is the exception.
+- **Run old and new side by side:**
+  - Shadow traffic and response diffing (Agoda, Playmat, Uber Velox, Meta).
+  - Dual-writing streams (Eternal, Robinhood).
+  - Upstream test suites (Comet: 24,000+ Spark tests).
+  - Parallel runs, incremental cutover (croit, Goldsky).
+- **AI moves the bottleneck from typing to design:**
+  - Every AI-credited port here targets Rust. None found for C++ or other languages.
+  - Agoda shipped Rust with no prior Rust experience, using Copilot.
+  - LambdaWorks automated repeated ports with agent workflows.
+  - Confluent restarted after 3 months of AI translation; FFI, signals, and error handling took 6 designs.
+- **Day-one costs:**
+  - Trendyol's first Go consumer had under a third of Scala's throughput until tuned.
+  - croit's Go code is ~133% larger than the Kotlin code.
+  - Locust's v1↔v2 CRD conversion webhooks took longer than the rewrite.
+  - Robinhood traded 0.2s → 0.45s logging latency for 45% lower cost.
+  - Momento's first Rust version did not cut latency by itself.
 
 ## About this snapshot
 
-- **As of:** 29 Nov 2026.
+- **As of:** 30 Nov 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new code?
   - **Rewrite** — the team did. Includes in-house engines replacing JVM infra (Radar HorizonDB, Goldsky Streamling).
-  - **Replace** — someone else; the team adopted an existing non-JVM product and did the migration (Kafka → WarpStream, Elasticsearch → Quickwit/ClickHouse, Spark → Comet/Gluten, Cassandra → ScyllaDB).
+  - **Replace** — the team adopted an existing non-JVM product (WarpStream, Quickwit, ClickHouse, Comet, Gluten, ScyllaDB).
   - Same engine can be either: Meta built Prestissimo (Rewrite), Uber adopted Velox (Replace).
 - **AI:** 🤖 / **Yes** = source credits AI tooling. **Not reported** = source is silent.
 - **Out of scope:**
   - Same code, different runtime or build: GraalVM Native Image (AOT-compiled, no JVM at runtime), CRaC, Leyden AOT.
   - Moves between JVM languages (Java → Kotlin, Scala → Java).
+  - Android apps (Kotlin on ART, not a JVM).
   - Migrations to the JVM.
 - **Bias:**
   - Wins get blogged, failures and reversals don't.
@@ -41,62 +73,33 @@ Public migrations from the JVM to non-JVM languages (Rust, Go, C++, ...), newest
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026 | | | | | | |
 | 1 | 2026 | [Meta: Presto Workers (Prestissimo)](#meta-presto-workers-prestissimo) | Rewrite | Presto (Java workers) | C++ | Java workers retired Dec 2025; ~2–5x lower latency, less hardware |
-| 2 | Nov 2026 | [Confluent: Non-Java Kafka Clients](#confluent-non-java-kafka-clients) | Rewrite | Java | Rust 🤖 | v1 crate shipped; restarted after 3 months of AI translation, 6 designs for timeouts/signals |
-| 3 | Nov 2026 | [Playmat: Rules Engine & Server](#playmat-rules-engine--server) | Rewrite | Java | Rust 🤖 | In progress; targets 200–350 MB idle JVM resident memory (RSS) and 8–12 CPU-s per AI game |
-| 4 | Nov 2026 | [Uber: Presto on Velox](#uber-presto-on-velox) | Replace | Presto (Java workers) | C++ | ~90% of eligible Presto traffic; 3.06x less CPU, 2.4x faster (shadow test) |
-| 5 | Nov 2026 | [Uber: Spark on Gluten](#uber-spark-on-gluten) | Replace | Apache Spark (JVM) | C++ | ~3.5x faster, 3.4x less CPU on migrated jobs |
-| 6 | Oct 2026 | [LambdaWorks: Microservices Platform](#lambdaworks-microservices-platform) | Rewrite | JVM microservices | Rust 🤖 | ~70% lower server costs, 85.7% less memory |
-| 7 | Sep 2026 | [croit: Ceph Management Backend](#croit-ceph-management-backend) | Rewrite | Kotlin | Go | ~300 → ~90 MiB footprint, image -19%, dev iteration up to 30% faster |
-| 8 | Aug 2026 | [Eternal: Logging & Benchmarking Pipelines](#eternal-logging--benchmarking-pipelines) | Replace | Apache Kafka (JVM) | Go | 60% cheaper than self-hosted Kafka, 80% than managed; cluster creation 30 min → seconds |
-| 9 | Aug 2026 | [Apache DataFusion Comet: Spark Accelerator](#apache-datafusion-comet-spark-accelerator) | Replace | Apache Spark (JVM) | Rust | 1.0 GA; TPC-DS 3TB speedups, no user code changes |
-| 10 | Jun 2026 | [Goldsky: Turbo Streaming Pipelines](#goldsky-turbo-streaming-pipelines) | Rewrite | Apache Flink (JVM) | Rust | >30x less compute (>10 → 0.3 cores); <5s restarts; Flink retired Aug 2026 |
-| 11 | Feb 2026 | [Locust K8s Operator: v2.0 Controller](#locust-k8s-operator-v20-controller) | Rewrite | Java | Go | Startup ~60s → <1s, idle memory 256 → 64 MB, image 128 → 30–34 MB |
-| 12 | Jan 2026 | [X: "For You" Recommendation Algorithm](#x-for-you-recommendation-algorithm) | Rewrite | Scala | Rust + Python | Rebuild open-sourced, replaces 2023 Scala codebase |
-| 13 | Jan 2026 | [TypeDB: 3.0 Core Database Engine](#typedb-30-core-database-engine) | Rewrite | Java | Rust | No GC pauses, no RocksDB JNI copies; shipped in 3.0 |
+| 2 | 2026-11 | [Confluent: Non-Java Kafka Clients](#confluent-non-java-kafka-clients) | Rewrite | Java | Rust 🤖 | v1 crate shipped; restarted after 3 months of AI translation, 6 designs for timeouts/signals |
+| 3 | 2026-11 | [Playmat: Rules Engine & Server](#playmat-rules-engine--server) | Rewrite | Java | Rust 🤖 | In progress; idle 200–350 MB RSS (Java) → 10–30 MB target (Rust); 8–12 CPU-s per AI game |
+| 4 | 2026-11 | [Uber: Presto on Velox](#uber-presto-on-velox) | Replace | Presto (Java workers) | C++ | ~90% of eligible Presto traffic; 3.06x less CPU, 2.4x faster (shadow test) |
+| 5 | 2026-11 | [Uber: Spark on Gluten](#uber-spark-on-gluten) | Replace | Apache Spark (JVM) | C++ | ~3.5x faster, 3.4x less CPU on migrated jobs |
+| 6 | 2026-10 | [LambdaWorks: Microservices Platform](#lambdaworks-microservices-platform) | Rewrite | JVM microservices | Rust 🤖 | ~70% lower server costs, 85.7% less memory |
+| 7 | 2026-09 | [croit: Ceph Management Backend](#croit-ceph-management-backend) | Rewrite | Kotlin | Go | ~300 → ~90 MiB footprint, image -19%, dev iteration up to 30% faster |
+| 8 | 2026-08 | [Eternal: Logging & Benchmarking Pipelines](#eternal-logging--benchmarking-pipelines) | Replace | Apache Kafka (JVM) | Go | 60% cheaper than self-hosted Kafka, 80% than managed; cluster creation 30 min → seconds |
+| 9 | 2026-08 | [Apache DataFusion Comet: Spark Accelerator](#apache-datafusion-comet-spark-accelerator) | Replace | Apache Spark (JVM) | Rust | 1.0 GA; TPC-DS 3TB speedups, no user code changes |
+| 10 | 2026-06 | [Goldsky: Turbo Streaming Pipelines](#goldsky-turbo-streaming-pipelines) | Rewrite | Apache Flink (JVM) | Rust | >30x less compute (>10 → 0.3 cores); <5s restarts; Flink retired Aug 2026 |
+| 11 | 2026-02 | [Locust K8s Operator: v2.0 Controller](#locust-k8s-operator-v20-controller) | Rewrite | Java | Go | Startup ~60s → <1s, idle memory 256 → 64 MB, image 128 → 30–34 MB |
+| 12 | 2026-01 | [X: "For You" Recommendation Algorithm](#x-for-you-recommendation-algorithm) | Rewrite | Scala | Rust + Python | Rebuild open-sourced, replaces 2023 Scala codebase; repo still ~24% Scala (Aug 2026) |
+| 13 | 2026-01 | [TypeDB: 3.0 Core Database Engine](#typedb-30-core-database-engine) | Rewrite | Java | Rust | No GC pauses, no RocksDB JNI copies; shipped in 3.0 |
 | 2025 |  |  | |  |  | |
-| 14 | Dec 2025 | [Robinhood: Logging Streaming Pipeline](#robinhood-logging-streaming-pipeline) | Replace | Apache Kafka (JVM) | Go | 45% lower cost (-36% compute, -13% storage, no inter-AZ fees) |
-| 15 | Oct 2025 | [Momento: Data Plane & Control Plane](#momento-data-plane--control-plane) | Rewrite | Kotlin | Rust | Predictable tail latency; zero-downtime cutover |
-| 16 | Oct 2025 | [Agoda: Feature Store Serving](#agoda-feature-store-serving) | Rewrite | Scala | Rust 🤖 | 5x traffic at ~15% of baseline memory; Scala would cost ~6.3x more compute |
-| 17 | Aug 2025 | [Goldsky: Blockchain Event Backbone](#goldsky-blockchain-event-backbone) | Replace | Apache Kafka (JVM) | Go | >10x cheaper; 100 PiB, hundreds of thousands of partitions |
-| 18 | Aug 2025 | [Radar: HorizonDB Geocoding Engine](#radar-horizondb-geocoding-engine) | Rewrite | Elasticsearch (JVM) + MongoDB | Rust | 1,000 QPS/core, <1 ms reverse geocoding; saves high five figures/month |
-| 19 | Jun 2025 | [Open edX (Tutor): Courseware Search](#open-edx-tutor-courseware-search) | Replace | Elasticsearch (JVM) | Rust | Meilisearch default in Tutor v20; no JVM memory or licensing issues |
-| 20 | May 2025 | [AWS: Aurora DSQL Database](#aws-aurora-dsql-database) | Rewrite | Kotlin | Rust | 2–3k → 30k TPS (prototype); data and control planes 100% Rust |
-| 21 | Apr 2025 | [Statsig: Server-Side SDK Core](#statsig-server-side-sdk-core) | Rewrite | Java (+ 3 languages) | Rust | Up to 5x faster evaluation; later -85% memory |
-| 22 | Mar 2025 | [Freshworks: Audit Log Storage](#freshworks-audit-log-storage) | Replace | Cassandra (JVM) | C++ | Fewer machines, lower cost, simpler operations |
+| 14 | 2025-12 | [Robinhood: Logging Streaming Pipeline](#robinhood-logging-streaming-pipeline) | Replace | Apache Kafka (JVM) | Go | 45% lower cost (-36% compute, -13% storage, no inter-AZ fees) |
+| 15 | 2025-10 | [Momento: Data Plane & Control Plane](#momento-data-plane--control-plane) | Rewrite | Kotlin | Rust | Zero-downtime cutover over ~3 years; first Rust version did not cut latency by itself |
+| 16 | 2025-10 | [Agoda: Feature Store Serving](#agoda-feature-store-serving) | Rewrite | Scala | Rust 🤖 | 5x traffic at ~15% of baseline memory; Scala would cost ~6.3x more compute |
+| 17 | 2025-08 | [Goldsky: Blockchain Event Backbone](#goldsky-blockchain-event-backbone) | Replace | Apache Kafka (JVM) | Go | >10x cheaper; 100 PiB, hundreds of thousands of partitions |
+| 18 | 2025-08 | [Radar: HorizonDB Geocoding Engine](#radar-horizondb-geocoding-engine) | Rewrite | Elasticsearch (JVM) + MongoDB | Rust | 1,000 QPS/core, <1 ms reverse geocoding; saves high five figures/month |
+| 19 | 2025-06 | [Open edX (Tutor): Courseware Search](#open-edx-tutor-courseware-search) | Replace | Elasticsearch (JVM) | Rust | Meilisearch default in Tutor v20; no JVM memory or licensing issues |
+| 20 | 2025-05 | [AWS: Aurora DSQL Database](#aws-aurora-dsql-database) | Rewrite | Kotlin | Rust | 2–3k → 30k TPS (prototype); data and control planes 100% Rust |
+| 21 | 2025-04 | [Statsig: Server-Side SDK Core](#statsig-server-side-sdk-core) | Rewrite | Java (+ 4 languages) | Rust | Up to 5x faster evaluation; later -85% memory |
+| 22 | 2025-03 | [Freshworks: Audit Log Storage](#freshworks-audit-log-storage) | Replace | Cassandra (JVM) | C++ | Fewer machines, lower cost, simpler operations |
 | 23 | 2024 | [Red Hat: OpenShift Logging 6.0](#red-hat-openshift-logging-60) | Replace | Elasticsearch (JVM) | Go + Rust | Managed Elasticsearch/Kibana removed; LokiStack (Go) + Vector (Rust) |
 | 24 | 2024 | [Kalvad: Multi-Cloud Log Management](#kalvad-multi-cloud-log-management) | Replace | Elasticsearch (JVM) | Rust | 80% lower infra cost (est.); 100 TB of logs |
-| 25 | May 2024 | [Datadog: Static Code Analyzer](#datadog-static-code-analyzer) | Rewrite | Java (GraalVM) | Rust | 3x faster, 10x less memory; migrated in 1 month |
-| 26 | Apr 2024 | [Didi: Log Storage](#didi-log-storage) | Replace | Elasticsearch (JVM) | C++ | ~4x faster queries, -30% machine cost; 40 GB/s peak writes |
-| 27 | Apr 2023 | [Trendyol Tech: Perses Kafka Consumer](#trendyol-tech-perses-kafka-consumer) | Rewrite | Scala (Akka) | Go | ~50% less memory, ~80% better CPU efficiency, ~20% more throughput (after tuning) |
-
-## My read (Nov 2026)
-
-Interpretation, not data. Small, success-biased sample.
-
-- **Why teams leave:**
-  - Tail latency without GC tuning (Agoda, Momento, TypeDB, Aurora DSQL).
-  - Memory and startup cost in the cloud (LambdaWorks, Locust, Datadog).
-  - Stateful JVM data infra replaced by stateless engines on object storage (Goldsky, Robinhood, Eternal, Radar, Kalvad, Red Hat).
-  - JVM query engines keep the coordinator, swap execution for native code (Meta, Uber, Comet).
-- **Target languages:**
-  - **Rust:** data planes, query/storage engines, static analyzers, shared FFI cores. No GC; CPU/memory drive unit cost.
-  - **Go:** Kubernetes operators, management backends, streaming/logging infra. Fast builds and ecosystem fit beat raw CPU.
-  - **C++:** native query engines (Velox) and drop-in database replacements (ScyllaDB, ClickHouse). Product-led, not team rewrites.
-- **Run old and new side by side:**
-  - Shadow traffic and response diffing (Agoda, Playmat, Uber Velox, Meta).
-  - Dual-writing streams (Eternal, Robinhood).
-  - Upstream test suites (Comet: 24,000+ Spark tests).
-  - Parallel runs, incremental cutover (croit, Goldsky).
-- **AI moves the bottleneck from typing to design:**
-  - Every AI-credited port here targets Rust. None found for C++ or other languages.
-  - Agoda shipped Rust with no prior Rust experience, using Copilot.
-  - LambdaWorks automated repeated ports with agent workflows.
-  - Confluent restarted after 3 months of AI translation; FFI, signals, and error handling took 6 designs.
-- **Day-one costs:**
-  - Trendyol's first Go consumer had under a third of Scala's throughput until tuned.
-  - croit's Go code is ~133% larger than the Kotlin code.
-  - Locust's v1↔v2 CRD conversion webhooks took longer than the rewrite.
-  - Robinhood traded 0.2s → 0.45s logging latency for 45% lower cost.
+| 25 | 2024-05 | [Datadog: Static Code Analyzer](#datadog-static-code-analyzer) | Rewrite | Java (GraalVM) | Rust | 3x faster, 10x less memory; migrated in 1 month |
+| 26 | 2024-04 | [Didi: Log Storage](#didi-log-storage) | Replace | Elasticsearch (JVM) | C++ | ~4x faster queries, -30% machine cost; 40 GB/s peak writes |
+| 27 | 2023-04 | [Trendyol Tech: Perses Kafka Consumer](#trendyol-tech-perses-kafka-consumer) | Rewrite | Scala (Akka) | Go | ~50% less memory, ~80% better CPU efficiency, ~20% more throughput (after tuning) |
 
 ## Migrations
 
@@ -120,6 +123,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Status:** Shipped (`confluent-kafka` v1 on crates.io)
 - **What:** Rust Kafka client (producer, consumer, admin) mirroring the Java client's API and config. Shared core for non-Java clients, Python first.
 - **Why:** One memory-safe core instead of duplicated clients and C-library wrappers.
+- **Note:** The Java client stays. The Rust core replaces the non-Java clients, not a JVM workload.
 - **How:**
   - AI agents translated the Java client.
   - Humans redesigned the boundaries: host languages do their own serialization, timeouts don't block host signal handling, bad arguments return errors instead of panics.
@@ -256,7 +260,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Status:** Open-sourced
 - **What:** "For You" feed pipeline rebuilt in Rust and Python. Replaces the Scala code open-sourced in 2023 (`twitter/the-algorithm`).
 - **Why:** Not stated; the source is a repo, not a write-up.
-- **Result:** Production use is X's claim, not verified.
+- **Result:** Production use is X's claim, not verified. The repo was still about 24% Scala in Aug 2026.
 - **AI:** Not reported.
 - **Source:** [xai-org/x-algorithm (GitHub)](https://github.com/xai-org/x-algorithm)
 
@@ -293,10 +297,10 @@ Interpretation, not data. Small, success-biased sample.
 - **Status:** In production
 - **What:** Serverless cache data plane and control plane, Kotlin → Rust.
 - **Why:** Predictable tail latency on the data plane; less complexity on the control plane.
-- **How:** Zero-downtime migration of both planes.
-- **Result:** Predictable latency, simpler operations. No numbers given.
+- **How:** Zero-downtime migration of both planes, about 3 years from first to last service.
+- **Result:** Predictable latency, simpler operations. The first Rust version did not cut latency by itself. No numbers given.
 - **AI:** Not reported.
-- **Source:** [Kotlin to Rust: The Hard Truths of Rewriting a High-Scale Data Plane](https://www.youtube.com/watch?v=sN78oLqfUaM)
+- **Source:** [YouTube talk](https://www.youtube.com/watch?v=sN78oLqfUaM), [InfoQ talk](https://www.infoq.com/presentations/rust-lessons/), and [follow-up talk](https://infoq.com/presentations/rust-tps-service)
 
 ### Agoda: Feature Store Serving
 
@@ -364,6 +368,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Status:** In production
 - **What:** Java, Node, Python, Elixir, and Rust SDKs merged into one Rust core with thin bindings (`jni-rs`, `napi-rs`, `pyo3`, `rustler`).
 - **Why:** 7 engineers duplicating evaluation logic across 10 languages.
+- **Note:** The Java SDK still runs in the JVM; only evaluation moved to Rust (via `jni-rs`).
 - **Result:** Up to 5x faster evaluation. Memory -85% after later profiling. One codebase to maintain.
 - **AI:** Not reported.
 - **Source:** [Escaping SDK maintenance hell with a core Rust engine](https://www.statsig.com/blog/escaping-sdk-maintenance-hell)

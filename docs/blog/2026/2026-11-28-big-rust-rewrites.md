@@ -1,84 +1,105 @@
 # Big Rust Rewrites, 2025–2026
-<!-- tags: rust -->
+<!-- tags: rust, snapshot -->
 
 ![thumbnail](2026-11-28-big-rust-rewrites/pic0.jpg)
 
-40 public Rust rewrites from Mar 2025 to Nov 2026, newest first. Eleven of the 24 from 2026 say AI agents wrote much of the code; in 2025 only Agoda (an AI-assisted prototype) and Microsoft's research program mention AI at all.
+Public Rust rewrites, Mar 2025 – Nov 2026, newest first.
 
-Scope: rewrites or ports of an existing system, service or component, announced by the company or project itself. Most are big companies or major open-source toolchains; a few smaller projects (Ladybird, Mold, Prime Intellect, Momento, Goldsky, Radar, Spatie, LambdaWorks) are kept because they are widely cited.
+**Scope:** rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
 
 Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md) (2025) and [Microsoft Gets Rusty](../2025/2025-06-04-ms-rusty.md) (2025).
 
-## Timeline
+**Related:** [Leaving the JVM: Public Migrations (2023–2026)](2026-11-30-leaving-the-jvm.md) — JVM to Rust, Go and C++; shares the JVM → Rust entries.
 
-| # | Date | Rewrite | From | Result |
-| --- | --- | --- | --- | --- |
-| **2026** | | | | |
-| 1 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | 🤖 Python | 70% less CPU, 80% less memory per request |
-| 2 | 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | 🤖 Java (JVM) | Restarted after 3 months |
-| 3 | 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | 🤖 Electron / React | 4x less idle memory, ~194x faster on 10K logs |
-| 4 | 2026-11 | [**Discord**: desktop and mobile apps](#discord-desktop-and-mobile-apps) | Electron / React Native | Early build 290 MB RAM vs 1–4 GB |
-| 5 | 2026-10 | [**LambdaWorks**: JVM microservices](#lambdaworks-jvm-microservices) | 🤖 JVM | ~70% lower server costs, 85.7% less allocated memory |
-| 6 | 2026-10 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Ruby | In progress |
-| 7 | 2026-10 | [**Cloudflare**: tsrs TypeScript compiler](#cloudflare-tsrs-typescript-compiler) | 🤖 Go | Up to 8x faster, 70% less memory |
-| 8 | 2026-10 | [**Prime Intellect**: Prime Agent](#prime-intellect-prime-agent) | 🤖 not stated | Lower cold-start latency and memory |
-| 9 | 2026-10 | [**Mold**: linker](#mold-linker) | C++ | Drop-in replacement, bugs fixed |
-| 10 | 2026-09 | [**GitHub**: Copilot runtime](#github-copilot-runtime) | 🤖 TypeScript | 800K+ lines in 128 PRs |
-| 11 | 2026-09 | [**OpenAI**: Habitat storage](#openai-habitat-storage) | 🤖 Python | 6x CPU, 15x memory efficiency |
-| 12 | 2026-09 | [**Google**: Chrome XML parser](#google-chrome-xml-parser) | libxml2 (C) | Removes XML memory corruption classes |
-| 13 | 2026-08 | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | TypeScript (Node.js) | Native binary; 2–3x faster cyclic peer resolution |
-| 14 | 2026-08 | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Spark (JVM) | 2x on TPC-DS, about 50% lower cost |
-| 15 | 2026-07 | [**Bun**: runtime](#bun-runtime) | 🤖 Zig | 128 old bugs fixed |
-| 16 | 2026-07 | [**Meta**: React Compiler](#meta-react-compiler) | 🤖 TypeScript | 3x faster as a Babel plugin |
-| 17 | 2026-06 | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
-| 18 | 2026-04 | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | C | Shipped in Pixel 10 modem; 371 KB footprint |
-| 19 | 2026-03 | [**Vite**: Vite 8 / Rolldown](#vite-vite-8--rolldown) | Rollup (JS) + esbuild (Go) | 10–30x faster than Rollup; single bundler |
-| 20 | 2026-02 | [**Ladybird**: LibJS frontend](#ladybird-libjs-frontend) | 🤖 C++ | 25K lines in 2 weeks, zero regressions |
-| 21 | 2026-02 | [**Meta**: messaging library](#meta-messaging-library) | C | No figures published |
-| 22 | 2026-01 | [**Yarn**: Yarn 6](#yarn-yarn-6) | TypeScript (Node.js) | Warm Next.js install 577 ms → 184 ms |
-| 23 | 2026-01 | [**WhatsApp**: media library](#whatsapp-media-library) | C++ | 160K → 90K lines |
-| 24 | 2026-01 | [**X**: For You algorithm](#x-for-you-algorithm) | Scala (JVM) | Rebuilt in Rust + Python |
-| **2025** | | | | |
-| 25 | 2025-12 | [**Microsoft**: research program](#microsoft-research-program) | 🤖 C / C++ | Goal: 1M lines per engineer-month |
-| 26 | 2025-10 | [**Vercel**: Next.js 16 / Turbopack](#vercel-nextjs-16--turbopack) | Webpack (JS) | 2–5x faster builds, up to 10x Fast Refresh |
-| 27 | 2025-10 | [**Canonical**: Ubuntu sudo and coreutils](#canonical-ubuntu-sudo-and-coreutils) | C | Default in Ubuntu 25.10 |
-| 28 | 2025-10 | [**Agoda**: Feature Store](#agoda-feature-store) | 🤖 Scala (JVM) | 84% lower cost at 5x traffic |
-| 29 | 2025-09 | [**Cloudflare**: FL2 proxy](#cloudflare-fl2-proxy) | NGINX / LuaJIT | 10 ms faster median, 25% boost |
-| 30 | 2025-09 | [**Microsoft**: DirectWriteCore](#microsoft-directwritecore) | C++ | 154K lines in 6 months; 5–15% faster shaping |
-| 31 | 2025-09 | [**Proton**: Mail mobile apps](#proton-mail-mobile-apps) | Kotlin (JVM) and Swift | 80% of code shared |
-| 32 | 2025 | [**Momento**: data plane](#momento-data-plane) | Kotlin (JVM) | 3-year migration |
-| 33 | 2025-08 | [**Google**: Chrome PNG decoder](#google-chrome-png-decoder) | libpng (C) | Shipped in Chrome 139; `libpng` removed from Blink |
-| 34 | 2025-08 | [**Radar**: geocoding](#radar-geocoding) | Elasticsearch (JVM) + MongoDB | One Rust service replaced both |
-| 35 | 2025-06 | [**OpenAI**: Codex CLI](#openai-codex-cli) | TypeScript | No Node.js needed |
-| 36 | 2025-06 | [**Microsoft**: SymCrypt](#microsoft-symcrypt) | C | No figures published |
-| 37 | 2025 | [**Grab**: Counter Service](#grab-counter-service) | Go | 70% infrastructure savings |
-| 38 | 2025-05 | [**Meta**: Pyrefly](#meta-pyrefly) | OCaml (Pyre) | Checks 1.8M lines/sec; succeeds Pyre |
-| 39 | 2025-05 | [**AWS**: Aurora DSQL](#aws-aurora-dsql) | Kotlin (JVM) | 10x throughput vs tuned Kotlin |
-| 40 | 2025-03 | [**Google**: Chrome fonts](#google-chrome-fonts) | FreeType (C) | Removes font vulnerability classes |
+## My read (Nov 2026)
 
-🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
+Interpretation, not data. Small, success-biased sample.
 
-## Takeaways
-
-Across the 40 rewrites, five patterns stand out.
-
-- **Timing:** agent-driven rewrites start in 2026 (11 of the 24 entries). The 2025 rewrites were done by hand, with AI at most for a prototype (Agoda) or as a research goal (Microsoft).
-- **Verification:** no team trusted the agents' own tests. Each checked the new code against something independent:
+- **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype (Agoda) or as a research goal (Microsoft).
+- **Verification:** teams checked the new code against something independent, not the agents' own tests:
   - Live traffic shadowed against the old system: Anthropic, Agoda.
+  - Old and new proxies compared side by side: Cloudflare FL2 (Flamingo FL1-vs-FL2 test system).
   - Byte-identical output: Ladybird, Shopify (planned).
-  - An existing test suite or behavioral harness the new code must pass: Bun (its TypeScript tests), Ladybird (test262), DataFusion Comet (Spark's 24,000+ tests), tsrs (TypeScript conformance tests), React Compiler (1,725 fixtures), Spatie (parity-fix loop against Ray 3), LambdaWorks (compatibility contracts and versioned review workflows in Pogon).
-  - Differential fuzzing against the old code: WhatsApp.
+  - Existing test suite or harness: Bun, Ladybird, Comet, tsrs, React Compiler, Spatie, LambdaWorks.
+  - Differential fuzzing against the old code: WhatsApp, Chrome fonts (with differential outline and pixel testing).
+  - Black-box tests against the service contract: Grab (gRPC).
+  - Adversarial reviewer and verifier agents: Prime Intellect.
   - End-to-end tests added before porting started: GitHub.
-- **Failures happen:** Confluent restarted its agent-driven port after 3 months; Momento's first Rust version did not cut latency by itself.
-- **Why Rust:** three main drivers show up repeatedly:
+- **Failures happen:** Confluent restarted after 3 months; Momento's first version didn't cut latency; tsc-rs restarted.
+- **Why Rust:** drivers that show up repeatedly:
   - Memory and CPU cost (Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks).
-  - Memory safety on untrusted input in C/C++ parsers and system code (WhatsApp, Chrome fonts/PNG/XML, Pixel baseband DNS, Microsoft DirectWriteCore, Ubuntu sudo).
-  - Replacing Node.js/JS developer tooling with native binaries (pnpm, Yarn 6, Vite 8 / Rolldown, Next.js Turbopack, React Compiler, tsrs, Codex CLI, GitHub Copilot runtime) and Electron apps with GPUI (Discord, Spatie Ray 4).
+  - Memory safety on untrusted input (WhatsApp, Chrome, Pixel, Microsoft, Ubuntu sudo, Bun, Ladybird, Mold).
+  - Native binaries for JS tooling (pnpm, Yarn, Vite, Turbopack, React Compiler, tsrs, Codex CLI, Copilot runtime).
+  - Electron → GPUI (Discord, Spatie).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
   - Component by component behind interop shims: GitHub Copilot runtime, LambdaWorks.
   - Opt-in first, default later: pnpm, Next.js Turbopack, Vite (Rolldown), Chrome PNG, Codex CLI.
   - Built in parallel, then swapped: WhatsApp, Agoda, Anthropic.
   - Big-bang ports were the exception, and only with a strong test suite as a safety net: Bun, Mold.
+
+## About this snapshot
+
+- **As of:** 28 Nov 2026.
+- **How compiled:** AI-assisted web research, checked against each linked source.
+- **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
+- **Type:** who wrote the new Rust code?
+  - **Rewrite** — the team or project did.
+  - **Replace** — someone else; the team adopted an existing Rust project (sudo-rs and uutils, `hickory-proto`, the `png` crate, DataFusion Comet).
+- **AI:** 🤖 = source credits AI tooling. **Not stated** = source is silent.
+- **Bias:**
+  - Wins get blogged, failures and reversals don't.
+  - Most sources are the team's own write-up.
+
+## Timeline
+
+| # | Date | Rewrite | Type | From | Result |
+| --- | --- | --- | --- | --- | --- |
+| **2026** | | | | | |
+| 1 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
+| 2 | 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | Rewrite 🤖 | Java (JVM) | v1 crate shipped; restarted after 3 months |
+| 3 | 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | Rewrite 🤖 | Electron / React | 4x less idle memory, ~194x faster on 10K logs |
+| 4 | 2026-11 | [**Discord**: desktop and mobile apps](#discord-desktop-and-mobile-apps) | Rewrite | Electron / React Native | Early build 290 MB RAM vs 1–4 GB |
+| 5 | 2026-10 | [**LambdaWorks**: JVM microservices](#lambdaworks-jvm-microservices) | Rewrite 🤖 | JVM | ~70% lower server costs, 85.7% less allocated memory |
+| 6 | 2026-10 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite | Ruby | In progress |
+| 7 | 2026-10 | [**Cloudflare**: tsrs TypeScript compiler](#cloudflare-tsrs-typescript-compiler) | Rewrite 🤖 | Go | Up to 8x faster, 70% less memory |
+| 8 | 2026-10 | [**Prime Intellect**: Prime Agent](#prime-intellect-prime-agent) | Rewrite 🤖 | not stated | Lower cold-start latency and memory |
+| 9 | 2026-10 | [**Mold**: linker](#mold-linker) | Rewrite | C++ | Drop-in replacement, bugs fixed |
+| 10 | 2026-09 | [**GitHub**: Copilot runtime](#github-copilot-runtime) | Rewrite 🤖 | TypeScript | 800K+ lines in 128 PRs |
+| 11 | 2026-09 | [**OpenAI**: Habitat storage](#openai-habitat-storage) | Rewrite 🤖 | Python | 6x CPU, 15x memory efficiency |
+| 12 | 2026-09 | [**Google**: Chrome XML parser](#google-chrome-xml-parser) | Rewrite | libxml2 (C) | Removes XML memory corruption classes |
+| 13 | 2026-08 | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | Rewrite | TypeScript (Node.js) | Native binary; 2–3x faster cyclic peer resolution |
+| 14 | 2026-08 | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Replace | Spark (JVM) | 2x on TPC-DS, about 50% lower cost |
+| 15 | 2026-07 | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed |
+| 16 | 2026-07 | [**Meta**: React Compiler](#meta-react-compiler) | Rewrite 🤖 | TypeScript | 3x faster as a Babel plugin |
+| 17 | 2026-06 | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Rewrite | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
+| 18 | 2026-04 | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | Replace | C | Shipped in Pixel 10 modem; 371 KB footprint |
+| 19 | 2026-03 | [**Vite**: Vite 8 / Rolldown](#vite-vite-8--rolldown) | Rewrite | Rollup (JS) + esbuild (Go) | 10–30x faster than Rollup; single bundler |
+| 20 | 2026-02 | [**Ladybird**: LibJS frontend](#ladybird-libjs-frontend) | Rewrite 🤖 | C++ | 25K lines in 2 weeks, zero regressions |
+| 21 | 2026-02 | [**Meta**: messaging library](#meta-messaging-library) | Rewrite | C | No figures published |
+| 22 | 2026-01 | [**Yarn**: Yarn 6](#yarn-yarn-6) | Rewrite | TypeScript (Node.js) | Warm Next.js install 577 ms → 184 ms |
+| 23 | 2026-01 | [**WhatsApp**: media library](#whatsapp-media-library) | Rewrite | C++ | 160K → 90K lines |
+| 24 | 2026-01 | [**X**: For You algorithm](#x-for-you-algorithm) | Rewrite | Scala (JVM) | Rebuilt in Rust + Python; production use not verified |
+| 25 | 2026-01 | [**TypeDB**: 3.0 core engine](#typedb-30-core-engine) | Rewrite | Java (JVM) | No GC pauses, no RocksDB JNI copies |
+| **2025** | | | | | |
+| 26 | 2025 | [**Grab**: Counter Service](#grab-counter-service) | Rewrite | Go | 70% infrastructure savings |
+| 27 | 2025-12 | [**Microsoft**: research program](#microsoft-research-program) | Rewrite 🤖 | C / C++ | Goal: 1M lines per engineer-month |
+| 28 | 2025-10 | [**Vercel**: Next.js 16 / Turbopack](#vercel-nextjs-16--turbopack) | Rewrite | Webpack (JS) | 2–5x faster builds, up to 10x Fast Refresh |
+| 29 | 2025-10 | [**Canonical**: Ubuntu sudo and coreutils](#canonical-ubuntu-sudo-and-coreutils) | Replace | C | Default in Ubuntu 25.10 |
+| 30 | 2025-10 | [**Agoda**: Feature Store](#agoda-feature-store) | Rewrite 🤖 | Scala (JVM) | 84% lower cost at 5x traffic |
+| 31 | 2025-10 | [**Momento**: data plane](#momento-data-plane) | Rewrite | Kotlin (JVM) | 3-year migration |
+| 32 | 2025-09 | [**Cloudflare**: FL2 proxy](#cloudflare-fl2-proxy) | Rewrite | NGINX / LuaJIT | 10 ms faster median, 25% boost |
+| 33 | 2025-09 | [**Microsoft**: DirectWriteCore](#microsoft-directwritecore) | Rewrite | C++ | 154K lines in 6 months; 5–15% faster shaping |
+| 34 | 2025-09 | [**Proton**: Mail mobile apps](#proton-mail-mobile-apps) | Rewrite | Kotlin (Android) and Swift | 80% of code shared |
+| 35 | 2025-08 | [**Google**: Chrome PNG decoder](#google-chrome-png-decoder) | Replace | libpng (C) | Shipped in Chrome 139; `libpng` removed from Blink |
+| 36 | 2025-08 | [**Radar**: geocoding](#radar-geocoding) | Rewrite | Elasticsearch (JVM) + MongoDB | One Rust service replaced both; 1,000 QPS/core |
+| 37 | 2025-06 | [**OpenAI**: Codex CLI](#openai-codex-cli) | Rewrite | TypeScript | No Node.js needed |
+| 38 | 2025-06 | [**Microsoft**: SymCrypt](#microsoft-symcrypt) | Rewrite | C | No figures published |
+| 39 | 2025-05 | [**Meta**: Pyrefly](#meta-pyrefly) | Rewrite | OCaml (Pyre) | Checks 1.8M lines/sec; succeeds Pyre |
+| 40 | 2025-05 | [**AWS**: Aurora DSQL](#aws-aurora-dsql) | Rewrite | Kotlin (JVM) | 10x throughput vs tuned Kotlin |
+| 41 | 2025-04 | [**Statsig**: server SDK core](#statsig-server-sdk-core) | Rewrite | Java (JVM), Node, Python, Elixir | Up to 5x faster evaluation, 85% less memory |
+| 42 | 2025-03 | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
+
+🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
 
 ## Rewrites
 
@@ -101,12 +122,12 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **When:** Nov 24, 2026
 - **Status:** Released as Confluent's Rust client (confluent-kafka crate)
 - **What:** A native Rust Kafka client translated from the Java client.
-- **Why:** Keep Confluent's non-Java clients in step with the Java client.
+- **Why:** Keep Confluent's non-Java clients in step with the Java client, with one memory-safe core instead of duplicated clients and C-library wrappers.
 - **How:** A multi-agent translation workflow; engineers approve plans and make architecture calls, such as mapping Java threads to Tokio tasks.
-- **Result:** The first attempt was restarted; the goal is a continuous Java → Rust translation pipeline.
-- **By the numbers:** First attempt ran 3 months before the restart.
+- **Result:** v1 crate shipped on Tokio with `rustls`. The first attempt was restarted; the goal is a continuous Java → Rust translation pipeline.
+- **By the numbers:** First attempt ran 3 months before the restart; timeouts and signal handling took 6 designs.
 - **AI:** Multi-agent workflow throughout.
-- **Source:** [The New Stack](https://thenewstack.io/confluent-kafka-rust-agents/) and [Confluent docs](https://docs.confluent.io/kafka-clients/rust/current/overview.html)
+- **Source:** [Confluent blog](https://developer.confluent.io/blog/using-agentic-ai-to-create-non-java-clients), [The New Stack](https://thenewstack.io/confluent-kafka-rust-agents/) and [Confluent docs](https://docs.confluent.io/kafka-clients/rust/current/overview.html)
 
 ### Spatie: Ray 4
 
@@ -114,7 +135,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Status:** Shipped
 - **What:** Ray, Spatie's desktop debugging app, rewritten from Electron and React to Rust using Zed's GPUI framework.
 - **Why:** Chromium's baseline memory footprint limited how fast and light Ray could get, especially when receiving heavy log dumps.
-- **How:** Claude mapped all features from the Ray 3 codebase (manually validated by the team), built a GPUI component kit, and ran automated parity-fix loops against failing checks before 3 weeks of manual UI polish and code review.
+- **How:** Claude mapped Ray 3's features, built a GPUI component kit, and ran parity-fix loops; then 3 weeks of manual polish and review.
 - **Result:** Ready to receive logs in 41 ms, ~194x faster handling 10,000 logs than Ray 3, ~4x less idle memory (~350 MB even after 10,000 logs), and a ~5x smaller download.
 - **By the numbers:** Five 7–8 hour agent loops in 1 week for the initial port; 4 weeks total vs an estimated 10 months by hand.
 - **AI:** Claude built the initial port and ran parity-fix loops, followed by manual polish and review agents.
@@ -137,7 +158,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Status:** Shipped
 - **What:** Multiple separate JVM microservices consolidated into a single Rust modular monolith (one Rust package/process with shared PostgreSQL, Redis, Kafka, and HTTP mechanics).
 - **Why:** Higher throughput, leaner infrastructure, lower operating costs, fewer deployments, simpler CI, and easier maintenance.
-- **How:** Migrated service by service using Pogon, LambdaWorks' internal AI software factory, with versioned migration skills, compatibility contracts, and automated review/check loops running between engineering sessions; engineers set scope and approved handoffs, updating the skills after each service.
+- **How:** Service by service with Pogon, an internal AI software factory driven by versioned migration skills and compatibility contracts; engineers set scope and approved handoffs.
 - **Result:** Server costs fell by about 70%; allocated production memory fell by 85.7%; fewer deployments and simpler CI.
 - **AI:** Coding agents orchestrated by Pogon handled implementation, automated checks, and review fixes within engineer-approved boundaries.
 - **Source:** [LambdaWorks blog](https://www.lambdaworks.io/blog/jvm-to-rust-migration-with-software-factory)
@@ -159,7 +180,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Status:** Experimental release on npm (tsrs)
 - **What:** A Rust port of the TypeScript compiler, started by Max Schwenk at Owner.com and now developed by Cloudflare and VoidZero inside Oxc. Theo Browne's tsc-rs port is being merged into it.
 - **Why:** Faster, lighter type checking, so AI agents and CI can check code cheaply; Rust also compiles to WebAssembly for browser and edge tools.
-- **How:** Agents ported the compiler; correctness is checked with TypeScript's conformance tests, deliberately broken real projects, and Miri for memory bugs. Built in close collaboration with the TypeScript team, not as a fork.
+- **How:** Agents ported the compiler, checked by TypeScript's conformance tests, broken real projects, and Miri. Built with the TypeScript team, not as a fork.
 - **Result:** Up to 8x faster and 70% less memory than TypeScript 7.0, in Cloudflare's benchmark.
 - **AI:** Written by agents with Claude Opus 5.5.
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/typescript-rust-port/) and [tsc-rs repo](https://github.com/pingdotgg/ts-rust) — ⭐ *Must-read: read the tsc-rs repo: byte-for-byte conformance corpus, benchmark method, a documented known-differences list and a candid restart story.*
@@ -209,7 +230,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Result:** 6x CPU and 15x memory efficiency.
 - **By the numbers:** 2 engineers, one quarter (Q2 2026).
 - **AI:** Codex with GPT-5.5.
-- **Source:** [OpenAI](https://openai.com/index/scaling-storage-one-billion-users-part-one/) — ⭐ *Must-read, though not for the rewrite itself (one short section): measuring asyncio event-loop delay, a metastable failure from aiohttp's LIFO connection reuse, a config poll that stalled workers.*
+- **Source:** [OpenAI](https://openai.com/index/scaling-storage-one-billion-users-part-one/) — ⭐ *Must-read (rewrite is one short section): asyncio event-loop delay, a metastable aiohttp failure, a config poll that stalled workers.*
 
 ### Google: Chrome XML parser
 
@@ -286,7 +307,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Status:** Shipped in Pixel 10 modem firmware
 - **What:** The DNS packet parser inside Google Pixel's cellular baseband firmware, C → Rust (`hickory-proto`).
 - **Why:** Cellular modems run tens of megabytes of predominantly memory-unsafe firmware on untrusted network packets, making C DNS parsers a high-value remote attack surface.
-- **How:** Adopted the open-source `hickory-proto` crate and contributed upstream `no_std` support across `hickory-dns`, `rust-url` and `ipnet` so it could run in a bare-metal firmware environment behind a thin Rust shim.
+- **How:** Adopted the `hickory-proto` crate, upstreamed `no_std` support so it runs in bare-metal firmware, behind a thin Rust shim.
 - **Result:** Eliminates memory-safety vulnerability classes in cellular DNS parsing; adds 371 KB total code size (4 KB shim, 17 KB core/alloc/builtins, 350 KB library).
 - **AI:** Not stated.
 - **Source:** [Google Security Blog](https://blog.google/security/bringing-rust-to-the-pixel-baseband/) — ⭐ *Must-read: Rust in bare-metal firmware: rlibs wrapped in one staticlib, a `compiler_builtins` memcpy regression, allocator and panic glue.*
@@ -350,13 +371,36 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 ### X: For You algorithm
 
 - **When:** Jan 20, 2026
-- **Status:** In production for the For You feed; migration partial
+- **Status:** Open-sourced; X says it runs the For You feed (not verified); migration partial
 - **What:** The "For You" feed algorithm, rebuilt in Rust and Python to replace the 2023 Scala version.
 - **Why:** Not stated.
 - **How:** A ground-up rebuild around a Grok-based ranking model, published as open source.
 - **Result:** The open-source repo was still about 24% Scala in Aug 2026.
 - **AI:** Not stated.
 - **Source:** [xai-org/x-algorithm on GitHub](https://github.com/xai-org/x-algorithm)
+
+### TypeDB: 3.0 core engine
+
+- **When:** Jan 2026 (retrospective; rewrite started 2023)
+- **Status:** Shipped in TypeDB 3.0
+- **What:** The graph database and reasoning engine, Java → Rust.
+- **Why:** GC pauses and tuning hurt latency; JNI calls into RocksDB copied bytes repeatedly; Java's threading model didn't fit the actor-like reasoner.
+- **How:** The team learned Rust on the job, split the code into modules to keep compile times down, and used ownership and traits to enforce the architecture.
+- **Result:** Predictable latency, easier debugging, whole classes of concurrency and memory bugs gone.
+- **AI:** Not stated.
+- **Source:** [TypeDB blog](https://typedb.com/blog/typedb-origins-podcast-from-java-to-rust)
+
+### Grab: Counter Service
+
+- **When:** 2025
+- **Status:** Shipped
+- **What:** Counter Service, Go → Rust.
+- **Why:** Infrastructure cost.
+- **How:** A rewrite of one high-traffic Go service.
+- **Result:** Similar performance at much lower cost.
+- **By the numbers:** 20 cores down to 4.5; 70% infrastructure savings.
+- **AI:** Not stated.
+- **Source:** [Grab Engineering](https://engineering.grab.com/counter-service-how-we-rewrote-it-in-rust) — ⭐ *Must-read: black-box rewrite against the gRPC contract (no line-by-line, no C2Rust), library choices, a sync Redis call inside async code.*
 
 ### Microsoft: research program
 
@@ -377,7 +421,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Why:** Faster development refresh and production builds on large React applications through fine-grained incremental computation.
 - **How:** Rolled out opt-in across Next.js 15 (reaching >50% of dev sessions and 20% of production builds on 15.3+) before becoming default in Next.js 16, with `--webpack` kept as an escape hatch.
 - **Result:** 2–5x faster production builds and up to 10x faster Fast Refresh.
-- **AI:** No.
+- **AI:** Not stated.
 - **Source:** [Next.js 16 blog](https://nextjs.org/blog/next-16) and [Next.js 15.5 blog](https://nextjs.org/blog/next-15-5)
 
 ### Canonical: Ubuntu sudo and coreutils
@@ -400,8 +444,20 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **How:** A 1-week proof of concept first; shadow testing against the Scala service before production.
 - **Result:** 84% lower cost while handling 5x more traffic.
 - **By the numbers:** CPU at 40% and memory at 15% of Scala levels.
-- **AI:** The proof of concept was built with AI tools by a team with no Rust experience.
+- **AI:** The proof of concept was built with AI tools (Copilot) by a team with no Rust experience.
 - **Source:** [Agoda Engineering](https://medium.com/agoda-engineering/why-we-bet-on-rust-to-supercharge-feature-store-at-agoda-ed4a70d2efb7)
+
+### Momento: data plane
+
+- **When:** Oct 2025 (latest talk; control plane done by Apr 2025)
+- **Status:** Shipped; all services moved from Kotlin to Rust
+- **What:** The serverless cache's data plane, Kotlin → Rust.
+- **Why:** Unpredictable tail latencies on the JVM.
+- **How:** Storage layer first, then the routing layer, then remaining services, ending with a complex workflow server.
+- **Result:** The first Rust version did not cut latency by itself; the team later reported Rust did not slow them down as they had feared.
+- **By the numbers:** About 3 years from first to last service.
+- **AI:** Not stated.
+- **Source:** [YouTube talk](https://www.youtube.com/watch?v=sN78oLqfUaM), [InfoQ talk](https://www.infoq.com/presentations/rust-lessons/) and [follow-up talk](https://infoq.com/presentations/rust-tps-service) — ⭐ *Must-read: the InfoQ talk: p999 benchmark method, debugging an `h2` mutex bottleneck from 32K to 75K TPS, a minor `tonic` upgrade that took prod down.*
 
 ### Cloudflare: FL2 proxy
 
@@ -411,7 +467,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Why:** Speed and security of the layer every request passes through.
 - **How:** A new proxy, FL2, replaced the NGINX/LuaJIT-based FL.
 - **Result:** 10 ms faster at the median; 25% performance boost.
-- **AI:** No.
+- **AI:** Not stated.
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/20-percent-internet-upgrade/) — ⭐ *Must-read: Rust modules inside the old NGINX first, the Flamingo FL1-vs-FL2 test system, raw-byte fallback to the old proxy.*
 
 ### Microsoft: DirectWriteCore
@@ -423,7 +479,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **How:** Targeted subsystem rewrite inside Windows rather than a full OS rewrite.
 - **Result:** 5–15% faster font shaping.
 - **By the numbers:** 154,000 lines of Rust; 2 engineers; 6 months.
-- **AI:** No.
+- **AI:** Not stated.
 - **Source:** [Mark Russinovich's RustConf 2025 keynote](https://www.youtube.com/watch?v=uDtMuS7BExE)
 
 ### Proton: Mail mobile apps
@@ -437,18 +493,6 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Proton blog](https://proton.me/blog/next-generation-proton-mail-mobile-apps)
 
-### Momento: data plane
-
-- **When:** 2025 (conference talks)
-- **Status:** Shipped; all services moved from Kotlin to Rust
-- **What:** The serverless cache's data plane, Kotlin → Rust.
-- **Why:** Unpredictable tail latencies on the JVM.
-- **How:** Storage layer first, then the routing layer, then remaining services, ending with a complex workflow server.
-- **Result:** The first Rust version did not cut latency by itself; the team later reported Rust did not slow them down as they had feared.
-- **By the numbers:** About 3 years from first to last service.
-- **AI:** Not stated.
-- **Source:** [Talk by Momento's Ramya Krishnamoorthy on InfoQ](https://www.infoq.com/presentations/rust-lessons/) and [follow-up talk by Ruth Linehan](https://infoq.com/presentations/rust-tps-service) — ⭐ *Must-read: the first talk: p999 benchmark method, debugging an `h2` mutex bottleneck from 32K to 75K TPS, a minor `tonic` upgrade that took prod down.*
-
 ### Google: Chrome PNG decoder
 
 - **When:** Aug 2025 (Chrome 139; legacy flag removed in M142, Oct 2025)
@@ -457,7 +501,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Why:** Eliminate memory-safety vulnerabilities when decoding untrusted PNG images from the web.
 - **How:** Shipped behind `chrome://flags/#rusty-png` while closing edge-case parity bugs, then made default in M139 and followed by systematically removing `libpng` dependencies from Blink and Skia.
 - **Result:** Memory-safe PNG decoding in production across Chromium; `libpng` references stripped from Blink and Skia.
-- **AI:** No.
+- **AI:** Not stated.
 - **Source:** [Chromium issue #443128323](https://issues.chromium.org/issues/443128323) and [Chromium Security Quarterly Updates](https://www.chromium.org/Home/chromium-security/quarterly-updates/)
 
 ### Radar: geocoding
@@ -467,7 +511,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **What:** Geocoding moved off Elasticsearch, MongoDB and several microservices onto HorizonDB, one Rust service.
 - **Why:** Scaling Elasticsearch meant hard JVM tuning; the team wanted linear scaling on commodity hardware and easy local development.
 - **How:** Built on RocksDB, S2, Tantivy and FSTs; data preprocessed in Spark and stored as versioned assets in S3.
-- **Result:** A single multi-threaded process with predictable latency.
+- **Result:** A single multi-threaded process with predictable latency: 1,000 QPS/core (20k QPS), median reverse geocoding under 1 ms, forward 50 ms.
+- **By the numbers:** Saves high five figures per month.
 - **AI:** Not stated.
 - **Source:** [Radar blog](https://radar.com/blog/high-performance-geocoding-in-rust)
 
@@ -493,18 +538,6 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Microsoft Research blog](https://www.microsoft.com/en-us/research/blog/rewriting-symcrypt-in-rust-to-modernize-microsofts-cryptographic-library/)
 
-### Grab: Counter Service
-
-- **When:** 2025
-- **Status:** Shipped
-- **What:** Counter Service, Go → Rust.
-- **Why:** Infrastructure cost.
-- **How:** A rewrite of one high-traffic Go service.
-- **Result:** Similar performance at much lower cost.
-- **By the numbers:** 20 cores down to 4.5; 70% infrastructure savings.
-- **AI:** No.
-- **Source:** [Grab Engineering](https://engineering.grab.com/counter-service-how-we-rewrote-it-in-rust) — ⭐ *Must-read: black-box rewrite against the gRPC contract (no line-by-line, no C2Rust), library choices, a sync Redis call inside async code.*
-
 ### Meta: Pyrefly
 
 - **When:** May 15, 2025 (alpha open-sourced)
@@ -525,8 +558,19 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **How:** A rewrite of the data plane after the Kotlin version was tuned as far as it would go.
 - **Result:** 30,000 TPS vs 2,000–3,000 for tuned Kotlin; Rust later became AWS's default for data plane projects.
 - **By the numbers:** About 10x throughput.
-- **AI:** No.
+- **AI:** Not stated.
 - **Source:** [All Things Distributed](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) — ⭐ *Must-read: what was rewritten first and why, reversing the Kotlin control-plane decision, Rust types encoding Postgres C invariants.*
+
+### Statsig: server SDK core
+
+- **When:** Apr 2025 (Server Core v0.1.0; memory work Oct 2025)
+- **Status:** Shipped
+- **What:** The Java, Node, Python, Elixir and Rust server SDKs merged into one Rust core with thin bindings (`jni-rs`, `napi-rs`, `pyo3`, `rustler`).
+- **Why:** 7 engineers duplicating evaluation logic across 10 languages.
+- **How:** One Rust core for evaluation; each language SDK became a thin binding over it. The Java SDK still runs in the JVM.
+- **Result:** Up to 5x faster evaluation; memory -85% after later profiling; one codebase to maintain.
+- **AI:** Not stated.
+- **Source:** [Statsig blog](https://www.statsig.com/blog/escaping-sdk-maintenance-hell)
 
 ### Google: Chrome fonts
 
@@ -536,6 +580,5 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Why:** Font-parsing security bugs had repeatedly reached users.
 - **How:** Replaced FreeType with Skrifa, a Rust library, inside Chrome.
 - **Result:** Removes whole classes of font vulnerabilities.
-- **AI:** No.
+- **AI:** Not stated.
 - **Source:** [Chrome for Developers blog](https://developer.chrome.com/blog/memory-safety-fonts) — ⭐ *Must-read: staged FreeType → Skrifa rollout, keeping `unsafe` to `bytemuck`, differential outline and pixel testing plus fuzzing.*
-

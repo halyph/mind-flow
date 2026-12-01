@@ -121,7 +121,7 @@ Browse blog posts by tag.
 <a id="cpp"></a>
 ## cpp (2) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2016-11-28 - [Reserved Words of Programming languages](../blog/2016/2016-11-28-prog-lang-reserved-words.md)
 
 <a id="cygwin"></a>
@@ -203,7 +203,7 @@ Browse blog posts by tag.
 <a id="golang"></a>
 ## golang (17) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-27 - [Go Parallel Builds: 14 Binaries, One go build](../blog/2026/2026-11-27-go-parallel-builds.md)
 - 2026-06-04 - [Go Vanity Import Paths](../blog/2026/2026-06-04-go-vanity-import-paths.md)
 - 2026-05-10 - [Default Config Values are Actually Hidden Landmines](../blog/2026/2026-05-10-default-config-vals.md)
@@ -272,7 +272,7 @@ Browse blog posts by tag.
 <a id="java"></a>
 ## java (50) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2024-12-01 - [Languages popularity by SDKs](../blog/2024/2024-12-01-lang-pop-by-sdk.md)
 - 2023-06-02 - [P-99: Ninety-Nine Problems](../blog/2023/2023-06-02-P99-problems.md)
 - 2023-04-06 - [First official Javadoc version](../blog/2023/2023-04-06-javadoc.md)
@@ -354,13 +354,13 @@ Browse blog posts by tag.
 <a id="jvm"></a>
 ## jvm (2) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2021-04-05 - [How to remove image background color using JVM?](../blog/2021/2021-04-05-remove-bg.md)
 
 <a id="kotlin"></a>
 ## kotlin (3) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2019-04-28 - [Scala vs Kotlin](../blog/2019/2019-04-28-scala-vs-kotlin.md)
 - 2016-06-15 - [Gradle, Groovy, Kotlin. FTW?](../blog/2016/2016-06-15-gradle-groovy-kotlin-ftw.md)
 
@@ -593,7 +593,7 @@ Browse blog posts by tag.
 <a id="rust"></a>
 ## rust (6) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Big Rust Rewrites, 2025–2026](../blog/2026/2026-11-28-big-rust-rewrites.md)
 - 2025-06-10 - [The State of "Let's Rewrite It in Rust"](../blog/2025/2025-06-10-rewrite-in-rust.md)
 - 2025-06-04 - [Microsoft Gets Rusty: Thoughts on Rust Adoption and C/C++ Departure](../blog/2025/2025-06-04-ms-rusty.md)
@@ -603,7 +603,7 @@ Browse blog posts by tag.
 <a id="scala"></a>
 ## scala (21) [↑](#tags)
 
-- 2026-11-29 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-29-leaving-the-jvm.md)
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2023-11-17 - [Play 3.0.0 Release and Scala](../blog/2023/2023-11-17-playframework.md)
 - 2023-06-02 - [P-99: Ninety-Nine Problems](../blog/2023/2023-06-02-P99-problems.md)
 - 2023-01-01 - [Personal Techradar for Programming Languages - 2023 H1](../blog/2023/2023-01-01-personal-tech-radar.md)
