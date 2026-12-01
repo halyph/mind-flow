@@ -2,14 +2,14 @@
 
 Browse blog posts by tag.
 
-**📊 185 posts • 84 tags**
+**📊 186 posts • 85 tags**
 
-**Top Tags**: [java (49)](#java) • [python (24)](#python) • [ruby (24)](#ruby) • [scala (20)](#scala) • [golang (16)](#golang) • [conference (14)](#conference) • [thoughts (14)](#thoughts)
+**Top Tags**: [java (50)](#java) • [python (24)](#python) • [ruby (24)](#ruby) • [scala (21)](#scala) • [golang (17)](#golang) • [conference (14)](#conference) • [thoughts (14)](#thoughts)
 
 
 <div style="text-align: center;">
-  <object data="./cloud.svg" type="image/svg+xml" width="558" height="546" aria-label="Word Cloud">
-    <img src="./cloud.svg" width="558" alt="Word Cloud">
+  <object data="./cloud.svg" type="image/svg+xml" width="596" height="529" aria-label="Word Cloud">
+    <img src="./cloud.svg" width="596" alt="Word Cloud">
   </object>
 </div>
 
@@ -119,8 +119,9 @@ Browse blog posts by tag.
 - 2010-10-31 - [Why Should I Attend Conferences?](../blog/2010/2010-10-31-why-should-i-attend-conferences.md)
 
 <a id="cpp"></a>
-## cpp (1) [↑](#tags)
+## cpp (2) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2016-11-28 - [Reserved Words of Programming languages](../blog/2016/2016-11-28-prog-lang-reserved-words.md)
 
 <a id="cygwin"></a>
@@ -200,8 +201,9 @@ Browse blog posts by tag.
 - 2023-10-14 - [Why MacOS make version is outdated?](../blog/2023/2023-10-14-macos-make.md)
 
 <a id="golang"></a>
-## golang (16) [↑](#tags)
+## golang (17) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-27 - [Go Parallel Builds: 14 Binaries, One go build](../blog/2026/2026-11-27-go-parallel-builds.md)
 - 2026-06-04 - [Go Vanity Import Paths](../blog/2026/2026-06-04-go-vanity-import-paths.md)
 - 2026-05-10 - [Default Config Values are Actually Hidden Landmines](../blog/2026/2026-05-10-default-config-vals.md)
@@ -268,8 +270,9 @@ Browse blog posts by tag.
 - 2018-12-28 - [Resources for Practicing Coding Interview](../blog/2018/2018-12-28-tech-interview-coding-prep-res.md)
 
 <a id="java"></a>
-## java (49) [↑](#tags)
+## java (50) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2024-12-01 - [Languages popularity by SDKs](../blog/2024/2024-12-01-lang-pop-by-sdk.md)
 - 2023-06-02 - [P-99: Ninety-Nine Problems](../blog/2023/2023-06-02-P99-problems.md)
 - 2023-04-06 - [First official Javadoc version](../blog/2023/2023-04-06-javadoc.md)
@@ -349,13 +352,15 @@ Browse blog posts by tag.
 - 2010-08-12 - [(J)Ruby or Groovy for scripting in Java environment](../blog/2010/2010-08-12-jruby-or-groovy-for-scripting-in-java.md)
 
 <a id="jvm"></a>
-## jvm (1) [↑](#tags)
+## jvm (2) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2021-04-05 - [How to remove image background color using JVM?](../blog/2021/2021-04-05-remove-bg.md)
 
 <a id="kotlin"></a>
-## kotlin (2) [↑](#tags)
+## kotlin (3) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2019-04-28 - [Scala vs Kotlin](../blog/2019/2019-04-28-scala-vs-kotlin.md)
 - 2016-06-15 - [Gradle, Groovy, Kotlin. FTW?](../blog/2016/2016-06-15-gradle-groovy-kotlin-ftw.md)
 
@@ -586,8 +591,9 @@ Browse blog posts by tag.
 - 2009-12-27 - [Why I've chosen Ruby as main scripting language for my toolbox](../blog/2009/2009-12-27-why-i-chosen-ruby-as-main-scripting.md)
 
 <a id="rust"></a>
-## rust (5) [↑](#tags)
+## rust (6) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Big Rust Rewrites, 2025–2026](../blog/2026/2026-11-28-big-rust-rewrites.md)
 - 2025-06-10 - [The State of "Let's Rewrite It in Rust"](../blog/2025/2025-06-10-rewrite-in-rust.md)
 - 2025-06-04 - [Microsoft Gets Rusty: Thoughts on Rust Adoption and C/C++ Departure](../blog/2025/2025-06-04-ms-rusty.md)
@@ -595,8 +601,9 @@ Browse blog posts by tag.
 - 2015-09-25 - [Distribute application as Native Single binary](../blog/2015/2015-09-25-programming-languages-to-native-code.md)
 
 <a id="scala"></a>
-## scala (20) [↑](#tags)
+## scala (21) [↑](#tags)
 
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2023-11-17 - [Play 3.0.0 Release and Scala](../blog/2023/2023-11-17-playframework.md)
 - 2023-06-02 - [P-99: Ninety-Nine Problems](../blog/2023/2023-06-02-P99-problems.md)
 - 2023-01-01 - [Personal Techradar for Programming Languages - 2023 H1](../blog/2023/2023-01-01-personal-tech-radar.md)
@@ -617,6 +624,12 @@ Browse blog posts by tag.
 - 2016-11-28 - [Reserved Words of Programming languages](../blog/2016/2016-11-28-prog-lang-reserved-words.md)
 - 2016-05-14 - [The state of Groovy and other JVM Languages](../blog/2016/2016-05-14-the-state-of-groovy-and-other-jvm-languages.md)
 - 2015-02-02 - [Scripting in Scala](../blog/2015/2015-02-02-scripting-in-scala.md)
+
+<a id="snapshot"></a>
+## snapshot (2) [↑](#tags)
+
+- 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
+- 2026-11-28 - [Big Rust Rewrites, 2025–2026](../blog/2026/2026-11-28-big-rust-rewrites.md)
 
 <a id="spring"></a>
 ## spring (4) [↑](#tags)
