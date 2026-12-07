@@ -7,7 +7,7 @@ Public migrations from the JVM to non-JVM languages (Rust, Go, C++, ...), newest
 
 **Scope:** production rewrites, ports, or replacements of a JVM workload in a non-JVM language, each with a primary public source.
 
-**Related:** [Big Rust Rewrites, 2025–2026](2026-11-28-big-rust-rewrites.md) — Rust rewrites from any language; shares the JVM → Rust entries.
+**Related:** [Big Rust Rewrites, 2025–2026](2026-11-28-big-rust-rewrites.md).
 
 ## My read (Nov 2026)
 
@@ -40,7 +40,18 @@ Interpretation, not data. Small, success-biased sample.
   - Robinhood traded 0.2s → 0.45s logging latency for 45% lower cost.
   - Momento's first Rust version did not cut latency by itself.
 
-## About this snapshot
+### JVM context at the time
+
+- **Releases:** Java 25 LTS (Sep 2025). Latest: JDK 26 (Mar 2026), JDK 27 (Sep 2026).
+- **Concurrency:** virtual threads GA in Java 21 (Sep 2023). `synchronized` pinning removed in Java 24 (Mar 2025).
+- **GC & memory:** Generational ZGC only (Java 24, Mar 2025). Compact Object Headers in Java 25 (Sep 2025).
+- **Startup:** Leyden AOT class loading/linking (Java 24, Mar 2025), AOT method profiling (Java 25, Sep 2025). GraalVM Native Image for small, fast-starting binaries.
+- **Pending:** Valhalla value classes not final.
+
+<details markdown>
+<summary>
+<b>About this snapshot</b>
+</summary>
 
 - **As of:** 30 Nov 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
@@ -59,13 +70,7 @@ Interpretation, not data. Small, success-biased sample.
   - Wins get blogged, failures and reversals don't.
   - Sources from the target product's vendor are marked *(vendor case study)*.
 
-### JVM context at the time
-
-- **Releases:** Java 25 LTS (Sep 2025). Latest: JDK 26 (Mar 2026), JDK 27 (Sep 2026).
-- **Concurrency:** virtual threads GA in Java 21 (Sep 2023). `synchronized` pinning removed in Java 24 (Mar 2025).
-- **GC & memory:** Generational ZGC only (Java 24, Mar 2025). Compact Object Headers in Java 25 (Sep 2025).
-- **Startup:** Leyden AOT class loading/linking (Java 24, Mar 2025), AOT method profiling (Java 25, Sep 2025). GraalVM Native Image for small, fast-starting binaries.
-- **Pending:** Valhalla value classes not final.
+</details>
 
 ## Timeline
 

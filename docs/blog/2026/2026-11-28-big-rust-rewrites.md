@@ -37,6 +37,11 @@ Interpretation, not data. Small, success-biased sample.
   - Built in parallel, then swapped: WhatsApp, Agoda, Anthropic.
   - Big-bang ports were the exception, and only with a strong test suite as a safety net: Bun, Mold.
 
+<details markdown>
+<summary>
+<b>About this snapshot</b>
+</summary>
+
 ## About this snapshot
 
 - **As of:** 28 Nov 2026.
@@ -49,6 +54,8 @@ Interpretation, not data. Small, success-biased sample.
 - **Bias:**
   - Wins get blogged, failures and reversals don't.
   - Most sources are the team's own write-up.
+
+</details>
 
 ## Timeline
 
