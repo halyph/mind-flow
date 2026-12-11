@@ -3,7 +3,7 @@
 
 ![thumbnail](2026-11-28-big-rust-rewrites/pic0.jpg)
 
-Public Rust rewrites, Mar 2025 – Nov 2026, newest first.
+Public Rust rewrites, Mar 2025 – Dec 2026, newest first.
 
 **Scope:** rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
 
@@ -17,9 +17,9 @@ Interpretation, not data. Small, success-biased sample.
 
 - **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype (Agoda) or as a research goal (Microsoft).
 - **Verification:** teams checked the new code against something independent, not the agents' own tests:
-  - Live traffic shadowed against the old system: Anthropic, Agoda.
+  - Live traffic shadowed against the old system: Anthropic, Agoda, Shopify (over a billion live comparisons against Ruby).
   - Old and new proxies compared side by side: Cloudflare FL2 (Flamingo FL1-vs-FL2 test system).
-  - Byte-identical output: Ladybird, Shopify (planned).
+  - Byte-identical output: Ladybird.
   - Existing test suite or harness: Bun, Ladybird, Comet, tsrs, React Compiler, Spatie, LambdaWorks.
   - Differential fuzzing against the old code: WhatsApp, Chrome fonts (with differential outline and pixel testing).
   - Black-box tests against the service contract: Grab (gRPC).
@@ -27,14 +27,14 @@ Interpretation, not data. Small, success-biased sample.
   - End-to-end tests added before porting started: GitHub.
 - **Failures happen:** Confluent restarted after 3 months; Momento's first version didn't cut latency; tsc-rs restarted.
 - **Why Rust:** drivers that show up repeatedly:
-  - Memory and CPU cost (Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks).
+  - Memory and CPU cost (Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks, Shopify).
   - Memory safety on untrusted input (WhatsApp, Chrome, Pixel, Microsoft, Ubuntu sudo, Bun, Ladybird, Mold).
   - Native binaries for JS tooling (pnpm, Yarn, Vite, Turbopack, React Compiler, tsrs, Codex CLI, Copilot runtime).
   - Electron → GPUI (Discord, Spatie).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
   - Component by component behind interop shims: GitHub Copilot runtime, LambdaWorks.
   - Opt-in first, default later: pnpm, Next.js Turbopack, Vite (Rolldown), Chrome PNG, Codex CLI.
-  - Built in parallel, then swapped: WhatsApp, Agoda, Anthropic.
+  - Built in parallel, then swapped: WhatsApp, Agoda, Anthropic, Shopify (Strangler Fig behind Envoy, shop by shop).
   - Big-bang ports were the exception, and only with a strong test suite as a safety net: Bun, Mold.
 
 <details markdown>
@@ -44,7 +44,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026.
+- **As of:** 28 Nov 2026. Updated 11 Dec 2026 with Shopify's write-up.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
@@ -62,12 +62,12 @@ Interpretation, not data. Small, success-biased sample.
 | # | Date | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- | --- |
 | **2026** | | | | | |
-| 1 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
-| 2 | 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | Rewrite 🤖 | Java (JVM) | v1 crate shipped; restarted after 3 months |
-| 3 | 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | Rewrite 🤖 | Electron / React | 4x less idle memory, ~194x faster on 10K logs |
-| 4 | 2026-11 | [**Discord**: desktop and mobile apps](#discord-desktop-and-mobile-apps) | Rewrite | Electron / React Native | Early build ~290 MB RAM |
-| 5 | 2026-10 | [**LambdaWorks**: JVM microservices](#lambdaworks-jvm-microservices) | Rewrite 🤖 | JVM | ~70% lower server costs, 85.7% less allocated memory |
-| 6 | 2026-10 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite | Ruby | In progress |
+| 1 | 2026-12 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite 🤖 | Ruby | Half the CPU, 48% lower median response time |
+| 2 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
+| 3 | 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | Rewrite 🤖 | Java (JVM) | v1 crate shipped; restarted after 3 months |
+| 4 | 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | Rewrite 🤖 | Electron / React | 4x less idle memory, ~194x faster on 10K logs |
+| 5 | 2026-11 | [**Discord**: desktop and mobile apps](#discord-desktop-and-mobile-apps) | Rewrite | Electron / React Native | Early build ~290 MB RAM |
+| 6 | 2026-10 | [**LambdaWorks**: JVM microservices](#lambdaworks-jvm-microservices) | Rewrite 🤖 | JVM | ~70% lower server costs, 85.7% less allocated memory |
 | 7 | 2026-10 | [**Cloudflare**: tsrs TypeScript compiler](#cloudflare-tsrs-typescript-compiler) | Rewrite 🤖 | Go | Up to 8x faster, 70% less memory |
 | 8 | 2026-10 | [**Prime Intellect**: Prime Agent](#prime-intellect-prime-agent) | Rewrite 🤖 | not stated | Cold start 736 ms → 52 ms |
 | 9 | 2026-10 | [**Mold**: linker](#mold-linker) | Rewrite | C++ | Drop-in replacement, bugs fixed |
@@ -172,14 +172,15 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 
 ### Shopify: storefront renderer
 
-- **When:** Oct 2026 (announced)
-- **Status:** In progress
-- **What:** The storefront renderer, Ruby → Rust.
-- **Why:** Not stated.
-- **How:** The new renderer's output is compared byte for byte with the Ruby one before switching over.
-- **Result:** None published yet.
-- **AI:** Implied: Lütke says Shopify engineers now work as "verification engineers", building harnesses and acceptance tests.
-- **Source:** [Vercel Ship 2026 recap](https://vercel.com/blog/vercel-ship-2026-recap). Tobi Lütke's own words in the fireside "The Third Customer" (video published Oct 22, 2026); no Shopify blog post or GitHub repo found.
+- **When:** Summer 2026 (12 weeks); most traffic moved before Black Friday. Write-up Dec 8, 2026.
+- **Status:** Shipped, serving production traffic
+- **What:** The Storefront Renderer, the Ruby app behind Shopify storefronts (about 140 endpoints: Liquid pages, Storefront GraphQL, Search, UCP), rewritten in Rust.
+- **Why:** The Liquid VM was already Rust, but every read from a shop object crossed into Ruby over FFI; nearly half of CPU time went to Ruby's object model and lock contention, and the global VM lock let only one thread run Ruby at a time. Porting more pieces would only move the boundary.
+- **How:** Strangler Fig migration behind Envoy: live comparisons against the Ruby renderer, mirrored traffic, load tests, then canary shops and the largest shops last. A failover to Ruby and back was rehearsed in a company-wide scale test.
+- **Result:** Less than half the CPU and about half the memory; median server response time down 48%, p90 on freshly rendered pages down about 40%; up to 3x faster FCP and LCP for some large merchants. Through Black Friday and Cyber Monday without a single incident.
+- **By the numbers:** 20 passing specs in week 1 → 34,000+; nearly 20,000 PRs; over a billion live comparisons against Ruby; 80 billion requests on Black Friday, over 1M requests/sec.
+- **AI:** A fleet of AI agents wrote the code, coordinating through a shared message board; engineers built the verification harnesses.
+- **Source:** [Shopify Engineering](https://shopify.engineering/rust) — ⭐ *Must-read: agent fleet coordination, live diffing against Ruby, and the 12-week path to Black Friday.* First announced by Tobi Lütke at [Vercel Ship 2026](https://vercel.com/blog/vercel-ship-2026-recap) (Oct 2026).
 
 ### Cloudflare: tsrs TypeScript compiler
 
