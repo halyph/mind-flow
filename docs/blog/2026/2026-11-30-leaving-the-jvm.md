@@ -1,7 +1,7 @@
 # Leaving the JVM: Public Migrations (2023–2026)
 <!-- tags: rust, golang, cpp, jvm, java, scala, kotlin, snapshot -->
 
-![thumbnail](2026-11-30-leaving-the-jvm/pic0.png)
+![thumbnail](2026-11-30-leaving-the-jvm/pic0.jpg)
 
 Public migrations from the JVM to non-JVM languages (Rust, Go, C++, ...), newest first.
 
