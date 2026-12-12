@@ -594,7 +594,7 @@ Browse blog posts by tag.
 ## rust (6) [↑](#tags)
 
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
-- 2026-11-28 - [Big Rust Rewrites, 2025–2026](../blog/2026/2026-11-28-big-rust-rewrites.md)
+- 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](../blog/2026/2026-11-28-big-rust-rewrites.md)
 - 2025-06-10 - [The State of "Let's Rewrite It in Rust"](../blog/2025/2025-06-10-rewrite-in-rust.md)
 - 2025-06-04 - [Microsoft Gets Rusty: Thoughts on Rust Adoption and C/C++ Departure](../blog/2025/2025-06-04-ms-rusty.md)
 - 2022-11-17 - [Popularity of Programming Languages - 2022](../blog/2022/2022-11-17-prog-lang-pop.md)
@@ -629,7 +629,7 @@ Browse blog posts by tag.
 ## snapshot (2) [↑](#tags)
 
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
-- 2026-11-28 - [Big Rust Rewrites, 2025–2026](../blog/2026/2026-11-28-big-rust-rewrites.md)
+- 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](../blog/2026/2026-11-28-big-rust-rewrites.md)
 
 <a id="spring"></a>
 ## spring (4) [↑](#tags)

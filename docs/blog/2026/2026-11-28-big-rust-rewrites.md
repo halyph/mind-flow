@@ -1,9 +1,9 @@
-# Big Rust Rewrites, 2025–2026
+# Rust Rewrites: Public Migrations (2025–2026)
 <!-- tags: rust, snapshot -->
 
 ![thumbnail](2026-11-28-big-rust-rewrites/pic0.jpg)
 
-Public Rust rewrites, Mar 2025 – Dec 2026, newest first.
+Public Rust rewrites since Mar 2025, newest first.
 
 **Scope:** rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
 
@@ -11,31 +11,35 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 
 **Related:** [Leaving the JVM: Public Migrations (2023–2026)](2026-11-30-leaving-the-jvm.md) — JVM to Rust, Go and C++; shares the JVM → Rust entries.
 
-## My read (Nov 2026)
+## My read
 
 Interpretation, not data. Small, success-biased sample.
 
-- **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype (Agoda) or as a research goal (Microsoft).
-- **Verification:** teams checked the new code against something independent, not the agents' own tests:
-  - Live traffic shadowed against the old system: Anthropic, Agoda, Shopify (over a billion live comparisons against Ruby).
-  - Old and new proxies compared side by side: Cloudflare FL2 (Flamingo FL1-vs-FL2 test system).
-  - Byte-identical output: Ladybird.
-  - Existing test suite or harness: Bun, Ladybird, Comet, tsrs, React Compiler, Flow, Spatie, LambdaWorks.
-  - Differential fuzzing against the old code: WhatsApp, Chrome fonts (with differential outline and pixel testing).
-  - Black-box tests against the service contract: Grab (gRPC).
-  - Adversarial reviewer and verifier agents: Prime Intellect.
-  - End-to-end tests added before porting started: GitHub.
-- **Failures happen:** Confluent restarted after 3 months; Momento's first version didn't cut latency; tsc-rs restarted.
 - **Why Rust:** drivers that show up repeatedly:
-  - Memory and CPU cost (Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks, Shopify).
-  - Memory safety on untrusted input (WhatsApp, Chrome, Pixel, Microsoft, Ubuntu sudo, Bun, Ladybird, Mold).
-  - Native binaries for JS tooling (pnpm, Yarn, Vite, Turbopack, React Compiler, Flow, tsrs, Codex CLI, Copilot runtime).
-  - Electron → GPUI (Discord, Spatie).
+  - *Memory and CPU cost:* Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks, Shopify.
+  - *Memory safety:* WhatsApp, Chrome, Pixel, Microsoft, Ubuntu sudo, Bun, Ladybird, Mold.
+  - *Native binaries for JS toolchains:* pnpm, Yarn, Vite, Turbopack, React Compiler, Flow, tsrs.
+  - *Native binaries instead of Node.js:* Codex CLI, Copilot runtime.
+  - *Electron → GPUI:* Discord, Spatie.
+- **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype (Agoda) or as a research goal (Microsoft).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
-  - Component by component behind interop shims: GitHub Copilot runtime, LambdaWorks.
-  - Opt-in first, default later: pnpm, Next.js Turbopack, Vite (Rolldown), Chrome PNG, Codex CLI.
-  - Built in parallel, then swapped: WhatsApp, Agoda, Anthropic, Shopify (Strangler Fig behind Envoy, shop by shop).
-  - Big-bang ports were the exception, and only with a strong test suite as a safety net: Bun, Mold.
+  - *Component by component behind interop shims:* GitHub Copilot runtime, LambdaWorks.
+  - *Opt-in first, default later:* pnpm, Next.js Turbopack, Vite (Rolldown), Chrome PNG, Codex CLI.
+  - *Built in parallel, then swapped:* WhatsApp, Agoda, Anthropic, Shopify (Strangler Fig behind Envoy, shop by shop).
+  - *Big-bang ports were the exception, and only with a strong test suite as a safety net:* Bun, Mold.
+- **Port first, optimize later:** a faithful port before idiomatic Rust:
+  - *Teams:* Bun, Flow, React Compiler, Ladybird.
+  - Flow's first port was slower than the OCaml original.
+- **Verification:** teams checked the new code against something independent, not the agents' own tests:
+  - *Live traffic shadowed against the old system:* Anthropic, Agoda, Shopify (over a billion live comparisons against Ruby).
+  - *Old and new proxies compared side by side:* Cloudflare FL2 (Flamingo FL1-vs-FL2 test system).
+  - *Byte-identical output:* Ladybird.
+  - *Existing test suite or harness:* Bun, Ladybird, Comet, tsrs, React Compiler, Flow, Spatie, LambdaWorks.
+  - *Differential fuzzing against the old code:* WhatsApp, Chrome fonts (with differential outline and pixel testing).
+  - *Black-box tests against the service contract:* Grab (gRPC).
+  - *Adversarial reviewer and verifier agents:* Prime Intellect.
+  - *End-to-end tests added before porting started:* GitHub.
+- **Failures happen:** Confluent restarted after 3 months; Momento's first version didn't cut latency; tsc-rs (merging into tsrs) restarted.
 
 <details markdown>
 <summary>
@@ -44,7 +48,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026. Updated 11 Dec 2026 with Shopify's write-up, 12 Dec 2026 with Meta's Flow port.
+- **As of:** 28 Nov 2026 (first published), last updated 12 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?

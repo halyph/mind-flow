@@ -7,27 +7,27 @@ Public migrations from the JVM to non-JVM languages (Rust, Go, C++, ...), newest
 
 **Scope:** production rewrites, ports, or replacements of a JVM workload in a non-JVM language, each with a primary public source.
 
-**Related:** [Big Rust Rewrites, 2025–2026](2026-11-28-big-rust-rewrites.md).
+**Related:** [Rust Rewrites: Public Migrations (2025–2026)](2026-11-28-big-rust-rewrites.md).
 
-## My read (Nov 2026)
+## My read
 
 Interpretation, not data. Small, success-biased sample.
 
 - **Why teams leave:**
-  - Tail latency without GC tuning (Agoda, Momento, TypeDB).
-  - Throughput ceiling despite years of JVM tuning (Aurora DSQL).
-  - Memory and startup cost in the cloud (LambdaWorks, Locust, Datadog, croit, Playmat).
-  - Stateful JVM data infra replaced by stateless engines on object storage (Goldsky (WarpStream), Robinhood, Eternal, Radar, Kalvad, Red Hat).
-  - JVM query engines keep the coordinator, swap execution for native code (Meta, Uber, Comet).
+  - *Tail latency without GC tuning:* Agoda, Momento, TypeDB.
+  - *Throughput ceiling despite years of JVM tuning:* Aurora DSQL.
+  - *Memory and startup cost in the cloud:* LambdaWorks, Locust, Datadog, croit, Playmat.
+  - *Stateful JVM data infra replaced by stateless engines on object storage:* Goldsky (WarpStream), Robinhood, Eternal, Radar, Kalvad, Red Hat.
+  - *JVM query engines keep the coordinator, swap execution for native code:* Meta, Uber, Comet.
 - **Target languages:**
-  - **Rust:** data planes, query/storage engines, static analyzers, shared FFI cores. No GC; CPU/memory drive unit cost.
-  - **Go:** Kubernetes operators, management backends, streaming/logging infra. Fast builds and ecosystem fit beat raw CPU.
-  - **C++:** native query engines (Velox) and drop-in database replacements (ScyllaDB, ClickHouse). Mostly product-led; Meta's Prestissimo is the exception.
+  - *Rust:* data planes, query/storage engines, static analyzers, shared FFI cores. No GC; CPU/memory drive unit cost.
+  - *Go:* Kubernetes operators, management backends, streaming/logging infra. Fast builds and ecosystem fit beat raw CPU.
+  - *C++:* native query engines (Velox) and drop-in database replacements (ScyllaDB, ClickHouse). Mostly product-led; Meta's Prestissimo is the exception.
 - **Run old and new side by side:**
-  - Shadow traffic and response diffing (Agoda, Playmat, Uber Velox, Meta).
-  - Dual-writing streams (Eternal, Robinhood).
-  - Upstream test suites (Comet: 24,000+ Spark tests).
-  - Parallel runs, incremental cutover (croit, Goldsky).
+  - *Shadow traffic and response diffing:* Agoda, Playmat, Uber Velox, Meta.
+  - *Dual-writing streams:* Eternal, Robinhood.
+  - *Upstream test suites:* Comet (24,000+ Spark tests).
+  - *Parallel runs, incremental cutover:* croit, Goldsky.
 - **AI moves the bottleneck from typing to design:**
   - Every AI-credited port here targets Rust. None found for C++ or other languages.
   - Agoda shipped Rust with no prior Rust experience, using Copilot.
@@ -53,7 +53,7 @@ Interpretation, not data. Small, success-biased sample.
 <b>About this snapshot</b>
 </summary>
 
-- **As of:** 30 Nov 2026.
+- **As of:** 30 Nov 2026 (first published), last updated 12 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new code?
