@@ -20,7 +20,7 @@ Interpretation, not data. Small, success-biased sample.
   - Live traffic shadowed against the old system: Anthropic, Agoda, Shopify (over a billion live comparisons against Ruby).
   - Old and new proxies compared side by side: Cloudflare FL2 (Flamingo FL1-vs-FL2 test system).
   - Byte-identical output: Ladybird.
-  - Existing test suite or harness: Bun, Ladybird, Comet, tsrs, React Compiler, Spatie, LambdaWorks.
+  - Existing test suite or harness: Bun, Ladybird, Comet, tsrs, React Compiler, Flow, Spatie, LambdaWorks.
   - Differential fuzzing against the old code: WhatsApp, Chrome fonts (with differential outline and pixel testing).
   - Black-box tests against the service contract: Grab (gRPC).
   - Adversarial reviewer and verifier agents: Prime Intellect.
@@ -29,7 +29,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Why Rust:** drivers that show up repeatedly:
   - Memory and CPU cost (Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks, Shopify).
   - Memory safety on untrusted input (WhatsApp, Chrome, Pixel, Microsoft, Ubuntu sudo, Bun, Ladybird, Mold).
-  - Native binaries for JS tooling (pnpm, Yarn, Vite, Turbopack, React Compiler, tsrs, Codex CLI, Copilot runtime).
+  - Native binaries for JS tooling (pnpm, Yarn, Vite, Turbopack, React Compiler, Flow, tsrs, Codex CLI, Copilot runtime).
   - Electron → GPUI (Discord, Spatie).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
   - Component by component behind interop shims: GitHub Copilot runtime, LambdaWorks.
@@ -44,7 +44,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026. Updated 11 Dec 2026 with Shopify's write-up.
+- **As of:** 28 Nov 2026. Updated 11 Dec 2026 with Shopify's write-up, 12 Dec 2026 with Meta's Flow port.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
@@ -77,6 +77,7 @@ Interpretation, not data. Small, success-biased sample.
 | 2026-08 | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | Rewrite | TypeScript (Node.js) | 2–3x faster cyclic peer resolution |
 | 2026-08 | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Replace | Spark (JVM) | No Spark job changes; 24,000+ Spark tests in CI |
 | 2026-07 | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed |
+| 2026-06 | [**Meta**: Flow type checker](#meta-flow-type-checker) | Rewrite 🤖 | OCaml | ~2x faster in most type-checking stages |
 | 2026-06 | [**Meta**: React Compiler](#meta-react-compiler) | Rewrite 🤖 | TypeScript | 3x faster as a Babel plugin |
 | 2026-06 | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Rewrite | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
 | 2026-04 | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | Replace | C | Shipped in Pixel 10 modem; 371 KB footprint |
@@ -285,6 +286,17 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **By the numbers:** About 535K lines of Zig; 11 days; up to 64 agent instances in parallel.
 - **AI:** An agent harness with a pre-release Claude model.
 - **Source:** [Bun blog](https://bun.com/blog/bun-in-rust) — ⭐ *Must-read: the case for an all-at-once mechanical port, adversarial diff-only review, agents clobbering each other's git state.*
+
+### Meta: Flow type checker
+
+- **When:** Jun 17, 2026 (shipped in v0.319)
+- **Status:** Shipped; the `flow-bin` npm package runs the Rust binary
+- **What:** The Flow type checker for JavaScript, OCaml → Rust. The whole OCaml codebase is ported.
+- **Why:** Closer integration with Rust-based JS tools such as SWC and oxlint.
+- **How:** A faithful port: smaller supporting systems first, then the type checker. The first version was "OCaml in Rust syntax", with `Rc` and `RefCell` everywhere, and ran slower than OCaml; the team then fixed memory issues, `Rc`/`RefCell` cycles and algorithmic problems. CI ran the same integration tests the OCaml code had to pass.
+- **Result:** About 2x faster in most type-checking stages, 30–100% faster in the heaviest one, on Meta's large internal codebases.
+- **AI:** Heavily AI-assisted.
+- **Source:** [Flow blog](https://medium.com/flow-type/flows-ocaml-to-rust-port-78b95bcf49e9)
 
 ### Meta: React Compiler
 
