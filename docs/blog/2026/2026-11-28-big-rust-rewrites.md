@@ -16,31 +16,31 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** drivers that show up repeatedly:
-  - *Memory and CPU cost:* Anthropic, OpenAI, Grab, Agoda, AWS, Goldsky, LambdaWorks, Shopify, GitGuardian, LiteLLM.
-  - *Memory safety:* WhatsApp, Chrome, giflib, Pixel, Microsoft, Ubuntu sudo, Bun, Ladybird, Mold.
-  - *Native binaries for JS toolchains:* pnpm, Yarn, Vite, Turbopack, React Compiler, Flow, tsrs, Astro.
-  - *Native binaries instead of Node.js:* Codex CLI, Copilot runtime, OpenCode Browse.
-  - *Electron → GPUI:* Discord, Spatie.
-  - *Simpler architecture, one language:* InfluxData.
-- **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype (Agoda) or as a research goal (Microsoft).
+  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core).
+  - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
+  - *Native binaries for JS toolchains:* [pnpm](#pnpm-v12-package-manager), [Yarn](#yarn-yarn-6), [Vite](#vite-vite-8--rolldown), [Turbopack](#vercel-nextjs-16--turbopack), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [tsrs](#cloudflare-tsrs-typescript-compiler), [Astro](#astro-astro-7).
+  - *Native binaries instead of Node.js:* [Codex CLI](#openai-codex-cli), [Copilot runtime](#github-copilot-runtime), [OpenCode Browse](#opencode-browse-cli).
+  - *Electron → GPUI:* [Discord](#discord-desktop-and-mobile-apps), [Spatie](#spatie-ray-4).
+  - *Simpler architecture, one language:* [InfluxData](#influxdata-account-and-resource-apis).
+- **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype ([Agoda](#agoda-feature-store)) or as a research goal ([Microsoft](#microsoft-research-program)).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
-  - *Component by component behind interop shims:* GitHub Copilot runtime, LambdaWorks, GitGuardian (PyO3, with a dispatcher running both).
-  - *Opt-in first, default later:* pnpm, Next.js Turbopack, Vite (Rolldown), Chrome PNG, Codex CLI, LiteLLM (route by route).
-  - *Built in parallel, then swapped:* WhatsApp, Agoda, Anthropic, Shopify (Strangler Fig behind Envoy, shop by shop), InfluxData (Strangler Fig behind a Rust proxy, endpoint by endpoint).
-  - *Big-bang ports were the exception, and only with a strong test suite as a safety net:* Bun, Mold.
+  - *Component by component behind interop shims:* [GitHub Copilot runtime](#github-copilot-runtime), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (PyO3, with a dispatcher running both).
+  - *Opt-in first, default later:* [pnpm](#pnpm-v12-package-manager), [Next.js Turbopack](#vercel-nextjs-16--turbopack), [Vite (Rolldown)](#vite-vite-8--rolldown), [Chrome PNG](#google-chrome-png-decoder), [Codex CLI](#openai-codex-cli), [LiteLLM](#litellm-ai-gateway-core) (route by route).
+  - *Built in parallel, then swapped:* [WhatsApp](#whatsapp-media-library), [Agoda](#agoda-feature-store), [Anthropic](#anthropic-messages-api), [Shopify](#shopify-storefront-renderer) (Strangler Fig behind Envoy, shop by shop), [InfluxData](#influxdata-account-and-resource-apis) (Strangler Fig behind a Rust proxy, endpoint by endpoint).
+  - *Big-bang ports were the exception, and only with a strong test suite as a safety net:* [Bun](#bun-runtime), [Mold](#mold-linker).
 - **Port first, optimize later:** a faithful port before idiomatic Rust:
-  - *Teams:* Bun, Flow, React Compiler, Ladybird.
-  - Flow's first port was slower than the OCaml original.
+  - *Teams:* [Bun](#bun-runtime), [Flow](#meta-flow-type-checker), [React Compiler](#meta-react-compiler), [Ladybird](#ladybird-libjs-frontend).
+  - [Flow](#meta-flow-type-checker)'s first port was slower than the OCaml original.
 - **Verification:** teams checked the new code against something independent, not the agents' own tests:
-  - *Live traffic shadowed against the old system:* Anthropic, Agoda, Shopify (over a billion live comparisons against Ruby), LiteLLM.
-  - *Old and new proxies compared side by side:* Cloudflare FL2 (Flamingo FL1-vs-FL2 test system).
-  - *Byte-identical output:* Ladybird.
-  - *Existing test suite or harness:* Bun, Ladybird, Comet, tsrs, React Compiler, Flow, Spatie, LambdaWorks, GitGuardian (internal consumers' suites).
-  - *Differential fuzzing against the old code:* WhatsApp, Chrome fonts (with differential outline and pixel testing), giflib (plus 30M+ real GIFs).
-  - *Black-box tests against the service contract:* Grab (gRPC).
-  - *Adversarial reviewer and verifier agents:* Prime Intellect.
-  - *Tests added before porting started:* GitHub (end-to-end), InfluxData (integration tests run against Go first).
-- **Failures happen:** Confluent restarted after 3 months; Momento's first version didn't cut latency; tsc-rs (merging into tsrs) restarted.
+  - *Live traffic shadowed against the old system:* [Anthropic](#anthropic-messages-api), [Agoda](#agoda-feature-store), [Shopify](#shopify-storefront-renderer) (over a billion live comparisons against Ruby), [LiteLLM](#litellm-ai-gateway-core).
+  - *Old and new proxies compared side by side:* [Cloudflare FL2](#cloudflare-fl2-proxy) (Flamingo FL1-vs-FL2 test system).
+  - *Byte-identical output:* [Ladybird](#ladybird-libjs-frontend).
+  - *Existing test suite or harness:* [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Comet](#datafusion-comet-spark-execution), [tsrs](#cloudflare-tsrs-typescript-compiler), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [Spatie](#spatie-ray-4), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (internal consumers' suites).
+  - *Differential fuzzing against the old code:* [WhatsApp](#whatsapp-media-library), [Chrome fonts](#google-chrome-fonts) (with differential outline and pixel testing), [giflib](#google-giflib) (plus 30M+ real GIFs).
+  - *Black-box tests against the service contract:* [Grab](#grab-counter-service) (gRPC).
+  - *Adversarial reviewer and verifier agents:* [Prime Intellect](#prime-intellect-prime-agent).
+  - *Tests added before porting started:* [GitHub](#github-copilot-runtime) (end-to-end), [InfluxData](#influxdata-account-and-resource-apis) (integration tests run against Go first).
+- **Failures happen:** [Confluent](#confluent-kafka-client) restarted after 3 months; [Momento](#momento-data-plane)'s first version didn't cut latency; [tsc-rs](#cloudflare-tsrs-typescript-compiler) (merging into tsrs) restarted.
 - **Counterpoints:** a rewrite is cheap; the project around the code isn't:
   - *[curl](https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/) (Daniel Stenberg, Nov 2026):* agent forks turned 185K lines of C into 340K lines of Rust in weeks, but miss 300+ upstream commits, about 200 of them bugfixes.
   - *[Heng Li](https://lh3.github.io/2026/04/17/the-ai-rewrite-dilemma) (Apr 2026):* agents port a tool like minimap2 in days; the original maintainers are left uneasy, and long-term maintenance is unclear.
