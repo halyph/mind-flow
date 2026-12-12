@@ -1,7 +1,6 @@
 order: asc
 sort_type: natural
 nav:
-    - Languages
     - My Tools: tools.md
     - Worth Reading: worth-reading.md
     - ...

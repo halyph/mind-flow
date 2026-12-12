@@ -3,6 +3,7 @@ sort_type: natural
 nav:
     - index.md
     - howtos
+    - Languages
     - Lang-Go
     - Lang-Python
     - Lang-Java
