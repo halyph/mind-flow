@@ -1,102 +1,53 @@
----
-tags:
-  - java
-  - scala
-  - python
-  - golang
-  - clojure
----
-
 # My Programming Languages Ranking
 
-I like selecting programming languages based on my subjective criteria.
+My subjective ranking of programming languages.
 
-## Programming Languages
+## Current Focus (2026)
+
+- **Golang** — main language: back-end, CLI, infrastructure.
+- **Python** — scripting, ML/DS/DE, AI.
+- **TypeScript** — web, coding-agent harnesses and tooling (Pi, OpenCode).
+- **Rust** — slow-burn: systems understanding and code review.
+
+## Ranking
 
 - 🥇 **Golang**, **Python**
 - 🥈 TypeScript
 - 🥉 Rust, C
 
-### Tech Radar
+### Language by Domain
 
-| **Domains**            | **Languages** |
-|------------------------|---------------|
-| **Back-End**           | Golang |
-| **Scripting**          | Python |
-| **Infrastructure**     | Golang |
-| **CLI**                | Golang |
-| **ML/DS/DE**           | Python |
-| **Web**                | TypeScript |
-| **Desktop**            | Python |
-| **GenAI**              | Python, TypeScript |
-| **System programming** | C, Rust |
+| Domain             | Language |
+|--------------------|----------|
+| Back-End           | Golang |
+| Infrastructure     | Golang |
+| CLI                | Golang |
+| Scripting          | Python |
+| ML/DS/DE           | Python |
+| AI                 | Python, TypeScript |
+| Web                | TypeScript |
+| System programming | Rust, C |
 
-## On HOLD
+## On Hold
 
-- JVM:
-  - Groovy
-  - Kotlin
-  - Clojure
-- System / Low-level Programming:
-  - Zig
-  - C++
-  - Swift
-  - Objective-C (MacOS)
-  - Nim
-  - D
-  - Odin
-  - C3
-- Web
-  - Elm
-  - PureScript
-  - CoffeeScript
-  - Scala.js
-  - ClojureScript
-- Misc
-  - C#
-  - Erlang
+- JVM: Java, Scala, Kotlin, Groovy, Clojure
+- System / Low-level: C++, Swift, Objective-C (macOS), Nim, D, Zig, Odin, C3
+- Web: Elm, PureScript, CoffeeScript, Scala.js, ClojureScript
+- Misc: C#, Erlang
 
-### Replaced by **Scala**
+### Replaced by Python
 
-*When I talk about Scala, I mean **Functional Programming**. It doesn't mean it's better than others. It's just my choice.*
+- Scripting: Ruby, Perl, Lua, Tcl, PHP
+- Math/ML/DS: R, Matlab, Julia
 
-- Haskell
-- OCaml
-- F#
-- Elm
-- Clojure
-- Elixir
+## Archive
 
-The following three FP languages are the most interesting to me: *Haskell*, *OCaml*, and *Scala*.
-
-### Replaced by **Python**
-
-*I utilized many scripting languages in the past, but today Python covers both scripting and math/ML areas.*
-
-- *Scripting*:
-  - Ruby
-  - Groovy
-  - Perl
-  - Lua
-  - Tcl
-  - PHP
-- *Math/ML/DS*:
-  - R
-  - Matlab
-  - Julia
-
-### Replaced by **Clojure**
-
-*I barely touched List-family languages, but I would use Clojure over any other Lisp.*
-
-- Common Lisp
-- newLISP
-- Scheme
-- Racket
+- *FP via Scala:* Haskell, OCaml, F#, Elixir. Haskell and OCaml were the most interesting.
+- *Lisp via Clojure:* Common Lisp, newLISP, Scheme, Racket.
 
 ## References
 
-List of ratings I used regularly while checking language popularity.
+Ratings I use to check language popularity.
 
 - [TIOBE Index](https://www.tiobe.com/tiobe-index/)
 - [PYPL PopularitY of Programming Language Index](https://pypl.github.io/PYPL.html)
