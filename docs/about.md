@@ -25,3 +25,4 @@ I am not sure whether it will be valuable for other people. So you are warned �
 - *"If you’re thinking without writing, you only think you’re thinking"* - Leslie Lamport
 - *"Hard times create strong men, strong men create good times, good times create weak men, and weak men create hard times"*
 - *"Likability is a jail"* - John Mulaney
+- *"Nobody ever gets credit for fixing problems that never happend"* - Nelson Repenning, John Sterman
