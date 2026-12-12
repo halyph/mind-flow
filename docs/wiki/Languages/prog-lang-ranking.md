@@ -11,8 +11,8 @@ My subjective ranking of programming languages.
 
 ## Ranking
 
-- 🥇 **Golang**, **Python**
-- 🥈 TypeScript
+- 🥇 **Golang**
+- 🥈 Python, TypeScript
 - 🥉 Rust, C
 
 ### Language by Domain
