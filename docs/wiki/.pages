@@ -4,8 +4,4 @@ nav:
     - index.md
     - howtos
     - Languages
-    - Lang-Go
-    - Lang-Python
-    - Lang-Java
-    - Lang-JS
     - ...
