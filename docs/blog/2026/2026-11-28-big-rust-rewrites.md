@@ -53,7 +53,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026 (first published), last updated 12 Dec 2026.
+- **As of:** 28 Nov 2026 (first published), last updated 13 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
@@ -85,18 +85,18 @@ Interpretation, not data. Small, success-biased sample.
 | 2026-09 | [**OpenAI**: Habitat storage](#openai-habitat-storage) | Rewrite 🤖 | Python | 6x CPU, 15x memory efficiency |
 | 2026-09 | [**Google**: Chrome XML parser](#google-chrome-xml-parser) | Rewrite | C | Removes XML memory corruption classes |
 | 2026-08 | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | Rewrite | TypeScript (Node.js) | 2–3x faster cyclic peer resolution |
-| 2026-08 | [**Google**: giflib](#google-giflib) | Rewrite 🤖 | C | In production; sandbox removed |
+| 2026-08 | [**Google**: giflib](#google-giflib) | Rewrite 🤖 | C | In production; sandbox removed; more libraries next |
 | 2026-08 | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Replace | Spark (JVM) | No Spark job changes; 24,000+ Spark tests in CI |
-| 2026-07 | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed |
-| 2026-06 | [**LiteLLM**: AI gateway core](#litellm-ai-gateway-core) | Rewrite | Python | ~15x throughput on the forwarding path (benchmark) |
+| 2026-07 | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed; C/C++ libraries next (merged, unreleased) |
+| 2026-06 | [**LiteLLM**: AI gateway core](#litellm-ai-gateway-core) | Rewrite | Python | In progress; ~15x throughput on the forwarding path (benchmark) |
 | 2026-06 | [**Astro**: Astro 7](#astro-astro-7) | Rewrite | Go compiler + JS Markdown | 15–61% faster builds (compiler alone ~6%) |
 | 2026-06 | [**Meta**: Flow type checker](#meta-flow-type-checker) | Rewrite 🤖 | OCaml | ~2x faster in most type-checking stages |
 | 2026-06 | [**Meta**: React Compiler](#meta-react-compiler) | Rewrite 🤖 | TypeScript | 3x faster as a Babel plugin |
-| 2026-06 | [**GitGuardian**: secret-detection engine](#gitguardian-secret-detection-engine) | Rewrite 🤖 | Python | ~3x faster |
+| 2026-06 | [**GitGuardian**: secret-detection engine](#gitguardian-secret-detection-engine) | Rewrite 🤖 | Python | ~3x faster; ggshield CLI next (in progress) |
 | 2026-06 | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Rewrite | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
 | 2026-04 | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | Replace | C | Shipped in Pixel 10 modem; 371 KB footprint |
 | 2026-03 | [**Vite**: Vite 8 / Rolldown](#vite-vite-8--rolldown) | Rewrite | Rollup (JS) + esbuild (Go) | 10–30x faster than Rollup; single bundler |
-| 2026-03 | [**Lix**: core engine](#lix-core-engine) | Rewrite | JavaScript | 33x faster file writes (median) |
+| 2026-03 | [**Lix**: core engine](#lix-core-engine) | Rewrite | JavaScript | Rewrite complete, release not confirmed; 33x faster file writes (median) |
 | 2026-02 | [**Ladybird**: LibJS frontend](#ladybird-libjs-frontend) | Rewrite 🤖 | C++ | 25K lines in 2 weeks, zero regressions |
 | 2026-02 | [**Meta**: messaging library](#meta-messaging-library) | Rewrite | C | No figures published |
 | 2026-01 | [**Yarn**: Yarn 6](#yarn-yarn-6) | Rewrite | TypeScript (Node.js) | Warm Next.js install 577 ms → 184 ms |
@@ -293,7 +293,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 ### Google: giflib
 
 - **When:** Aug 24, 2026
-- **Status:** Shipped in Google's production infrastructure (image processing services)
+- **Status:** Shipped in Google's production infrastructure (image processing services). More complex libraries are next.
 - **What:** giflib (about 3,000 lines of C), replaced by an ABI-compatible Rust drop-in.
 - **Why:** Memory-safety risk in C dependencies that parse untrusted data.
 - **How:** A one-shot translation of the whole C codebase with Gemini, then iteration on the FFI layer. Experts reviewed the `unsafe` FFI code; LLM adversarial reviews on top.
@@ -329,8 +329,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 
 ### LiteLLM: AI gateway core
 
-- **When:** Jun 22, 2026 (announced). OCR on Rust by default since v1.102.0 (Sep 2026); `/v1/messages` on Rust, opt-in, since v1.112.0.
-- **Status:** In progress; `/chat/completions` still runs on Python
+- **When:** Jun 22, 2026 (announced)
+- **Status:** In progress. OCR on Rust by default since v1.102.0; routing core on Rust since v1.110.0; `/v1/messages` on Rust, opt-in via `LITELLM_RUST_FIRST`, since v1.112.0. `/chat/completions` and other routes still run on Python.
 - **What:** The core of the LiteLLM AI gateway, Python → Rust: request, response and stream-chunk transforms, token counting, error normalization. The router and then the full server follow.
 - **Why:** High CPU and memory use under load, including pods killed for running out of memory.
 - **How:** Route by route (OCR, then `/v1/messages`, then `/chat/completions`), each switch gated by a parity check, with shadow traffic, percentage cutover and Python as a fallback.
@@ -419,7 +419,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 ### Lix: core engine
 
 - **When:** Mar 4, 2026
-- **Status:** Rewrite complete (benchmarks compare v0.5 with `next`)
+- **Status:** Rewrite complete (benchmarks compare v0.5 with `next`); release not confirmed
 - **What:** The Lix engine (SQL preprocessing and validation), JavaScript → Rust.
 - **Why:** The custom JavaScript SQL parser was fragile; Rust brings sqlparser-rs and cel-rust, and one engine for several language bindings.
 - **How:** Rewrites SQL before it reaches SQLite, and batches per-row callbacks, which used to cross the JS–WASM boundary, into bulk operations.
