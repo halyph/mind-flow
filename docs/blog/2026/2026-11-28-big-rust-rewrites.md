@@ -44,7 +44,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Counterpoints:** a rewrite is cheap; the project around the code isn't:
   - *[curl](https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/) (Daniel Stenberg, Nov 2026):* agent forks turned 185K lines of C into 340K lines of Rust in weeks, but miss 300+ upstream commits, about 200 of them bugfixes.
   - *[Heng Li](https://lh3.github.io/2026/04/17/the-ai-rewrite-dilemma) (Apr 2026):* agents port a tool like minimap2 in days; the original maintainers are left uneasy, and long-term maintenance is unclear.
-  - *[ClickHouse](https://clickhouse.com/blog/rust) (Jun 2026):* adds Rust components to its C++ codebase; a full rewrite "would be a waste of time".
+  - *[ClickHouse](https://clickhouse.com/blog/rust) (Jun 2026):* adds Rust components to its C++ codebase; a full rewrite "would be a waste of time". Its Rust components brought [672 vendored Rust dependencies](https://clickhouse.com/blog/alexey-p99-2025-rust-in-clickhouse), against 156 C++ libraries.
 
 <details markdown>
 <summary>
@@ -286,7 +286,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **What:** The pnpm package manager, rewritten from TypeScript on Node.js to Rust.
 - **Why:** Eliminate Node.js runtime startup overhead and speed up filesystem-heavy installs and dependency resolution.
 - **How:** Merged into the main pnpm monorepo in May 2026, and rolled out incrementally as an opt-in backend across v11.2–v11.10 before becoming stable in v12.0.0.
-- **Result:** Deterministic lockfiles; large workspaces with many dependency cycles resolve peers 2–3x faster with about 25% less memory. On btrfs, materializing `node_modules` takes roughly half the time.
+- **Result:** Deterministic lockfiles; large workspaces with many dependency cycles resolve peers 2–3x faster with about 25% less memory. On btrfs, materializing `node_modules` takes roughly half the time. Repeat install with everything warm: 505 ms → 15 ms ([pnpm benchmarks](https://pnpm.io/benchmarks), Dec 2026).
 - **AI:** Not stated in the release post.
 - **Source:** [pnpm 12.0 release blog](https://pnpm.io/blog/releases/12.0)
 
