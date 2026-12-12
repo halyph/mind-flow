@@ -8,4 +8,5 @@ nav:
     - Lang-JS
     - Lang-Scala
     - Lang-Zig
+    - Lang-OCaml
     - ...
