@@ -16,7 +16,7 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** drivers that show up repeatedly:
-  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core).
+  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust).
   - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
   - *Native binaries for JS toolchains:* [pnpm](#pnpm-v12-package-manager), [Yarn](#yarn-yarn-6), [Vite](#vite-vite-8--rolldown), [Turbopack](#vercel-nextjs-16--turbopack), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [tsrs](#cloudflare-tsrs-typescript-compiler), [Astro](#astro-astro-7).
   - *Native binaries instead of Node.js:* [Codex CLI](#openai-codex-cli), [Copilot runtime](#github-copilot-runtime), [OpenCode Browse](#opencode-browse-cli).
@@ -31,6 +31,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Port first, optimize later:** a faithful port before idiomatic Rust:
   - *Teams:* [Bun](#bun-runtime), [Flow](#meta-flow-type-checker), [React Compiler](#meta-react-compiler), [Ladybird](#ladybird-libjs-frontend).
   - [Flow](#meta-flow-type-checker)'s first port was slower than the OCaml original.
+  - Counterexample: [Laravel](#laravel-laravel-rust) rebuilt the framework as idiomatic Rust rather than porting it line by line.
 - **Verification:** teams checked the new code against something independent, not the agents' own tests:
   - *Live traffic shadowed against the old system:* [Anthropic](#anthropic-messages-api), [Agoda](#agoda-feature-store), [Shopify](#shopify-storefront-renderer) (over a billion live comparisons against Ruby), [LiteLLM](#litellm-ai-gateway-core).
   - *Old and new proxies compared side by side:* [Cloudflare FL2](#cloudflare-fl2-proxy) (Flamingo FL1-vs-FL2 test system).
@@ -53,7 +54,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026 (first published), last updated 13 Dec 2026.
+- **As of:** 28 Nov 2026 (first published), last updated 14 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
@@ -72,6 +73,7 @@ Interpretation, not data. Small, success-biased sample.
 | --- | --- | --- | --- | --- |
 | **2026** | | | | |
 | 2026-12 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite 🤖 | Ruby | Half the CPU, 48% lower median response time |
+| 2026-12 | [**Laravel**: Laravel Rust](#laravel-laravel-rust) | Rewrite 🤖 | PHP | Beta; ~18x throughput in a simple benchmark; PHP continues in parallel |
 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
 | 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | Rewrite 🤖 | Java (JVM) | v1 crate shipped; restarted after 3 months |
 | 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | Rewrite 🤖 | Electron / React | 4x less idle memory, ~194x faster on 10K logs |
@@ -128,6 +130,29 @@ Interpretation, not data. Small, success-biased sample.
 ## Rewrites
 
 One snapshot per rewrite, in table order. Figures are as reported by each company.
+
+### Shopify: storefront renderer
+
+- **When:** Summer 2026 (12 weeks); most traffic moved before Black Friday. Write-up Dec 8, 2026.
+- **Status:** Shipped, serving production traffic
+- **What:** The Storefront Renderer, the Ruby app behind Shopify storefronts (about 140 endpoints: Liquid pages, Storefront GraphQL, Search, UCP), rewritten in Rust.
+- **Why:** The Liquid VM was already Rust, but every read from a shop object crossed into Ruby over FFI; nearly half of CPU time went to Ruby's object model and lock contention, and the global VM lock let only one thread run Ruby at a time. Porting more pieces would only move the boundary.
+- **How:** Strangler Fig migration behind Envoy: live comparisons against the Ruby renderer, mirrored traffic, load tests, then canary shops and the largest shops last. A failover to Ruby and back was rehearsed in a company-wide scale test.
+- **Result:** Less than half the CPU and about half the memory; median server response time down 48%, p90 on freshly rendered pages down about 40%; up to 3x faster FCP and LCP for some large merchants. Through Black Friday and Cyber Monday without a single incident.
+- **By the numbers:** 20 passing specs in week 1 → 34,000+; nearly 20,000 PRs; over a billion live comparisons against Ruby; 80 billion requests on Black Friday, over 1M requests/sec.
+- **AI:** A fleet of AI agents wrote the code, coordinating through a shared message board; engineers built the verification harnesses.
+- **Source:** [Shopify Engineering](https://shopify.engineering/rust) — ⭐ *Must-read: agent fleet coordination, live diffing against Ruby, and the 12-week path to Black Friday.* First announced by Tobi Lütke at [Vercel Ship 2026](https://vercel.com/blog/vercel-ship-2026-recap) (Oct 2026).
+
+### Laravel: Laravel Rust
+
+- **When:** Dec 1, 2026 (first beta)
+- **Status:** Beta; the PHP framework continues in parallel
+- **What:** The Laravel framework rebuilt in Rust on Axum and Tokio: routing, validation, models, queues, workflows, mail, broadcasting, Inertia. Near feature parity with Laravel PHP.
+- **Why:** Stay relevant as "humans will increasingly neither write nor manually read application code"; strict compilers as guardrails, plus performance.
+- **How:** Not a line-by-line port but Laravel "reimagined in idiomatic Rust", by Taylor Otwell in about two months.
+- **Result:** In a simple benchmark app, 1,774 vs 97 successful requests per second (~18x). At a steady 50 req/s, latency is comparable; the difference is CPU use.
+- **AI:** Heavy use of cloud agents; no tool named.
+- **Source:** [Laravel blog](https://laravel.com/blog/introducing-laravel-for-rust), [Taylor Otwell's letter](https://laravel.com/blog/a-letter-to-the-laravel-community) and [benchmark post](https://laravel.com/blog/laravel-rust-benchmark)
 
 ### Anthropic: Messages API
 
@@ -197,18 +222,6 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Result:** Server costs fell by about 70%; allocated production memory fell by 85.7%; fewer deployments and simpler CI.
 - **AI:** Coding agents orchestrated by Pogon handled implementation, automated checks, and review fixes within engineer-approved boundaries.
 - **Source:** [LambdaWorks blog](https://www.lambdaworks.io/blog/jvm-to-rust-migration-with-software-factory)
-
-### Shopify: storefront renderer
-
-- **When:** Summer 2026 (12 weeks); most traffic moved before Black Friday. Write-up Dec 8, 2026.
-- **Status:** Shipped, serving production traffic
-- **What:** The Storefront Renderer, the Ruby app behind Shopify storefronts (about 140 endpoints: Liquid pages, Storefront GraphQL, Search, UCP), rewritten in Rust.
-- **Why:** The Liquid VM was already Rust, but every read from a shop object crossed into Ruby over FFI; nearly half of CPU time went to Ruby's object model and lock contention, and the global VM lock let only one thread run Ruby at a time. Porting more pieces would only move the boundary.
-- **How:** Strangler Fig migration behind Envoy: live comparisons against the Ruby renderer, mirrored traffic, load tests, then canary shops and the largest shops last. A failover to Ruby and back was rehearsed in a company-wide scale test.
-- **Result:** Less than half the CPU and about half the memory; median server response time down 48%, p90 on freshly rendered pages down about 40%; up to 3x faster FCP and LCP for some large merchants. Through Black Friday and Cyber Monday without a single incident.
-- **By the numbers:** 20 passing specs in week 1 → 34,000+; nearly 20,000 PRs; over a billion live comparisons against Ruby; 80 billion requests on Black Friday, over 1M requests/sec.
-- **AI:** A fleet of AI agents wrote the code, coordinating through a shared message board; engineers built the verification harnesses.
-- **Source:** [Shopify Engineering](https://shopify.engineering/rust) — ⭐ *Must-read: agent fleet coordination, live diffing against Ruby, and the 12-week path to Black Friday.* First announced by Tobi Lütke at [Vercel Ship 2026](https://vercel.com/blog/vercel-ship-2026-recap) (Oct 2026).
 
 ### Cloudflare: tsrs TypeScript compiler
 
