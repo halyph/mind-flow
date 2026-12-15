@@ -2,9 +2,9 @@
 
 Browse blog posts by tag.
 
-**📊 186 posts • 85 tags**
+**📊 187 posts • 85 tags**
 
-**Top Tags**: [java (50)](#java) • [python (24)](#python) • [ruby (24)](#ruby) • [scala (21)](#scala) • [golang (17)](#golang) • [conference (14)](#conference) • [thoughts (14)](#thoughts)
+**Top Tags**: [java (50)](#java) • [python (24)](#python) • [ruby (24)](#ruby) • [scala (21)](#scala) • [golang (17)](#golang) • [thoughts (15)](#thoughts) • [conference (14)](#conference)
 
 
 <div style="text-align: center;">
@@ -591,8 +591,9 @@ Browse blog posts by tag.
 - 2009-12-27 - [Why I've chosen Ruby as main scripting language for my toolbox](../blog/2009/2009-12-27-why-i-chosen-ruby-as-main-scripting.md)
 
 <a id="rust"></a>
-## rust (6) [↑](#tags)
+## rust (7) [↑](#tags)
 
+- 2026-12-15 - [Rustify Everything](../blog/2026/2026-12-15-rustify-everything.md)
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](../blog/2026/2026-11-28-big-rust-rewrites.md)
 - 2025-06-10 - [The State of "Let's Rewrite It in Rust"](../blog/2025/2025-06-10-rewrite-in-rust.md)
@@ -658,8 +659,9 @@ Browse blog posts by tag.
 - 2014-10-20 - [Switching to Textmate 2](../blog/2014/2014-10-20-switching-to-textmate-2.md)
 
 <a id="thoughts"></a>
-## thoughts (14) [↑](#tags)
+## thoughts (15) [↑](#tags)
 
+- 2026-12-15 - [Rustify Everything](../blog/2026/2026-12-15-rustify-everything.md)
 - 2026-05-10 - [Default Config Values are Actually Hidden Landmines](../blog/2026/2026-05-10-default-config-vals.md)
 - 2026-03-24 - [LinkedIn and road to hell](../blog/2026/2026-03-24-linkedin-road-to-hell.md)
 - 2026-01-23 - [No more Telegram](../blog/2026/2026-01-23-delete-telegram.md)

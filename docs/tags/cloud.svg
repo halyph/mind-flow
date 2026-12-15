@@ -25,12 +25,12 @@
     <text x="237.45332236161653" y="176.84933559090064" font-size="23" fill="#8B5CF6">golang</text>
   </a>
 
-  <a href="./#conference" target="_parent">
-    <text x="341.78227867172063" y="217.50385735791838" font-size="21" fill="#10B981">conference</text>
+  <a href="./#thoughts" target="_parent">
+    <text x="152.80222716628106" y="217.73454758351767" font-size="22" fill="#10B981">thoughts</text>
   </a>
 
-  <a href="./#thoughts" target="_parent">
-    <text x="155.20222716628106" y="217.43454758351766" font-size="21" fill="#00ADD8">thoughts</text>
+  <a href="./#conference" target="_parent">
+    <text x="341.78227867172063" y="217.50385735791838" font-size="21" fill="#00ADD8">conference</text>
   </a>
 
   <a href="./#groovy" target="_parent">
@@ -45,16 +45,16 @@
     <text x="364.30597837457134" y="283.4306634788133" font-size="17" fill="#6366F1">review</text>
   </a>
 
+  <a href="./#rust" target="_parent">
+    <text x="356.13764857574756" y="326.06116245038703" font-size="16" fill="#007396">rust</text>
+  </a>
+
   <a href="./#haskell" target="_parent">
-    <text x="170.4931025375662" y="289.4618652093694" font-size="15" fill="#007396">haskell</text>
+    <text x="170.4931025375662" y="289.4618652093694" font-size="15" fill="#3776AB">haskell</text>
   </a>
 
   <a href="./#make" target="_parent">
-    <text x="357.33764857574755" y="325.7611624503871" font-size="15" fill="#3776AB">make</text>
-  </a>
-
-  <a href="./#rust" target="_parent">
-    <text x="328.59531402388563" y="177.02668161972912" font-size="15" fill="#CC342D">rust</text>
+    <text x="328.59531402388563" y="177.02668161972912" font-size="15" fill="#CC342D">make</text>
   </a>
 
   <a href="./#blog" target="_parent">

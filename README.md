@@ -7,8 +7,9 @@
 _Another attempt of blogging or personal knowledge base_
 <br /><br /><br />
 
-## 2026 · 17
+## 2026 · 18
 
+- 2026-12-15 - [Rustify Everything](docs/blog/2026/2026-12-15-rustify-everything.md)
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](docs/blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](docs/blog/2026/2026-11-28-big-rust-rewrites.md)
 - 2026-11-27 - [Go Parallel Builds: 14 Binaries, One go build](docs/blog/2026/2026-11-27-go-parallel-builds.md)
