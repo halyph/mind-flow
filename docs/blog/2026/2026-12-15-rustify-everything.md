@@ -40,7 +40,6 @@ Source: AWS SVP Dave Treadwell, [*The Information*](https://bsky.app/profile/the
 - **Reddit (`r/ProgrammerHumor`):** [stillRunningOnHopesAndPrayers](https://www.reddit.com/r/ProgrammerHumor/comments/1ygsmkn/stillrunningonhopesandprayers/): Developer reactions, including former Amazon engineers debating legacy bloat vs. Rust gains.
 
 </details>
-<br />
 
 ## My take
 
