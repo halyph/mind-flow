@@ -14,31 +14,31 @@ Public migrations from the JVM to non-JVM languages (Rust, Go, C++, ...), newest
 Interpretation, not data. Small, success-biased sample.
 
 - **Why teams leave:**
-  - *Tail latency without GC tuning:* Agoda, Momento, TypeDB.
-  - *Throughput ceiling despite years of JVM tuning:* Aurora DSQL.
-  - *Memory and startup cost in the cloud:* LambdaWorks, Locust, Datadog, croit, Playmat.
-  - *Stateful JVM data infra replaced by stateless engines on object storage:* Goldsky (WarpStream), Robinhood, Eternal, Radar, Kalvad, Red Hat.
-  - *JVM query engines keep the coordinator, swap execution for native code:* Meta, Uber, Comet.
+  - *Tail latency without GC tuning:* [Agoda](#agoda-feature-store-serving), [Momento](#momento-data-plane--control-plane), [TypeDB](#typedb-30-core-database-engine).
+  - *Throughput ceiling despite years of JVM tuning:* [Aurora DSQL](#aws-aurora-dsql-database).
+  - *Memory and startup cost in the cloud:* [LambdaWorks](#lambdaworks-microservices-platform), [Locust](#locust-k8s-operator-v20-controller), [Datadog](#datadog-static-code-analyzer), [croit](#croit-ceph-management-backend), [Playmat](#playmat-rules-engine--server).
+  - *Stateful JVM data infra replaced by stateless engines on object storage:* [Goldsky](#goldsky-blockchain-event-backbone) (WarpStream), [Robinhood](#robinhood-logging-streaming-pipeline), [Eternal](#eternal-logging--benchmarking-pipelines), [Radar](#radar-horizondb-geocoding-engine), [Kalvad](#kalvad-multi-cloud-log-management), [Red Hat](#red-hat-openshift-logging-60).
+  - *JVM query engines keep the coordinator, swap execution for native code:* [Meta](#meta-presto-workers-prestissimo), Uber ([Velox](#uber-presto-on-velox), [Gluten](#uber-spark-on-gluten)), [Comet](#apache-datafusion-comet-spark-accelerator).
 - **Target languages:**
   - *Rust:* data planes, query/storage engines, static analyzers, shared FFI cores. No GC; CPU/memory drive unit cost.
   - *Go:* Kubernetes operators, management backends, streaming/logging infra. Fast builds and ecosystem fit beat raw CPU.
-  - *C++:* native query engines (Velox) and drop-in database replacements (ScyllaDB, ClickHouse). Mostly product-led; Meta's Prestissimo is the exception.
+  - *C++:* native query engines (Velox) and drop-in database replacements (ScyllaDB at [Freshworks](#freshworks-audit-log-storage), ClickHouse at [Didi](#didi-log-storage)). Mostly product-led; [Meta's Prestissimo](#meta-presto-workers-prestissimo) is the exception.
 - **Run old and new side by side:**
-  - *Shadow traffic and response diffing:* Agoda, Playmat, Uber Velox, Meta.
-  - *Dual-writing streams:* Eternal, Robinhood.
-  - *Upstream test suites:* Comet (24,000+ Spark tests).
-  - *Parallel runs, incremental cutover:* croit, Goldsky.
+  - *Shadow traffic and response diffing:* [Agoda](#agoda-feature-store-serving), [Playmat](#playmat-rules-engine--server), [Uber Velox](#uber-presto-on-velox), [Meta](#meta-presto-workers-prestissimo).
+  - *Dual-writing streams:* [Eternal](#eternal-logging--benchmarking-pipelines), [Robinhood](#robinhood-logging-streaming-pipeline).
+  - *Upstream test suites:* [Comet](#apache-datafusion-comet-spark-accelerator) (24,000+ Spark tests).
+  - *Parallel runs, incremental cutover:* [croit](#croit-ceph-management-backend), [Goldsky](#goldsky-turbo-streaming-pipelines).
 - **AI moves the bottleneck from typing to design:**
   - Every AI-credited port here targets Rust. None found for C++ or other languages.
-  - Agoda shipped Rust with no prior Rust experience, using Copilot.
-  - LambdaWorks automated repeated ports with agent workflows.
-  - Confluent restarted after 3 months of AI translation; FFI, signals, and error handling took 6 designs.
+  - [Agoda](#agoda-feature-store-serving) shipped Rust with no prior Rust experience, using Copilot.
+  - [LambdaWorks](#lambdaworks-microservices-platform) automated repeated ports with agent workflows.
+  - [Confluent](#confluent-non-java-kafka-clients) restarted after 3 months of AI translation; FFI, signals, and error handling took 6 designs.
 - **Day-one costs:**
-  - Trendyol's first Go consumer had under a third of Scala's throughput until tuned.
-  - croit's Go code is ~133% larger than the Kotlin code.
-  - Locust's v1↔v2 CRD conversion webhooks took longer than the rewrite.
-  - Robinhood traded 0.2s → 0.45s logging latency for 45% lower cost.
-  - Momento's first Rust version did not cut latency by itself.
+  - [Trendyol](#trendyol-tech-perses-kafka-consumer)'s first Go consumer had under a third of Scala's throughput until tuned.
+  - [croit](#croit-ceph-management-backend)'s Go code is ~133% larger than the Kotlin code.
+  - [Locust](#locust-k8s-operator-v20-controller)'s v1↔v2 CRD conversion webhooks took longer than the rewrite.
+  - [Robinhood](#robinhood-logging-streaming-pipeline) traded 0.2s → 0.45s logging latency for 45% lower cost.
+  - [Momento](#momento-data-plane--control-plane)'s first Rust version did not cut latency by itself.
 
 ### JVM context at the time
 
