@@ -56,7 +56,7 @@ Interpretation, not data. Small, success-biased sample.
 
 - **As of:** 28 Nov 2026 (first published), last updated 19 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
-- **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
+- **Month:** when the source was published, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
   - **Rewrite** — the team or project did.
   - **Replace** — someone else; the team adopted an existing Rust project (sudo-rs and uutils, `hickory-proto`, the `png` crate, DataFusion Comet).
@@ -69,62 +69,62 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Timeline
 
-| Date | Rewrite | Type | From | Result |
+| Month | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
 | **2026** | | | | |
-| 2026-12 | [**OpenCode**: Desktop and Web UI](#opencode-desktop-and-web-ui) | Rewrite | Electron / SolidJS | Up to 100x faster, per release notes (no baseline) |
-| 2026-12 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite 🤖 | Ruby | Half the CPU, 48% lower median response time |
-| 2026-12 | [**Laravel**: Laravel Rust](#laravel-laravel-rust) | Rewrite 🤖 | PHP | Beta; ~18x throughput in a simple benchmark; PHP continues in parallel |
-| 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
-| 2026-11 | [**Confluent**: Kafka client](#confluent-kafka-client) | Rewrite 🤖 | Java (JVM) | v1 crate shipped; restarted after 3 months |
-| 2026-11 | [**Spatie**: Ray 4](#spatie-ray-4) | Rewrite 🤖 | Electron / React | 4x less idle memory, ~194x faster on 10K logs |
-| 2026-11 | [**Discord**: desktop and mobile apps](#discord-desktop-and-mobile-apps) | Rewrite | Electron / React Native | Early build ~290 MB RAM |
-| 2026-11 | [**OpenCode**: Browse CLI](#opencode-browse-cli) | Rewrite 🤖 | TypeScript (Node.js + Playwright) | 5.6 MB binary; relay idles at 6–20 MB |
-| 2026-10 | [**LambdaWorks**: JVM microservices](#lambdaworks-jvm-microservices) | Rewrite 🤖 | JVM | ~70% lower server costs, 85.7% less allocated memory |
-| 2026-10 | [**Cloudflare**: tsrs TypeScript compiler](#cloudflare-tsrs-typescript-compiler) | Rewrite 🤖 | Go | Up to 8x faster, 70% less memory |
-| 2026-10 | [**Prime Intellect**: Prime Agent](#prime-intellect-prime-agent) | Rewrite 🤖 | not stated | Cold start 736 ms → 52 ms |
-| 2026-10 | [**Mold**: linker](#mold-linker) | Rewrite | C++ | Drop-in replacement, bugs fixed |
-| 2026-09 | [**GitHub**: Copilot runtime](#github-copilot-runtime) | Rewrite 🤖 | TypeScript | 832K lines in 128 PRs |
-| 2026-09 | [**OpenAI**: Habitat storage](#openai-habitat-storage) | Rewrite 🤖 | Python | 6x CPU, 15x memory efficiency |
-| 2026-09 | [**Google**: Chrome XML parser](#google-chrome-xml-parser) | Rewrite | C | Removes XML memory corruption classes |
-| 2026-08 | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | Rewrite | TypeScript (Node.js) | 2–3x faster cyclic peer resolution |
-| 2026-08 | [**Google**: giflib](#google-giflib) | Rewrite 🤖 | C | In production; sandbox removed; more libraries next |
-| 2026-08 | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Replace | Spark (JVM) | No Spark job changes; 24,000+ Spark tests in CI |
-| 2026-07 | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed; C/C++ libraries next (merged, unreleased) |
-| 2026-06 | [**LiteLLM**: AI gateway core](#litellm-ai-gateway-core) | Rewrite | Python | In progress; ~15x throughput on the forwarding path (benchmark) |
-| 2026-06 | [**Astro**: Astro 7](#astro-astro-7) | Rewrite | Go compiler + JS Markdown | 15–61% faster builds (compiler alone ~6%) |
-| 2026-06 | [**Meta**: Flow type checker](#meta-flow-type-checker) | Rewrite 🤖 | OCaml | ~2x faster in most type-checking stages |
-| 2026-06 | [**Meta**: React Compiler](#meta-react-compiler) | Rewrite 🤖 | TypeScript | 3x faster as a Babel plugin |
-| 2026-06 | [**GitGuardian**: secret-detection engine](#gitguardian-secret-detection-engine) | Rewrite 🤖 | Python | ~3x faster; ggshield CLI next (in progress) |
-| 2026-06 | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Rewrite | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
-| 2026-04 | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | Replace | C | Shipped in Pixel 10 modem; 371 KB footprint |
-| 2026-03 | [**Vite**: Vite 8 / Rolldown](#vite-vite-8--rolldown) | Rewrite | Rollup (JS) + esbuild (Go) | 10–30x faster than Rollup; single bundler |
-| 2026-03 | [**Lix**: core engine](#lix-core-engine) | Rewrite | JavaScript | Rewrite complete, release not confirmed; 33x faster file writes (median) |
-| 2026-02 | [**Ladybird**: LibJS frontend](#ladybird-libjs-frontend) | Rewrite 🤖 | C++ | 25K lines in 2 weeks, zero regressions |
-| 2026-02 | [**Meta**: messaging library](#meta-messaging-library) | Rewrite | C | No figures published |
-| 2026-01 | [**Yarn**: Yarn 6](#yarn-yarn-6) | Rewrite | TypeScript (Node.js) | Warm Next.js install 577 ms → 184 ms |
-| 2026-01 | [**WhatsApp**: media library](#whatsapp-media-library) | Rewrite | C++ | 160K → 90K lines |
-| 2026-01 | [**X**: For You algorithm](#x-for-you-algorithm) | Rewrite | Scala (JVM) | Rebuilt in Rust + Python; production use not verified |
-| 2026-01 | [**TypeDB**: 3.0 core engine](#typedb-30-core-engine) | Rewrite | Java (JVM) | No GC pauses, no RocksDB JNI copies |
+| Dec | [**OpenCode**: Desktop and Web UI](#opencode-desktop-and-web-ui) | Rewrite | Electron / SolidJS | Up to 100x faster, per release notes (no baseline) |
+| Dec | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite 🤖 | Ruby | Half the CPU, 48% lower median response time |
+| Dec | [**Laravel**: Laravel Rust](#laravel-laravel-rust) | Rewrite 🤖 | PHP | Beta; ~18x throughput in a simple benchmark; PHP continues in parallel |
+| Nov | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
+| Nov | [**Confluent**: Kafka client](#confluent-kafka-client) | Rewrite 🤖 | Java (JVM) | v1 crate shipped; restarted after 3 months |
+| Nov | [**Spatie**: Ray 4](#spatie-ray-4) | Rewrite 🤖 | Electron / React | 4x less idle memory, ~194x faster on 10K logs |
+| Nov | [**Discord**: desktop and mobile apps](#discord-desktop-and-mobile-apps) | Rewrite | Electron / React Native | Early build ~290 MB RAM |
+| Nov | [**OpenCode**: Browse CLI](#opencode-browse-cli) | Rewrite 🤖 | TypeScript (Node.js + Playwright) | 5.6 MB binary; relay idles at 6–20 MB |
+| Oct | [**LambdaWorks**: JVM microservices](#lambdaworks-jvm-microservices) | Rewrite 🤖 | JVM | ~70% lower server costs, 85.7% less allocated memory |
+| Oct | [**Cloudflare**: tsrs TypeScript compiler](#cloudflare-tsrs-typescript-compiler) | Rewrite 🤖 | Go | Up to 8x faster, 70% less memory |
+| Oct | [**Prime Intellect**: Prime Agent](#prime-intellect-prime-agent) | Rewrite 🤖 | not stated | Cold start 736 ms → 52 ms |
+| Oct | [**Mold**: linker](#mold-linker) | Rewrite | C++ | Drop-in replacement, bugs fixed |
+| Sep | [**GitHub**: Copilot runtime](#github-copilot-runtime) | Rewrite 🤖 | TypeScript | 832K lines in 128 PRs |
+| Sep | [**OpenAI**: Habitat storage](#openai-habitat-storage) | Rewrite 🤖 | Python | 6x CPU, 15x memory efficiency |
+| Sep | [**Google**: Chrome XML parser](#google-chrome-xml-parser) | Rewrite | C | Removes XML memory corruption classes |
+| Aug | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | Rewrite | TypeScript (Node.js) | 2–3x faster cyclic peer resolution |
+| Aug | [**Google**: giflib](#google-giflib) | Rewrite 🤖 | C | In production; sandbox removed; more libraries next |
+| Aug | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Replace | Spark (JVM) | No Spark job changes; 24,000+ Spark tests in CI |
+| Jul | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed; C/C++ libraries next (merged, unreleased) |
+| Jun | [**LiteLLM**: AI gateway core](#litellm-ai-gateway-core) | Rewrite | Python | In progress; ~15x throughput on the forwarding path (benchmark) |
+| Jun | [**Astro**: Astro 7](#astro-astro-7) | Rewrite | Go compiler + JS Markdown | 15–61% faster builds (compiler alone ~6%) |
+| Jun | [**Meta**: Flow type checker](#meta-flow-type-checker) | Rewrite 🤖 | OCaml | ~2x faster in most type-checking stages |
+| Jun | [**Meta**: React Compiler](#meta-react-compiler) | Rewrite 🤖 | TypeScript | 3x faster as a Babel plugin |
+| Jun | [**GitGuardian**: secret-detection engine](#gitguardian-secret-detection-engine) | Rewrite 🤖 | Python | ~3x faster; ggshield CLI next (in progress) |
+| Jun | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Rewrite | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
+| Apr | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | Replace | C | Shipped in Pixel 10 modem; 371 KB footprint |
+| Mar | [**Vite**: Vite 8 / Rolldown](#vite-vite-8--rolldown) | Rewrite | Rollup (JS) + esbuild (Go) | 10–30x faster than Rollup; single bundler |
+| Mar | [**Lix**: core engine](#lix-core-engine) | Rewrite | JavaScript | Rewrite complete, release not confirmed; 33x faster file writes (median) |
+| Feb | [**Ladybird**: LibJS frontend](#ladybird-libjs-frontend) | Rewrite 🤖 | C++ | 25K lines in 2 weeks, zero regressions |
+| Feb | [**Meta**: messaging library](#meta-messaging-library) | Rewrite | C | No figures published |
+| Jan | [**Yarn**: Yarn 6](#yarn-yarn-6) | Rewrite | TypeScript (Node.js) | Warm Next.js install 577 ms → 184 ms |
+| Jan | [**WhatsApp**: media library](#whatsapp-media-library) | Rewrite | C++ | 160K → 90K lines |
+| Jan | [**X**: For You algorithm](#x-for-you-algorithm) | Rewrite | Scala (JVM) | Rebuilt in Rust + Python; production use not verified |
+| Jan | [**TypeDB**: 3.0 core engine](#typedb-30-core-engine) | Rewrite | Java (JVM) | No GC pauses, no RocksDB JNI copies |
 | **2025** | | | | |
-| 2025-12 | [**Microsoft**: research program](#microsoft-research-program) | Rewrite 🤖 | C / C++ | Goal: 1M lines per engineer-month |
-| 2025-11 | [**Momento**: data plane](#momento-data-plane) | Rewrite | Kotlin (JVM) | 3-year migration |
-| 2025-10 | [**Vercel**: Next.js 16 / Turbopack](#vercel-nextjs-16--turbopack) | Rewrite | Webpack (JS) | 2–5x faster builds, up to 10x Fast Refresh |
-| 2025-10 | [**Canonical**: Ubuntu sudo and coreutils](#canonical-ubuntu-sudo-and-coreutils) | Replace | C | Default in Ubuntu 25.10 |
-| 2025-10 | [**Agoda**: Feature Store](#agoda-feature-store) | Rewrite 🤖 | Scala (JVM) | 84% lower cost at 5x traffic |
-| 2025-09 | [**Cloudflare**: FL2 proxy](#cloudflare-fl2-proxy) | Rewrite | NGINX / LuaJIT | 10 ms faster median, 25% boost |
-| 2025-09 | [**Microsoft**: DirectWriteCore](#microsoft-directwritecore) | Rewrite | C++ | 154K lines in 6 months |
-| 2025-09 | [**Proton**: Mail mobile apps](#proton-mail-mobile-apps) | Rewrite | Kotlin (Android) and Swift | 80% of code shared |
-| 2025-08 | [**Google**: Chrome PNG decoder](#google-chrome-png-decoder) | Replace | libpng (C) | Shipped in Chrome 139; `libpng` removed from Blink |
-| 2025-08 | [**Radar**: geocoding](#radar-geocoding) | Rewrite | Elasticsearch (JVM) + MongoDB | One Rust service replaced both; 1,000 QPS/core |
-| 2025-07 | [**InfluxData**: account and resource APIs](#influxdata-account-and-resource-apis) | Rewrite | Go | 5 engineers, 3 months, zero downtime |
-| 2025-06 | [**Grab**: Counter Service](#grab-counter-service) | Rewrite | Go | 70% infrastructure savings |
-| 2025-06 | [**Microsoft**: SymCrypt](#microsoft-symcrypt) | Rewrite | C | No figures published |
-| 2025-05 | [**OpenAI**: Codex CLI](#openai-codex-cli) | Rewrite | TypeScript | No Node.js needed |
-| 2025-05 | [**AWS**: Aurora DSQL](#aws-aurora-dsql) | Rewrite | Kotlin (JVM) | 10x throughput in one component vs tuned Kotlin |
-| 2025-05 | [**Meta**: Pyrefly](#meta-pyrefly) | Rewrite | OCaml (Pyre) | Checks 1.8M lines/sec; succeeds Pyre |
-| 2025-04 | [**Statsig**: server SDK core](#statsig-server-sdk-core) | Rewrite | Java (JVM), Node, Python, Elixir | Up to 5x faster evaluation |
-| 2025-03 | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
+| Dec | [**Microsoft**: research program](#microsoft-research-program) | Rewrite 🤖 | C / C++ | Goal: 1M lines per engineer-month |
+| Nov | [**Momento**: data plane](#momento-data-plane) | Rewrite | Kotlin (JVM) | 3-year migration |
+| Oct | [**Vercel**: Next.js 16 / Turbopack](#vercel-nextjs-16--turbopack) | Rewrite | Webpack (JS) | 2–5x faster builds, up to 10x Fast Refresh |
+| Oct | [**Canonical**: Ubuntu sudo and coreutils](#canonical-ubuntu-sudo-and-coreutils) | Replace | C | Default in Ubuntu 25.10 |
+| Oct | [**Agoda**: Feature Store](#agoda-feature-store) | Rewrite 🤖 | Scala (JVM) | 84% lower cost at 5x traffic |
+| Sep | [**Cloudflare**: FL2 proxy](#cloudflare-fl2-proxy) | Rewrite | NGINX / LuaJIT | 10 ms faster median, 25% boost |
+| Sep | [**Microsoft**: DirectWriteCore](#microsoft-directwritecore) | Rewrite | C++ | 154K lines in 6 months |
+| Sep | [**Proton**: Mail mobile apps](#proton-mail-mobile-apps) | Rewrite | Kotlin (Android) and Swift | 80% of code shared |
+| Aug | [**Google**: Chrome PNG decoder](#google-chrome-png-decoder) | Replace | libpng (C) | Shipped in Chrome 139; `libpng` removed from Blink |
+| Aug | [**Radar**: geocoding](#radar-geocoding) | Rewrite | Elasticsearch (JVM) + MongoDB | One Rust service replaced both; 1,000 QPS/core |
+| Jul | [**InfluxData**: account and resource APIs](#influxdata-account-and-resource-apis) | Rewrite | Go | 5 engineers, 3 months, zero downtime |
+| Jun | [**Grab**: Counter Service](#grab-counter-service) | Rewrite | Go | 70% infrastructure savings |
+| Jun | [**Microsoft**: SymCrypt](#microsoft-symcrypt) | Rewrite | C | No figures published |
+| May | [**OpenAI**: Codex CLI](#openai-codex-cli) | Rewrite | TypeScript | No Node.js needed |
+| May | [**AWS**: Aurora DSQL](#aws-aurora-dsql) | Rewrite | Kotlin (JVM) | 10x throughput in one component vs tuned Kotlin |
+| May | [**Meta**: Pyrefly](#meta-pyrefly) | Rewrite | OCaml (Pyre) | Checks 1.8M lines/sec; succeeds Pyre |
+| Apr | [**Statsig**: server SDK core](#statsig-server-sdk-core) | Rewrite | Java (JVM), Node, Python, Elixir | Up to 5x faster evaluation |
+| Mar | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
 
 🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
 
