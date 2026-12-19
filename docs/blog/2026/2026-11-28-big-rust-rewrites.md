@@ -128,6 +128,15 @@ Interpretation, not data. Small, success-biased sample.
 
 🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
 
+**Same company:**
+
+- **Cloudflare:** [tsrs](#cloudflare-tsrs-typescript-compiler), [FL2 proxy](#cloudflare-fl2-proxy)
+- **Google:** [Chrome XML](#google-chrome-xml-parser), [giflib](#google-giflib), [Pixel baseband](#google-pixel-baseband-dns-parser), [Chrome PNG](#google-chrome-png-decoder), [Chrome fonts](#google-chrome-fonts)
+- **Meta:** [Flow](#meta-flow-type-checker), [React Compiler](#meta-react-compiler), [messaging library](#meta-messaging-library), [WhatsApp](#whatsapp-media-library), [Pyrefly](#meta-pyrefly)
+- **Microsoft:** [research program](#microsoft-research-program), [DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt)
+- **OpenAI:** [Habitat storage](#openai-habitat-storage), [Codex CLI](#openai-codex-cli)
+- **OpenCode:** [Desktop and Web UI](#opencode-desktop-and-web-ui), [Browse CLI](#opencode-browse-cli)
+
 ## Rewrites
 
 One snapshot per rewrite, in table order. Figures are as reported by each company.
