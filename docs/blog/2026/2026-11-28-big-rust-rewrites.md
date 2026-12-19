@@ -20,7 +20,7 @@ Interpretation, not data. Small, success-biased sample.
   - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
   - *Native binaries for JS toolchains:* [pnpm](#pnpm-v12-package-manager), [Yarn](#yarn-yarn-6), [Vite](#vite-vite-8--rolldown), [Turbopack](#vercel-nextjs-16--turbopack), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [tsrs](#cloudflare-tsrs-typescript-compiler), [Astro](#astro-astro-7).
   - *Native binaries instead of Node.js:* [Codex CLI](#openai-codex-cli), [Copilot runtime](#github-copilot-runtime), [OpenCode Browse](#opencode-browse-cli).
-  - *Electron → GPUI:* [Discord](#discord-desktop-and-mobile-apps), [Spatie](#spatie-ray-4).
+  - *Leaving Electron:* [Discord](#discord-desktop-and-mobile-apps) and [Spatie](#spatie-ray-4) (GPUI), [OpenCode Desktop](#opencode-desktop-and-web-ui) (Rune).
   - *Simpler architecture, one language:* [InfluxData](#influxdata-account-and-resource-apis).
 - **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype ([Agoda](#agoda-feature-store)) or as a research goal ([Microsoft](#microsoft-research-program)).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
@@ -54,7 +54,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026 (first published), last updated 14 Dec 2026.
+- **As of:** 28 Nov 2026 (first published), last updated 19 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
@@ -72,6 +72,7 @@ Interpretation, not data. Small, success-biased sample.
 | Date | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
 | **2026** | | | | |
+| 2026-12 | [**OpenCode**: Desktop and Web UI](#opencode-desktop-and-web-ui) | Rewrite | Electron / SolidJS | Up to 100x faster, per release notes (no baseline) |
 | 2026-12 | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite 🤖 | Ruby | Half the CPU, 48% lower median response time |
 | 2026-12 | [**Laravel**: Laravel Rust](#laravel-laravel-rust) | Rewrite 🤖 | PHP | Beta; ~18x throughput in a simple benchmark; PHP continues in parallel |
 | 2026-11 | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
@@ -130,6 +131,21 @@ Interpretation, not data. Small, success-biased sample.
 ## Rewrites
 
 One snapshot per rewrite, in table order. Figures are as reported by each company.
+
+### OpenCode: Desktop and Web UI
+
+- **When:** Dec 17, 2026 (v2.6.0; PR merged Dec 13)
+- **Status:** Shipped; the beta desktop channel is retired
+- **What:** OpenCode Desktop and the Web UI, from Electron and SolidJS to Rune, a native Rust/GPU client. The same Rust app runs in the browser via WebAssembly and WebGPU.
+- **Why:** Not stated.
+- **How:** The separate `opencode-rune` repo was merged into the monorepo with its history, replacing the Electron and SolidJS packages in one PR. Automatic migration from v2.5.1. Electron-era GUI plugins need an update to a new plugin API.
+- **Result:** Up to 100x faster, as low as 40 MB CPU / 90 MB GPU memory in Windows Task Manager, up to 40% smaller installers. Release-notes claims: no baseline or benchmark method given.
+- **Trade-offs:**
+  - "Zero Chromium at launch": with the `browser` setting on, Desktop downloads a ~134–186 MB browser engine shortly after launch.
+  - Higher platform floor: macOS 13+, Windows 10 1803+, Linux glibc 2.31+.
+  - The Web UI needs WebAssembly JSPI (Chrome/Edge 137+, Firefox 153+, Safari 27+).
+- **AI:** Not stated.
+- **Source:** [OpenCode v2.6.0 changelog](https://opencode.ai/changelog/v2.6.0) and [pull request #70567](https://github.com/anomalyco/opencode/pull/70567)
 
 ### Shopify: storefront renderer
 
