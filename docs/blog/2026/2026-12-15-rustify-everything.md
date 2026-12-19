@@ -43,7 +43,7 @@ Source: AWS SVP Dave Treadwell, [*The Information*](https://bsky.app/profile/the
 
 ## My take
 
-So what? For me, this is a big signal.
+This is more than another rewrite story.
 Amazon is one of the best-known JVM shops, and AI is making large rewrites affordable.
 
 "Let's rewrite it in Rust" is no longer a meme.
