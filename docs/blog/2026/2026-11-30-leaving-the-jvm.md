@@ -55,7 +55,7 @@ Interpretation, not data. Small, success-biased sample.
 
 - **As of:** 30 Nov 2026 (first published), last updated 12 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
-- **Date:** publication date of the source, not when the work happened. **When** gives the actual timeline if known.
+- **Month:** when the source was published, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new code?
   - **Rewrite** — the team did. Includes in-house engines replacing JVM infra (Radar HorizonDB, Goldsky Streamling).
   - **Replace** — the team adopted an existing non-JVM product (WarpStream, Quickwit, ClickHouse, Comet, Gluten, ScyllaDB).
@@ -74,57 +74,44 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Timeline
 
-| Date | Migration | Type | From | To | Result |
+| Month | Migration | Type | From | To | Result |
 | --- | --- | --- | --- | --- | --- |
 | **2026** | | | | | |
-| 2026 | [Meta: Presto Workers (Prestissimo)](#meta-presto-workers-prestissimo) | Rewrite | Presto (Java workers) | C++ | Java workers retired Dec 2025; ~2–5x lower latency, less hardware |
-| 2026-11 | [Confluent: Non-Java Kafka Clients](#confluent-non-java-kafka-clients) | Rewrite | Java | Rust 🤖 | v1 crate shipped; restarted after 3 months of AI translation, 6 designs for timeouts/signals |
-| 2026-11 | [Playmat: Rules Engine & Server](#playmat-rules-engine--server) | Rewrite | Java | Rust 🤖 | In progress; idle 200–350 MB RSS (Java) → 10–30 MB target (Rust); 8–12 CPU-s per AI game |
-| 2026-11 | [Uber: Presto on Velox](#uber-presto-on-velox) | Replace | Presto (Java workers) | C++ | ~90% of eligible Presto traffic; 3.06x less CPU, 2.4x faster (shadow test) |
-| 2026-11 | [Uber: Spark on Gluten](#uber-spark-on-gluten) | Replace | Apache Spark (JVM) | C++ | ~3.5x faster, 3.4x less CPU on migrated jobs |
-| 2026-10 | [LambdaWorks: Microservices Platform](#lambdaworks-microservices-platform) | Rewrite | JVM microservices | Rust 🤖 | ~70% lower server costs, 85.7% less memory |
-| 2026-09 | [croit: Ceph Management Backend](#croit-ceph-management-backend) | Rewrite | Kotlin | Go | ~300 → ~90 MiB footprint, image -19%, dev iteration up to 30% faster |
-| 2026-08 | [Eternal: Logging & Benchmarking Pipelines](#eternal-logging--benchmarking-pipelines) | Replace | Apache Kafka (JVM) | Go | 60% cheaper than self-hosted Kafka, 80% than managed; cluster creation 30 min → seconds |
-| 2026-08 | [Apache DataFusion Comet: Spark Accelerator](#apache-datafusion-comet-spark-accelerator) | Replace | Apache Spark (JVM) | Rust | 1.0 GA; no user code changes |
-| 2026-06 | [Goldsky: Turbo Streaming Pipelines](#goldsky-turbo-streaming-pipelines) | Rewrite | Apache Flink (JVM) | Rust | >30x less compute (>10 → 0.3 cores); <5s restarts |
-| 2026-02 | [Locust K8s Operator: v2.0 Controller](#locust-k8s-operator-v20-controller) | Rewrite | Java | Go | Startup ~60s → <1s, idle memory 256 → 64 MB, image 128 → 30–34 MB |
-| 2026-01 | [X: "For You" Recommendation Algorithm](#x-for-you-recommendation-algorithm) | Rewrite | Scala | Rust + Python | Rebuild open-sourced, replaces 2023 Scala codebase; repo still ~16% Scala (Dec 2026) |
-| 2026-01 | [TypeDB: 3.0 Core Database Engine](#typedb-30-core-database-engine) | Rewrite | Java | Rust | No GC pauses, no RocksDB JNI copies; shipped in 3.0 |
+| Nov | [Confluent: Non-Java Kafka Clients](#confluent-non-java-kafka-clients) | Rewrite | Java | Rust 🤖 | v1 crate shipped; restarted after 3 months of AI translation, 6 designs for timeouts/signals |
+| Nov | [Playmat: Rules Engine & Server](#playmat-rules-engine--server) | Rewrite | Java | Rust 🤖 | In progress; idle 200–350 MB RSS (Java) → 10–30 MB target (Rust); 8–12 CPU-s per AI game |
+| Nov | [Uber: Presto on Velox](#uber-presto-on-velox) | Replace | Presto (Java workers) | C++ | ~90% of eligible Presto traffic; 3.06x less CPU, 2.4x faster (shadow test) |
+| Nov | [Uber: Spark on Gluten](#uber-spark-on-gluten) | Replace | Apache Spark (JVM) | C++ | ~3.5x faster, 3.4x less CPU on migrated jobs |
+| Oct | [LambdaWorks: Microservices Platform](#lambdaworks-microservices-platform) | Rewrite | JVM microservices | Rust 🤖 | ~70% lower server costs, 85.7% less memory |
+| Sep | [croit: Ceph Management Backend](#croit-ceph-management-backend) | Rewrite | Kotlin | Go | ~300 → ~90 MiB footprint, image -19%, dev iteration up to 30% faster |
+| Aug | [Meta: Presto Workers (Prestissimo)](#meta-presto-workers-prestissimo) | Rewrite | Presto (Java workers) | C++ | Java workers retired Dec 2025; ~2–5x lower latency, less hardware |
+| Aug | [Eternal: Logging & Benchmarking Pipelines](#eternal-logging--benchmarking-pipelines) | Replace | Apache Kafka (JVM) | Go | 60% cheaper than self-hosted Kafka, 80% than managed; cluster creation 30 min → seconds |
+| Aug | [Apache DataFusion Comet: Spark Accelerator](#apache-datafusion-comet-spark-accelerator) | Replace | Apache Spark (JVM) | Rust | 1.0 GA; no user code changes |
+| Jun | [Goldsky: Turbo Streaming Pipelines](#goldsky-turbo-streaming-pipelines) | Rewrite | Apache Flink (JVM) | Rust | >30x less compute (>10 → 0.3 cores); <5s restarts |
+| Feb | [Locust K8s Operator: v2.0 Controller](#locust-k8s-operator-v20-controller) | Rewrite | Java | Go | Startup ~60s → <1s, idle memory 256 → 64 MB, image 128 → 30–34 MB |
+| Jan | [X: "For You" Recommendation Algorithm](#x-for-you-recommendation-algorithm) | Rewrite | Scala | Rust + Python | Rebuild open-sourced, replaces 2023 Scala codebase; repo still ~16% Scala (Dec 2026) |
+| Jan | [TypeDB: 3.0 Core Database Engine](#typedb-30-core-database-engine) | Rewrite | Java | Rust | No GC pauses, no RocksDB JNI copies; shipped in 3.0 |
 | **2025** | | | | | |
-| 2025-12 | [Robinhood: Logging Streaming Pipeline](#robinhood-logging-streaming-pipeline) | Replace | Apache Kafka (JVM) | Go | 45% lower cost (-36% compute, -13% storage, no inter-AZ fees) |
-| 2025-11 | [Momento: Data Plane & Control Plane](#momento-data-plane--control-plane) | Rewrite | Kotlin | Rust | Zero-downtime cutover over ~3 years; first Rust version did not cut latency by itself |
-| 2025-10 | [Agoda: Feature Store Serving](#agoda-feature-store-serving) | Rewrite | Scala | Rust 🤖 | 5x traffic at ~15% of baseline memory; Scala would cost ~6.3x more compute |
-| 2025-08 | [Goldsky: Blockchain Event Backbone](#goldsky-blockchain-event-backbone) | Replace | Apache Kafka (JVM) | Go | >10x cheaper; 3.7 PiB, 41,000+ partitions |
-| 2025-08 | [Radar: HorizonDB Geocoding Engine](#radar-horizondb-geocoding-engine) | Rewrite | Elasticsearch (JVM) + MongoDB | Rust | 1,000 QPS/core, <1 ms reverse geocoding; saves high five figures/month |
-| 2025-06 | [Open edX (Tutor): Courseware Search](#open-edx-tutor-courseware-search) | Replace | Elasticsearch (JVM) | Rust | Meilisearch default in Tutor v20; no JVM memory or licensing issues |
-| 2025-05 | [AWS: Aurora DSQL Database](#aws-aurora-dsql-database) | Rewrite | Kotlin | Rust | 2–3k → 30k TPS in one component; data and control planes 100% Rust |
-| 2025-04 | [Statsig: Server-Side SDK Core](#statsig-server-side-sdk-core) | Rewrite | Java (+ 4 languages) | Rust | Up to 5x faster evaluation; later 8–12x less baseline memory |
-| 2025-03 | [Freshworks: Audit Log Storage](#freshworks-audit-log-storage) | Replace | Cassandra (JVM) | C++ | Fewer machines, lower cost, simpler operations |
+| Dec | [Robinhood: Logging Streaming Pipeline](#robinhood-logging-streaming-pipeline) | Replace | Apache Kafka (JVM) | Go | 45% lower cost (-36% compute, -13% storage, no inter-AZ fees) |
+| Nov | [Momento: Data Plane & Control Plane](#momento-data-plane--control-plane) | Rewrite | Kotlin | Rust | Zero-downtime cutover over ~3 years; first Rust version did not cut latency by itself |
+| Oct | [Agoda: Feature Store Serving](#agoda-feature-store-serving) | Rewrite | Scala | Rust 🤖 | 5x traffic at ~15% of baseline memory; Scala would cost ~6.3x more compute |
+| Aug | [Goldsky: Blockchain Event Backbone](#goldsky-blockchain-event-backbone) | Replace | Apache Kafka (JVM) | Go | >10x cheaper; 3.7 PiB, 41,000+ partitions |
+| Aug | [Radar: HorizonDB Geocoding Engine](#radar-horizondb-geocoding-engine) | Rewrite | Elasticsearch (JVM) + MongoDB | Rust | 1,000 QPS/core, <1 ms reverse geocoding; saves high five figures/month |
+| Jun | [Open edX (Tutor): Courseware Search](#open-edx-tutor-courseware-search) | Replace | Elasticsearch (JVM) | Rust | Meilisearch default in Tutor v20; no JVM memory or licensing issues |
+| May | [AWS: Aurora DSQL Database](#aws-aurora-dsql-database) | Rewrite | Kotlin | Rust | 2–3k → 30k TPS in one component; data and control planes 100% Rust |
+| Apr | [Statsig: Server-Side SDK Core](#statsig-server-side-sdk-core) | Rewrite | Java (+ 4 languages) | Rust | Up to 5x faster evaluation; later 8–12x less baseline memory |
+| Mar | [Freshworks: Audit Log Storage](#freshworks-audit-log-storage) | Replace | Cassandra (JVM) | C++ | Fewer machines, lower cost, simpler operations |
 | **2024** | | | | | |
-| 2024 | [Kalvad: Multi-Cloud Log Management](#kalvad-multi-cloud-log-management) | Replace | Elasticsearch (JVM) | Rust | Up to 10x lower TCO (vendor); 100 TB of logs |
-| 2024-09 | [Red Hat: OpenShift Logging 6.0](#red-hat-openshift-logging-60) | Replace | Elasticsearch (JVM) | Go + Rust | Managed Elasticsearch/Kibana removed; LokiStack (Go) + Vector (Rust) |
-| 2024-05 | [Datadog: Static Code Analyzer](#datadog-static-code-analyzer) | Rewrite | Java (GraalVM) | Rust | 3x faster, 10x less memory; migrated in 1 month |
-| 2024-04 | [Didi: Log Storage](#didi-log-storage) | Replace | Elasticsearch (JVM) | C++ | ~4x faster queries, -30% machine cost; 40 GB/s peak writes |
+| – | [Kalvad: Multi-Cloud Log Management](#kalvad-multi-cloud-log-management) | Replace | Elasticsearch (JVM) | Rust | Up to 10x lower TCO (vendor); 100 TB of logs |
+| Sep | [Red Hat: OpenShift Logging 6.0](#red-hat-openshift-logging-60) | Replace | Elasticsearch (JVM) | Go + Rust | Managed Elasticsearch/Kibana removed; LokiStack (Go) + Vector (Rust) |
+| May | [Datadog: Static Code Analyzer](#datadog-static-code-analyzer) | Rewrite | Java (GraalVM) | Rust | 3x faster, 10x less memory; migrated in 1 month |
+| Apr | [Didi: Log Storage](#didi-log-storage) | Replace | Elasticsearch (JVM) | C++ | ~4x faster queries, -30% machine cost; 40 GB/s peak writes |
 | **2023** | | | | | |
-| 2023-04 | [Trendyol Tech: Perses Kafka Consumer](#trendyol-tech-perses-kafka-consumer) | Rewrite | Scala (Akka) | Go | ~50% less memory, ~80% better CPU efficiency, ~20% more throughput (after tuning) |
+| Apr | [Trendyol Tech: Perses Kafka Consumer](#trendyol-tech-perses-kafka-consumer) | Rewrite | Scala (Akka) | Go | ~50% less memory, ~80% better CPU efficiency, ~20% more throughput (after tuning) |
 
 ## Migrations
 
-### Meta: Presto Workers (Prestissimo)
-
-- **When:** 2026 (VLDB paper; migration took ~2 years, Java workers retired Dec 2025)
-- **Status:** In production
-- **What:** Presto worker fleet rewritten in C++ on Velox. The Java coordinator stays.
-- **Why:** Workers are the bulk of capacity; drop the JVM there for speed and hardware savings.
-- **How:**
-  - In-place rollout, shrinking Java clusters as Prestissimo took over.
-  - At first, only whole queries could move to the new stack.
-  - Parity checked with production shadowing, fuzzing, and verification.
-- **Result:** ~2–5x lower latency, less hardware, fewer reliability issues.
-- **AI:** Not reported.
-- **Source:** [From Presto to Prestissimo: A Velox-Powered Modernization Journey (PVLDB vol. 19)](https://www.vldb.org/pvldb/vol19/p4399-dutta.pdf)
-
-### Confluent: Non-Java Kafka Clients
+<a id="confluent-non-java-kafka-clients"></a>
+### Confluent: Non-Java Kafka Clients [↑](#timeline)
 
 - **When:** Nov 2026
 - **Status:** Shipped (`confluent-kafka` v1 on crates.io)
@@ -140,7 +127,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Yes — agentic translation; humans redesigned FFI, concurrency, and errors.
 - **Source:** [Using Agentic AI to create the next generation of non-Java Kafka clients](https://developer.confluent.io/blog/using-agentic-ai-to-create-non-java-clients)
 
-### Playmat: Rules Engine & Server
+<a id="playmat-rules-engine--server"></a>
+### Playmat: Rules Engine & Server [↑](#timeline)
 
 - **When:** Nov 2026
 - **Status:** In progress (phased, go/no-go gate per phase)
@@ -157,7 +145,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Yes — "no cap on LLM-assisted porting" policy.
 - **Source:** [playmat/docs/RustMigration.md](https://github.com/arcanite24/playmat/blob/master/docs/RustMigration.md)
 
-### Uber: Presto on Velox
+<a id="uber-presto-on-velox"></a>
+### Uber: Presto on Velox [↑](#timeline)
 
 - **When:** Nov 2026
 - **Status:** In production (~90% of eligible Presto traffic)
@@ -173,7 +162,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Velox at Uber: Rebuilding Presto's Execution Engine for Speed and Scale](https://www.uber.com/blog/velox-at-uber/)
 
-### Uber: Spark on Gluten
+<a id="uber-spark-on-gluten"></a>
+### Uber: Spark on Gluten [↑](#timeline)
 
 - **When:** Nov 2026 (post is mainly a Quanton benchmark)
 - **Status:** In production for some critical workloads
@@ -183,7 +173,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Uber benchmarking Quanton](https://www.uber.com/blog/uber-benchmarking-quanton/)
 
-### LambdaWorks: Microservices Platform
+<a id="lambdaworks-microservices-platform"></a>
+### LambdaWorks: Microservices Platform [↑](#timeline)
 
 - **When:** Oct 2026
 - **Status:** In production
@@ -197,7 +188,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Yes — agents did the implementation; humans signed off.
 - **Source:** [Migrating JVM Microservices to Rust with a Software Factory](https://www.lambdaworks.io/blog/jvm-to-rust-migration-with-software-factory)
 
-### croit: Ceph Management Backend
+<a id="croit-ceph-management-backend"></a>
+### croit: Ceph Management Backend [↑](#timeline)
 
 - **When:** Sep 2026
 - **Status:** Shipped in v2609.0; Kotlin code removed
@@ -210,7 +202,23 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported. croit notes Go's explicitness may help LLMs.
 - **Source:** [Rewriting croit's backend from Kotlin to Go](https://www.croit.io/blog/kotlin-to-go)
 
-### Eternal: Logging & Benchmarking Pipelines
+<a id="meta-presto-workers-prestissimo"></a>
+### Meta: Presto Workers (Prestissimo) [↑](#timeline)
+
+- **When:** Aug 2026 (PVLDB 19(12); migration took ~2 years, Java workers retired Dec 2025)
+- **Status:** In production
+- **What:** Presto worker fleet rewritten in C++ on Velox. The Java coordinator stays.
+- **Why:** Workers are the bulk of capacity; drop the JVM there for speed and hardware savings.
+- **How:**
+  - In-place rollout, shrinking Java clusters as Prestissimo took over.
+  - At first, only whole queries could move to the new stack.
+  - Parity checked with production shadowing, fuzzing, and verification.
+- **Result:** ~2–5x lower latency, less hardware, fewer reliability issues.
+- **AI:** Not reported.
+- **Source:** [From Presto to Prestissimo: A Velox-Powered Modernization Journey (PVLDB vol. 19)](https://www.vldb.org/pvldb/vol19/p4399-dutta.pdf)
+
+<a id="eternal-logging--benchmarking-pipelines"></a>
+### Eternal: Logging & Benchmarking Pipelines [↑](#timeline)
 
 - **When:** Aug 2026
 - **Status:** In production
@@ -224,7 +232,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Eternal Saves 60+%, Simplifies Ops, and Logs 25 GiB/s With WarpStream](https://www.warpstream.com/blog/eternal-case-study) *(vendor case study)*
 
-### Apache DataFusion Comet: Spark Accelerator
+<a id="apache-datafusion-comet-spark-accelerator"></a>
+### Apache DataFusion Comet: Spark Accelerator [↑](#timeline)
 
 - **When:** Aug 2026 (1.0.0 GA; 1.2.0 in Nov 2026)
 - **Status:** GA
@@ -237,7 +246,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Apache DataFusion Comet 1.0.0 Release](https://datafusion.apache.org/blog/output/2026/08/07/datafusion-comet-1.0.0/)
 
-### Goldsky: Turbo Streaming Pipelines
+<a id="goldsky-turbo-streaming-pipelines"></a>
+### Goldsky: Turbo Streaming Pipelines [↑](#timeline)
 
 - **When:** Jun 2026 (Streamling open-sourced)
 - **Status:** In production
@@ -248,7 +258,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Open-sourcing Streamling: the data processing runtime for App teams](https://goldsky.com/blog/open-sourcing-streamling)
 
-### Locust K8s Operator: v2.0 Controller
+<a id="locust-k8s-operator-v20-controller"></a>
+### Locust K8s Operator: v2.0 Controller [↑](#timeline)
 
 - **When:** Feb 2026
 - **Status:** Shipped (v2.0.0)
@@ -261,7 +272,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Locust K8s Operator (GitHub)](https://github.com/AbdelrhmanHamouda/locust-k8s-operator) and [v2 migration guide](https://abdelrhmanhamouda.github.io/locust-k8s-operator/migration/)
 
-### X: "For You" Recommendation Algorithm
+<a id="x-for-you-recommendation-algorithm"></a>
+### X: "For You" Recommendation Algorithm [↑](#timeline)
 
 - **When:** Jan 2026 (open-sourced Jan 20; updated through Oct 2026)
 - **Status:** Open-sourced
@@ -271,7 +283,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [xai-org/x-algorithm (GitHub)](https://github.com/xai-org/x-algorithm)
 
-### TypeDB: 3.0 Core Database Engine
+<a id="typedb-30-core-database-engine"></a>
+### TypeDB: 3.0 Core Database Engine [↑](#timeline)
 
 - **When:** Jan 2026 (retrospective; Rust rebuild decided in 2023)
 - **Status:** Shipped in TypeDB 3.0
@@ -285,7 +298,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [From Java to Rust: Why we rebuilt TypeDB's core engine](https://typedb.com/blog/typedb-origins-podcast-from-java-to-rust)
 
-### Robinhood: Logging Streaming Pipeline
+<a id="robinhood-logging-streaming-pipeline"></a>
+### Robinhood: Logging Streaming Pipeline [↑](#timeline)
 
 - **When:** Dec 2025 (presented at Current New Orleans 2025)
 - **Status:** In production
@@ -298,7 +312,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs](https://www.warpstream.com/blog/robinhood-swaps-kafka-for-warpstream-to-tame-logging-workloads-and-costs) *(vendor case study)*
 
-### Momento: Data Plane & Control Plane
+<a id="momento-data-plane--control-plane"></a>
+### Momento: Data Plane & Control Plane [↑](#timeline)
 
 - **When:** Nov 2025 (QCon SF talk)
 - **Status:** In production (control plane still migrating in 2025)
@@ -309,7 +324,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [InfoQ talk](https://www.infoq.com/presentations/rust-lessons/) and [follow-up talk](https://infoq.com/presentations/rust-tps-service)
 
-### Agoda: Feature Store Serving
+<a id="agoda-feature-store-serving"></a>
+### Agoda: Feature Store Serving [↑](#timeline)
 
 - **When:** Oct 2025
 - **Status:** In production
@@ -323,7 +339,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Yes — Copilot.
 - **Source:** [Why We Bet on Rust to Supercharge Feature Store at Agoda](https://medium.com/agoda-engineering/why-we-bet-on-rust-to-supercharge-feature-store-at-agoda-ed4a70d2efb7) and [ScyllaDB write-up](https://www.scylladb.com/2026/03/03/agoda-scaled-its-feature-store-50x)
 
-### Goldsky: Blockchain Event Backbone
+<a id="goldsky-blockchain-event-backbone"></a>
+### Goldsky: Blockchain Event Backbone [↑](#timeline)
 
 - **When:** Aug 2025
 - **Status:** In production
@@ -333,7 +350,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [The road to 100 PiBs and hundreds of thousands of partitions: Goldsky case study](https://www.warpstream.com/blog/the-road-to-100pibs-and-hundreds-of-thousands-of-partitions-goldsky-case-study) *(vendor case study)*
 
-### Radar: HorizonDB Geocoding Engine
+<a id="radar-horizondb-geocoding-engine"></a>
+### Radar: HorizonDB Geocoding Engine [↑](#timeline)
 
 - **When:** Aug 2025
 - **Status:** In production
@@ -347,7 +365,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [How we replaced Elasticsearch and MongoDB with Rust and RocksDB](https://radar.com/blog/high-performance-geocoding-in-rust)
 
-### Open edX (Tutor): Courseware Search
+<a id="open-edx-tutor-courseware-search"></a>
+### Open edX (Tutor): Courseware Search [↑](#timeline)
 
 - **When:** Jun 2025 (Tutor v20.0.0)
 - **Status:** Default search backend
@@ -358,7 +377,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Tutor v20.0.0 changelog](https://github.com/overhangio/tutor/blob/release/CHANGELOG.md) and [Evaluating Meilisearch — Open edX Architecture Discussion](https://discuss.openedx.org/t/evaluating-meilisearch/13205)
 
-### AWS: Aurora DSQL Database
+<a id="aws-aurora-dsql-database"></a>
+### AWS: Aurora DSQL Database [↑](#timeline)
 
 - **When:** May 2025
 - **Status:** GA
@@ -369,7 +389,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Just make it scale: An Aurora DSQL story](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html)
 
-### Statsig: Server-Side SDK Core
+<a id="statsig-server-side-sdk-core"></a>
+### Statsig: Server-Side SDK Core [↑](#timeline)
 
 - **When:** Apr 2025 (Server Core v0.1.0; memory work Oct 2025)
 - **Status:** In production
@@ -380,7 +401,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Escaping SDK maintenance hell with a core Rust engine](https://www.statsig.com/blog/escaping-sdk-maintenance-hell) and [memory follow-up](https://statsig.com/blog/profiling-server-core-how-we-cut-memory-usage)
 
-### Freshworks: Audit Log Storage
+<a id="freshworks-audit-log-storage"></a>
+### Freshworks: Audit Log Storage [↑](#timeline)
 
 - **When:** Mar 2025 (Monster Scale Summit 2025)
 - **Status:** In production
@@ -391,7 +413,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Inside Freshworks' Migration from Cassandra to ScyllaDB](https://www.scylladb.com/tech-talk/inside-freshworks-migration-from-cassandra-to-scylladb/) *(vendor case study; video may require registration)*
 
-### Kalvad: Multi-Cloud Log Management
+<a id="kalvad-multi-cloud-log-management"></a>
+### Kalvad: Multi-Cloud Log Management [↑](#timeline)
 
 - **When:** 2024 (month unknown)
 - **Status:** In production
@@ -402,7 +425,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [How Kalvad scales log management while reducing TCO by 10x](https://quickwit.io/stories/kalvad-migration) *(vendor case study)*
 
-### Red Hat: OpenShift Logging 6.0
+<a id="red-hat-openshift-logging-60"></a>
+### Red Hat: OpenShift Logging 6.0 [↑](#timeline)
 
 - **When:** Sep 2024 (Logging 6.0.0, erratum [RHBA-2024:6693](https://access.redhat.com/errata/RHBA-2024:6693))
 - **Status:** Shipped
@@ -413,7 +437,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Chapter 1. Upgrading to logging 6 | Red Hat OpenShift Logging 6.0](https://docs.redhat.com/en/documentation/red_hat_openshift_logging/6.0/html/upgrading_logging/upgrading-to-logging-6)
 
-### Datadog: Static Code Analyzer
+<a id="datadog-static-code-analyzer"></a>
+### Datadog: Static Code Analyzer [↑](#timeline)
 
 - **When:** May 2024
 - **Status:** In production, all customers
@@ -424,7 +449,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [How we migrated our static analyzer from Java to Rust](https://www.datadoghq.com/blog/engineering/how-we-migrated-our-static-analyzer-from-java-to-rust/)
 
-### Didi: Log Storage
+<a id="didi-log-storage"></a>
+### Didi: Log Storage [↑](#timeline)
 
 - **When:** Apr 2024
 - **Status:** In production
@@ -435,7 +461,8 @@ Interpretation, not data. Small, success-biased sample.
 - **AI:** Not reported.
 - **Source:** [Didi Migrates from Elasticsearch to ClickHouse for a New Generation Log Storage System](https://clickhouse.com/blog/didi-migrates-from-elasticsearch-to-clickHouse-for-a-new-generation-log-storage-system) *(vendor case study)*
 
-### Trendyol Tech: Perses Kafka Consumer
+<a id="trendyol-tech-perses-kafka-consumer"></a>
+### Trendyol Tech: Perses Kafka Consumer [↑](#timeline)
 
 - **When:** Apr 2023
 - **Status:** In production
