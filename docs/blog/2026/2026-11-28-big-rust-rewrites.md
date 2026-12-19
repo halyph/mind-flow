@@ -132,7 +132,8 @@ Interpretation, not data. Small, success-biased sample.
 
 One snapshot per rewrite, in table order. Figures are as reported by each company.
 
-### OpenCode: Desktop and Web UI
+<a id="opencode-desktop-and-web-ui"></a>
+### OpenCode: Desktop and Web UI [↑](#timeline)
 
 - **When:** Dec 17, 2026 (v2.6.0; PR merged Dec 13)
 - **Status:** Shipped; the beta desktop channel is retired
@@ -147,7 +148,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [OpenCode v2.6.0 changelog](https://opencode.ai/changelog/v2.6.0) and [pull request #70567](https://github.com/anomalyco/opencode/pull/70567)
 
-### Shopify: storefront renderer
+<a id="shopify-storefront-renderer"></a>
+### Shopify: storefront renderer [↑](#timeline)
 
 - **When:** Summer 2026 (12 weeks); most traffic moved before Black Friday. Write-up Dec 8, 2026.
 - **Status:** Shipped, serving production traffic
@@ -159,7 +161,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** A fleet of AI agents wrote the code, coordinating through a shared message board; engineers built the verification harnesses.
 - **Source:** [Shopify Engineering](https://shopify.engineering/rust) — ⭐ *Must-read: agent fleet coordination, live diffing against Ruby, and the 12-week path to Black Friday.* First announced by Tobi Lütke at [Vercel Ship 2026](https://vercel.com/blog/vercel-ship-2026-recap) (Oct 2026).
 
-### Laravel: Laravel Rust
+<a id="laravel-laravel-rust"></a>
+### Laravel: Laravel Rust [↑](#timeline)
 
 - **When:** Dec 1, 2026 (first beta)
 - **Status:** Beta; the PHP framework continues in parallel
@@ -170,7 +173,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Heavy use of cloud agents; no tool named.
 - **Source:** [Laravel blog](https://laravel.com/blog/introducing-laravel-for-rust), [Taylor Otwell's letter](https://laravel.com/blog/a-letter-to-the-laravel-community) and [benchmark post](https://laravel.com/blog/laravel-rust-benchmark)
 
-### Anthropic: Messages API
+<a id="anthropic-messages-api"></a>
+### Anthropic: Messages API [↑](#timeline)
 
 - **When:** Nov 25, 2026
 - **Status:** Shipped, serving production traffic
@@ -182,7 +186,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Claude wrote the first version of the core path; agent teams handled the divergence fixes.
 - **Source:** [Anthropic](https://www.anthropic.com/research/migrating-api-to-rust) — ⭐ *Must-read: content-blind shadow diffing grouped by fingerprint, replaying one model output to both stacks, why ~98% passing tests still meant ~25% production parity.*
 
-### Confluent: Kafka client
+<a id="confluent-kafka-client"></a>
+### Confluent: Kafka client [↑](#timeline)
 
 - **When:** Nov 24, 2026
 - **Status:** Released as Confluent's Rust client (confluent-kafka crate)
@@ -194,7 +199,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Multi-agent workflow throughout.
 - **Source:** [Confluent blog](https://developer.confluent.io/blog/using-agentic-ai-to-create-non-java-clients), [The New Stack](https://thenewstack.io/confluent-kafka-rust-agents/) and [Confluent docs](https://docs.confluent.io/kafka-clients/rust/current/overview.html)
 
-### Spatie: Ray 4
+<a id="spatie-ray-4"></a>
+### Spatie: Ray 4 [↑](#timeline)
 
 - **When:** Nov 24, 2026
 - **Status:** Shipped
@@ -206,7 +212,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Claude built the initial port and ran parity-fix loops, followed by manual polish and review agents.
 - **Source:** [Spatie blog](https://spatie.be/blog/ray-is-getting-rusty)
 
-### Discord: desktop and mobile apps
+<a id="discord-desktop-and-mobile-apps"></a>
+### Discord: desktop and mobile apps [↑](#timeline)
 
 - **When:** Nov 2026 (announced on X; InfoQ report Nov 19)
 - **Status:** In progress; user testing pending
@@ -217,7 +224,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** CTO Stanislav Vishnevskiy's post on X, reported by [InfoQ](https://www.infoq.com/news/2026/11/discord-rust-rewrite-gpui-zed/)
 
-### OpenCode: Browse CLI
+<a id="opencode-browse-cli"></a>
+### OpenCode: Browse CLI [↑](#timeline)
 
 - **When:** Nov 15, 2026 (PR merged)
 - **Status:** Shipped
@@ -228,7 +236,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Written with OpenCode (the PR is signed by it); models not stated.
 - **Source:** [Browse pull request #264](https://github.com/anomalyco/browse/pull/264)
 
-### LambdaWorks: JVM microservices
+<a id="lambdaworks-jvm-microservices"></a>
+### LambdaWorks: JVM microservices [↑](#timeline)
 
 - **When:** Oct 30, 2026
 - **Status:** Shipped
@@ -239,7 +248,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Coding agents orchestrated by Pogon handled implementation, automated checks, and review fixes within engineer-approved boundaries.
 - **Source:** [LambdaWorks blog](https://www.lambdaworks.io/blog/jvm-to-rust-migration-with-software-factory)
 
-### Cloudflare: tsrs TypeScript compiler
+<a id="cloudflare-tsrs-typescript-compiler"></a>
+### Cloudflare: tsrs TypeScript compiler [↑](#timeline)
 
 - **When:** Oct 20, 2026
 - **Status:** Experimental release on npm (tsrs)
@@ -250,7 +260,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Written by agents with Claude Opus 5.5.
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/typescript-rust-port/) and [tsc-rs repo](https://github.com/pingdotgg/ts-rust) — ⭐ *Must-read: read the tsc-rs repo: byte-for-byte conformance corpus, benchmark method, a documented known-differences list and a candid restart story.*
 
-### Prime Intellect: Prime Agent
+<a id="prime-intellect-prime-agent"></a>
+### Prime Intellect: Prime Agent [↑](#timeline)
 
 - **When:** Oct 9, 2026
 - **Status:** Announced
@@ -262,7 +273,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Agent swarm throughout.
 - **Source:** [Prime Intellect blog](https://www.primeintellect.ai/blog/prime-agent-rust) — ⭐ *Must-read: planner / implementer / adversarial reviewer / verifier pipeline, TUI frame diffing, a noise-checked performance hillclimb (vendor-run benchmarks).*
 
-### Mold: linker
+<a id="mold-linker"></a>
+### Mold: linker [↑](#timeline)
 
 - **When:** Oct 5, 2026 (v3.0.0)
 - **Status:** Shipped
@@ -273,7 +285,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [mold 3.0.0 release notes](https://github.com/rui314/mold/releases/tag/v3.0.0)
 
-### GitHub: Copilot runtime
+<a id="github-copilot-runtime"></a>
+### GitHub: Copilot runtime [↑](#timeline)
 
 - **When:** Sep 16, 2026
 - **Status:** Shipped
@@ -285,7 +298,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Copilot agents wrote most of the code.
 - **Source:** [GitHub blog](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) — ⭐ *Must-read: why in-place component-by-component on main beat big-bang and A/B, interop shim lifecycle, catalogue of real regressions.*
 
-### OpenAI: Habitat storage
+<a id="openai-habitat-storage"></a>
+### OpenAI: Habitat storage [↑](#timeline)
 
 - **When:** Sep 11, 2026
 - **Status:** Shipped; 95% of traffic on Rust
@@ -297,7 +311,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Codex with GPT-5.5.
 - **Source:** [OpenAI](https://openai.com/index/scaling-storage-one-billion-users-part-one/) — ⭐ *Must-read (rewrite is one short section): asyncio event-loop delay, a metastable aiohttp failure, a config poll that stalled workers.*
 
-### Google: Chrome XML parser
+<a id="google-chrome-xml-parser"></a>
+### Google: Chrome XML parser [↑](#timeline)
 
 - **When:** Sep 8, 2026 (Chrome 153)
 - **Status:** Shipped across Android, ChromeOS, Linux, macOS and Windows
@@ -308,7 +323,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Chrome 153 release notes](https://developer.chrome.com/release-notes/153)
 
-### pnpm: v12 package manager
+<a id="pnpm-v12-package-manager"></a>
+### pnpm: v12 package manager [↑](#timeline)
 
 - **When:** Aug 26, 2026 (v12.0.0)
 - **Status:** Shipped
@@ -319,7 +335,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated in the release post.
 - **Source:** [pnpm 12.0 release blog](https://pnpm.io/blog/releases/12.0)
 
-### Google: giflib
+<a id="google-giflib"></a>
+### Google: giflib [↑](#timeline)
 
 - **When:** Aug 24, 2026
 - **Status:** Shipped in Google's production infrastructure (image processing services). More complex libraries are next.
@@ -331,7 +348,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Gemini.
 - **Source:** [Google Bug Hunters blog](https://bughunters.google.com/blog/scaling-memory-safety) and [giflib-rs repo](https://github.com/google/giflib-rs)
 
-### DataFusion Comet: Spark execution
+<a id="datafusion-comet-spark-execution"></a>
+### DataFusion Comet: Spark execution [↑](#timeline)
 
 - **When:** Aug 7, 2026 (v1.0.0)
 - **Status:** Shipped (1.2.0 by Nov 2026)
@@ -343,7 +361,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Apache DataFusion blog](https://datafusion.apache.org/blog/2026/08/07/datafusion-comet-1.0.0)
 
-### Bun: runtime
+<a id="bun-runtime"></a>
+### Bun: runtime [↑](#timeline)
 
 - **When:** Jul 8, 2026 (ported May 3–14, shipped in v1.4.0)
 - **Status:** Shipped
@@ -356,7 +375,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Follow-up:** Since Oct 2026, Bun's vendored C/C++ libraries are being replaced with Rust, one PR each: zlib-ng, libdeflate, brotli, zstd, libarchive, libjpeg-turbo, libspng, libwebp, ICU, HdrHistogram, rcedit, and libuv on Windows. Written with Claude Code and checked by differential fuzzing; merged to main, not yet in a release ([libarchive PR](https://github.com/oven-sh/bun/pull/46638), [rcedit PR](https://github.com/oven-sh/bun/pull/50136)).
 - **Source:** [Bun blog](https://bun.com/blog/bun-in-rust) — ⭐ *Must-read: the case for an all-at-once mechanical port, adversarial diff-only review, agents clobbering each other's git state.*
 
-### LiteLLM: AI gateway core
+<a id="litellm-ai-gateway-core"></a>
+### LiteLLM: AI gateway core [↑](#timeline)
 
 - **When:** Jun 22, 2026 (announced)
 - **Status:** In progress. OCR on Rust by default since v1.102.0; routing core on Rust since v1.110.0; `/v1/messages` on Rust, opt-in via `LITELLM_RUST_FIRST`, since v1.112.0. `/chat/completions` and other routes still run on Python.
@@ -367,7 +387,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [LiteLLM blog](https://docs.litellm.ai/blog/litellm-rust-launch) and [Rust migration tracker](https://docs.litellm.ai/rust-migration)
 
-### Astro: Astro 7
+<a id="astro-astro-7"></a>
+### Astro: Astro 7 [↑](#timeline)
 
 - **When:** Jun 22, 2026 (Astro 7)
 - **Status:** Shipped
@@ -378,7 +399,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Astro blog](https://astro.build/blog/astro-7/)
 
-### Meta: Flow type checker
+<a id="meta-flow-type-checker"></a>
+### Meta: Flow type checker [↑](#timeline)
 
 - **When:** Jun 17, 2026 (shipped in v0.319)
 - **Status:** Shipped; the `flow-bin` npm package runs the Rust binary
@@ -389,7 +411,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Heavily AI-assisted.
 - **Source:** [Flow blog](https://medium.com/flow-type/flows-ocaml-to-rust-port-78b95bcf49e9)
 
-### Meta: React Compiler
+<a id="meta-react-compiler"></a>
+### Meta: React Compiler [↑](#timeline)
 
 - **When:** Jun 2026 (merged Jun 9)
 - **Status:** Experimental, merged into the React repo
@@ -400,7 +423,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** "Majority coded by AI", architecture set by humans.
 - **Source:** [React pull request #36173](https://github.com/react/react/pull/36173) — ⭐ *Must-read: porting a compiler pass by pass, with intermediate state compared after every pass; arenas and indices for the borrow checker.*
 
-### GitGuardian: secret-detection engine
+<a id="gitguardian-secret-detection-engine"></a>
+### GitGuardian: secret-detection engine [↑](#timeline)
 
 - **When:** Jun 1, 2026
 - **Status:** Shipped. The ggshield CLI is moving to Rust too (Rust build in its Docker image since Nov 26, 2026).
@@ -411,7 +435,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Frontier-model agents from about halfway through, to find mismatches between the two implementations and prototype features in Rust.
 - **Source:** [GitGuardian blog](https://blog.gitguardian.com/how-we-migrated-the-heart-of-our-platform-to-rust/) and [ggshield pull request #1647](https://github.com/GitGuardian/ggshield/pull/1647)
 
-### Goldsky: streaming pipelines
+<a id="goldsky-streaming-pipelines"></a>
+### Goldsky: streaming pipelines [↑](#timeline)
 
 - **When:** Jun 2026
 - **Status:** Shipped and open-sourced (Streamling)
@@ -423,7 +448,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Goldsky blog](https://goldsky.com/blog/open-sourcing-streamling)
 
-### Google: Pixel baseband DNS parser
+<a id="google-pixel-baseband-dns-parser"></a>
+### Google: Pixel baseband DNS parser [↑](#timeline)
 
 - **When:** Apr 10, 2026
 - **Status:** Shipped in Pixel 10 modem firmware
@@ -434,7 +460,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Google Security Blog](https://blog.google/security/bringing-rust-to-the-pixel-baseband/) — ⭐ *Must-read: Rust in bare-metal firmware: rlibs wrapped in one staticlib, a `compiler_builtins` memcpy regression, allocator and panic glue.*
 
-### Vite: Vite 8 / Rolldown
+<a id="vite-vite-8--rolldown"></a>
+### Vite: Vite 8 / Rolldown [↑](#timeline)
 
 - **When:** Mar 12, 2026 (v8.0)
 - **Status:** Shipped
@@ -445,7 +472,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Vite 8.0 announcement](https://vite.dev/blog/announcing-vite8)
 
-### Lix: core engine
+<a id="lix-core-engine"></a>
+### Lix: core engine [↑](#timeline)
 
 - **When:** Mar 4, 2026
 - **Status:** Rewrite complete (benchmarks compare v0.5 with `next`); release not confirmed
@@ -456,7 +484,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Lix blog](https://github.com/opral/lix/blob/main/blog/003-february-2026-update/index.md)
 
-### Ladybird: LibJS frontend
+<a id="ladybird-libjs-frontend"></a>
+### Ladybird: LibJS frontend [↑](#timeline)
 
 - **When:** Feb 23, 2026
 - **Status:** Shipped in Ladybird
@@ -468,7 +497,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Claude Code and Codex.
 - **Source:** [Ladybird blog](https://ladybird.org/posts/adopting-rust)
 
-### Meta: messaging library
+<a id="meta-messaging-library"></a>
+### Meta: messaging library [↑](#timeline)
 
 - **When:** Feb 10, 2026
 - **Status:** Not stated
@@ -479,7 +509,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Meta Tech Podcast](https://www.metacareers.com/podcast/from-c-to-rust-on-mobile/)
 
-### Yarn: Yarn 6
+<a id="yarn-yarn-6"></a>
+### Yarn: Yarn 6 [↑](#timeline)
 
 - **When:** Jan 28, 2026 (preview)
 - **Status:** Preview (`yarnpkg/zpm`)
@@ -490,7 +521,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Yarn 6 Preview blog](https://yarn6.netlify.app/blog/2026-01-28-yarn-6-preview/) and [Maël Nison's announcement](https://bsky.app/profile/mael.dev/post/3mdikjnqy3c2r)
 
-### WhatsApp: media library
+<a id="whatsapp-media-library"></a>
+### WhatsApp: media library [↑](#timeline)
 
 - **When:** Jan 27, 2026
 - **Status:** Shipped on Android, iOS, web, wearables and more
@@ -501,7 +533,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Engineering at Meta](https://engineering.fb.com/2026/01/27/security/rust-at-scale-security-whatsapp/)
 
-### X: For You algorithm
+<a id="x-for-you-algorithm"></a>
+### X: For You algorithm [↑](#timeline)
 
 - **When:** Jan 20, 2026
 - **Status:** Open-sourced; X says it runs the For You feed (not verified); migration partial
@@ -512,7 +545,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [xai-org/x-algorithm on GitHub](https://github.com/xai-org/x-algorithm)
 
-### TypeDB: 3.0 core engine
+<a id="typedb-30-core-engine"></a>
+### TypeDB: 3.0 core engine [↑](#timeline)
 
 - **When:** Jan 2026 (retrospective; Rust rebuild decided in 2023)
 - **Status:** Shipped in TypeDB 3.0
@@ -523,7 +557,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [TypeDB blog](https://typedb.com/blog/typedb-origins-podcast-from-java-to-rust)
 
-### Microsoft: research program
+<a id="microsoft-research-program"></a>
+### Microsoft: research program [↑](#timeline)
 
 - **When:** Dec 2025
 - **Status:** Goal / research
@@ -534,7 +569,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Planned as the core of the approach.
 - **Source:** [The Register](https://www.theregister.com/2025/12/24/microsoft_rust_codebase_migration), reporting Hunt's LinkedIn post
 
-### Momento: data plane
+<a id="momento-data-plane"></a>
+### Momento: data plane [↑](#timeline)
 
 - **When:** Nov 2025 (QCon SF talk)
 - **Status:** Shipped; all services moved from Kotlin to Rust
@@ -546,7 +582,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [InfoQ talk](https://www.infoq.com/presentations/rust-lessons/) and [follow-up talk](https://infoq.com/presentations/rust-tps-service) — ⭐ *Must-read: the first talk: p999 benchmark method, debugging an `h2` mutex bottleneck from 32K to 75K TPS, a minor `tonic` upgrade that took prod down.*
 
-### Vercel: Next.js 16 / Turbopack
+<a id="vercel-nextjs-16--turbopack"></a>
+### Vercel: Next.js 16 / Turbopack [↑](#timeline)
 
 - **When:** Oct 21, 2025 (Next.js 16)
 - **Status:** Shipped as default bundler
@@ -557,7 +594,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Next.js 16 blog](https://nextjs.org/blog/next-16) and [Next.js 15.5 blog](https://nextjs.org/blog/next-15-5)
 
-### Canonical: Ubuntu sudo and coreutils
+<a id="canonical-ubuntu-sudo-and-coreutils"></a>
+### Canonical: Ubuntu sudo and coreutils [↑](#timeline)
 
 - **When:** Oct 2025 (Ubuntu 25.10)
 - **Status:** Shipped
@@ -568,7 +606,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Ubuntu Discourse](https://discourse.ubuntu.com/t/adopting-sudo-rs-by-default-in-ubuntu-25-10/60583)
 
-### Agoda: Feature Store
+<a id="agoda-feature-store"></a>
+### Agoda: Feature Store [↑](#timeline)
 
 - **When:** Oct 8, 2025
 - **Status:** Shipped
@@ -580,7 +619,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** The proof of concept was built with AI tools (Copilot) by a team with no Rust experience.
 - **Source:** [Agoda Engineering](https://medium.com/agoda-engineering/why-we-bet-on-rust-to-supercharge-feature-store-at-agoda-ed4a70d2efb7) and [ScyllaDB write-up](https://www.scylladb.com/2026/03/03/agoda-scaled-its-feature-store-50x)
 
-### Cloudflare: FL2 proxy
+<a id="cloudflare-fl2-proxy"></a>
+### Cloudflare: FL2 proxy [↑](#timeline)
 
 - **When:** Sep 26, 2025
 - **Status:** Shipped
@@ -591,7 +631,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/20-percent-internet-upgrade/) — ⭐ *Must-read: Rust modules inside the old NGINX first, the Flamingo FL1-vs-FL2 test system, raw-byte fallback to the old proxy.*
 
-### Microsoft: DirectWriteCore
+<a id="microsoft-directwritecore"></a>
+### Microsoft: DirectWriteCore [↑](#timeline)
 
 - **When:** Sep 2025 (reported at RustConf 2025)
 - **Status:** Shipped in Windows
@@ -603,7 +644,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Mark Russinovich's RustConf 2025 keynote](https://www.youtube.com/watch?v=uDtMuS7BExE) and [The New Stack](https://thenewstack.io/microsofts-rust-bet-from-blue-screens-to-safer-code/)
 
-### Proton: Mail mobile apps
+<a id="proton-mail-mobile-apps"></a>
+### Proton: Mail mobile apps [↑](#timeline)
 
 - **When:** Sep 2025 (launch; write-up in 2026)
 - **Status:** Shipped
@@ -614,7 +656,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Proton blog](https://proton.me/blog/next-generation-proton-mail-mobile-apps)
 
-### Google: Chrome PNG decoder
+<a id="google-chrome-png-decoder"></a>
+### Google: Chrome PNG decoder [↑](#timeline)
 
 - **When:** Aug 2025 (Chrome 139; libpng dependency removed Nov 2025)
 - **Status:** Shipped
@@ -625,7 +668,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [libpng removal commit](https://chromium.googlesource.com/chromium/src/+/32b26f051b8dc7c2ff94f0e207b718761eece3e6) and [Chromium Security Quarterly Updates](https://www.chromium.org/Home/chromium-security/quarterly-updates/)
 
-### Radar: geocoding
+<a id="radar-geocoding"></a>
+### Radar: geocoding [↑](#timeline)
 
 - **When:** Aug 7, 2025
 - **Status:** Shipped
@@ -637,7 +681,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Radar blog](https://radar.com/blog/high-performance-geocoding-in-rust)
 
-### InfluxData: account and resource APIs
+<a id="influxdata-account-and-resource-apis"></a>
+### InfluxData: account and resource APIs [↑](#timeline)
 
 - **When:** Jul 28, 2025 (last update; first publication date not shown)
 - **Status:** Shipped
@@ -649,7 +694,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [InfluxData blog](https://www.influxdata.com/blog/rust-monolith-migration-influxdb/)
 
-### Grab: Counter Service
+<a id="grab-counter-service"></a>
+### Grab: Counter Service [↑](#timeline)
 
 - **When:** Jun 2025
 - **Status:** Shipped
@@ -661,7 +707,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Grab Engineering](https://engineering.grab.com/counter-service-how-we-rewrote-it-in-rust) — ⭐ *Must-read: black-box rewrite against the gRPC contract (no line-by-line, no C2Rust), library choices, a sync Redis call inside async code.*
 
-### Microsoft: SymCrypt
+<a id="microsoft-symcrypt"></a>
+### Microsoft: SymCrypt [↑](#timeline)
 
 - **When:** Jun 2025
 - **Status:** In progress (research)
@@ -672,7 +719,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Microsoft Research blog](https://www.microsoft.com/en-us/research/blog/rewriting-symcrypt-in-rust-to-modernize-microsofts-cryptographic-library/)
 
-### OpenAI: Codex CLI
+<a id="openai-codex-cli"></a>
+### OpenAI: Codex CLI [↑](#timeline)
 
 - **When:** May 2025
 - **Status:** Shipped; Rust is the default and only maintained version
@@ -683,7 +731,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Codex GitHub discussion #1174](https://github.com/openai/codex/discussions/1174)
 
-### AWS: Aurora DSQL
+<a id="aws-aurora-dsql"></a>
+### AWS: Aurora DSQL [↑](#timeline)
 
 - **When:** May 2025
 - **Status:** Shipped
@@ -695,7 +744,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [All Things Distributed](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) — ⭐ *Must-read: what was rewritten first and why, reversing the Kotlin control-plane decision, Rust types encoding Postgres C invariants.*
 
-### Meta: Pyrefly
+<a id="meta-pyrefly"></a>
+### Meta: Pyrefly [↑](#timeline)
 
 - **When:** May 15, 2025 (alpha open-sourced)
 - **Status:** Shipped (open-source, MIT license)
@@ -706,7 +756,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Engineering at Meta](https://engineering.fb.com/2025/05/15/developer-tools/introducing-pyrefly-a-new-type-checker-and-ide-experience-for-python/)
 
-### Statsig: server SDK core
+<a id="statsig-server-sdk-core"></a>
+### Statsig: server SDK core [↑](#timeline)
 
 - **When:** Apr 2025 (Server Core v0.1.0; memory work Oct 2025)
 - **Status:** Shipped
@@ -717,7 +768,8 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Not stated.
 - **Source:** [Statsig blog](https://www.statsig.com/blog/escaping-sdk-maintenance-hell) and [memory follow-up](https://statsig.com/blog/profiling-server-core-how-we-cut-memory-usage)
 
-### Google: Chrome fonts
+<a id="google-chrome-fonts"></a>
+### Google: Chrome fonts [↑](#timeline)
 
 - **When:** Mar 19, 2025
 - **Status:** Shipped
