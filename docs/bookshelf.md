@@ -26,6 +26,7 @@ Ratings explained
 
 | Year          | Total | (E)Book | Audiobook |
 |---------------|-------|---------|-----------|
+| [2026](#2026) | 15    | 15      | -         |
 | [2025](#2025) | 17    | 17      | -         |
 | [2024](#2024) | 10    | 10      | -         |
 | [2023](#2023) | 16    | 11      | 5         |
@@ -50,6 +51,15 @@ Ratings explained
 4. `●●●○○` *The Pragmatic Programmer: Your Journey to Mastery*, by **David Thomas**, **Andrew Hunt** (Addison-Wesley Professional, 2019), ISBN 9780135957059
 5. `●●●○○` *The Technological Republic: Hard Power, Soft Belief, and the Future of the West*, by **Alexander C. Karp**,  **Nicholas W. Zamiska** (The Bodley Head Ltd, 2025), ISBN 9781847928528
 6. `●●●○○` *Mega Builds: The Sunday Times Bestseller - Ten Colossal Construction Projects That Will Change Our World*, by **Fred Mills** (Virgin Digital, 2026), ISBN 9780753561645
+7. `●●●●●` *Революція*, by **Олександр Турчинов** (Видавництво Астролябія, 2025), ISBN 9786176643258
+8. `●●●●●` *Інститут*, by **Стівен Кінг** (Книжковий Клуб «Клуб Сімейного Дозвілля», 2020), ISBN 9786171276789
+9. `●●●●○` *Необхідні речі*, by **Стівен Кінг** (Книжковий Клуб «Клуб Сімейного Дозвілля», 2021), ISBN 9786171288935
+10. `●●●○○` *Сяйво*, by **Стівен Кінг** (Книжковий Клуб «Клуб Сімейного Дозвілля», 2014), ISBN 9789661462792
+11. `●●●●○` *Керрі*, by **Стівен Кінг** (Книжковий Клуб «Клуб Сімейного Дозвілля», 2018), ISBN 9786171251144
+12. `●●●●○` *Містер Мерседес*, by **Стівен Кінг** (Клуб сімейного дозвілля, 2014), ISBN 9789661476621
+13. `●●●●○` *Крах людини*, by **Осаму Дадзай** (Морфеус, 2023), ISBN 9786179529795
+14. `●●●○○` *This Is for Everyone*, by **Tim Berners-Lee** (Macmillan, 2025), ISBN 9781035023684
+15. `●●●○○` *UNIX: A History and a Memoir*, by **Brian W. Kernighan** (Independently Published, 2019), ISBN 9781695978553
 
 ## 2025
 
