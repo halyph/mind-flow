@@ -16,26 +16,28 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** drivers that show up repeatedly:
-  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust), [Wasmer](#wasmer-backend), [PostHog](#posthog-feature-flags), [Xbox](#microsoft-xbox-pc-app).
-  - *Cold starts on AWS Lambda:* [Datadog](#datadog-lambda-extension), [New Relic](#new-relic-lambda-extension), [OTTO](#otto-benefit-platform).
+  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust), [PostHog](#posthog-feature-flags), [Xbox](#microsoft-xbox-pc-app).
+  - *AWS Lambda overhead:* [Datadog](#datadog-lambda-extension) and [OTTO](#otto-benefit-platform) (cold starts), [New Relic](#new-relic-lambda-extension) (garbage-collector memory, lost data).
   - *Leaving C++ and CMake:* [fish](#fish-shell).
   - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
   - *Native binaries for JS toolchains:* [pnpm](#pnpm-v12-package-manager), [Yarn](#yarn-yarn-6), [Vite](#vite-vite-8--rolldown), [Turbopack](#vercel-nextjs-16--turbopack), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [tsrs](#cloudflare-tsrs-typescript-compiler), [Astro](#astro-astro-7).
   - *Native binaries instead of Node.js:* [Codex CLI](#openai-codex-cli), [Copilot runtime](#github-copilot-runtime), [OpenCode Browse](#opencode-browse-cli).
   - *Leaving Electron:* [Discord](#discord-desktop-and-mobile-apps) and [Spatie](#spatie-ray-4) (GPUI), [OpenCode Desktop](#opencode-desktop-and-web-ui) (Rune).
-  - *Simpler architecture, one language:* [InfluxData](#influxdata-account-and-resource-apis).
+  - *Simpler architecture, one language:* [InfluxData](#influxdata-account-and-resource-apis), [Wasmer](#wasmer-backend) (code shared with its Rust runtime).
 - **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype ([Agoda](#agoda-feature-store)) or as a research goal ([Microsoft](#microsoft-research-program)).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
   - *Component by component behind interop shims:* [fish](#fish-shell) (C++ bindings), [GitHub Copilot runtime](#github-copilot-runtime), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (PyO3, with a dispatcher running both).
   - *Opt-in first, default later:* [pnpm](#pnpm-v12-package-manager), [Next.js Turbopack](#vercel-nextjs-16--turbopack), [Vite (Rolldown)](#vite-vite-8--rolldown), [Chrome PNG](#google-chrome-png-decoder), [Codex CLI](#openai-codex-cli), [LiteLLM](#litellm-ai-gateway-core) (route by route).
   - *Built in parallel, then swapped:* [WhatsApp](#whatsapp-media-library), [Agoda](#agoda-feature-store), [Anthropic](#anthropic-messages-api), [Shopify](#shopify-storefront-renderer) (Strangler Fig behind Envoy, shop by shop), [InfluxData](#influxdata-account-and-resource-apis) (Strangler Fig behind a Rust proxy, endpoint by endpoint), [Wasmer](#wasmer-backend) (both backends on one database).
+  - *Rolled out in steps, old version as a fallback or alongside:* [PostHog](#posthog-feature-flags) (10% → 50% → 100% of traffic), [Datadog](#datadog-lambda-extension) (unsupported setups fall back to Go), [OTTO](#otto-benefit-platform) (Lambdas first, then services).
   - *Big-bang ports were the exception, and only with a strong test suite as a safety net:* [Bun](#bun-runtime), [Mold](#mold-linker).
 - **Port first, optimize later:** a faithful port before idiomatic Rust:
   - *Teams:* [Bun](#bun-runtime), [Flow](#meta-flow-type-checker), [React Compiler](#meta-react-compiler), [Ladybird](#ladybird-libjs-frontend).
   - [Flow](#meta-flow-type-checker)'s first port was slower than the OCaml original.
   - Counterexample: [Laravel](#laravel-laravel-rust) rebuilt the framework as idiomatic Rust rather than porting it line by line.
 - **Verification:** teams checked the new code against something independent, not the agents' own tests:
-  - *Live traffic shadowed against the old system:* [Anthropic](#anthropic-messages-api), [Agoda](#agoda-feature-store), [Shopify](#shopify-storefront-renderer) (over a billion live comparisons against Ruby), [LiteLLM](#litellm-ai-gateway-core).
+  - *Live traffic shadowed against the old system:* [Anthropic](#anthropic-messages-api), [Agoda](#agoda-feature-store), [Shopify](#shopify-storefront-renderer) (over a billion live comparisons against Ruby), [LiteLLM](#litellm-ai-gateway-core), [PostHog](#posthog-feature-flags) (responses compared before the 2026 switch).
+  - *Old and new models checked against each other:* [Wasmer](#wasmer-backend) (Python vs Rust, at every migration step).
   - *Old and new proxies compared side by side:* [Cloudflare FL2](#cloudflare-fl2-proxy) (Flamingo FL1-vs-FL2 test system).
   - *Byte-identical output:* [Ladybird](#ladybird-libjs-frontend).
   - *Existing test suite or harness:* [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Comet](#datafusion-comet-spark-execution), [tsrs](#cloudflare-tsrs-typescript-compiler), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [Spatie](#spatie-ray-4), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (internal consumers' suites).
@@ -71,6 +73,8 @@ Interpretation, not data. Small, success-biased sample.
 </details>
 
 ## Timeline
+
+🤖 AI-assisted, per the source
 
 | Month | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
@@ -136,8 +140,6 @@ Interpretation, not data. Small, success-biased sample.
 | Mar | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
 | Feb | [**fish**: shell 4.0](#fish-shell) | Rewrite | C++ | 57K lines of C++ → 75K of Rust in almost 2 years |
 
-🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
-
 **Same company:**
 
 - **Cloudflare:** [tsrs](#cloudflare-tsrs-typescript-compiler), [FL2 proxy](#cloudflare-fl2-proxy)
@@ -149,7 +151,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Rewrites
 
-One snapshot per rewrite, in table order. Figures are as reported by each company.
+In table order. Figures are as reported by each company. ⭐ = worth reading in full.
 
 <a id="opencode-desktop-and-web-ui"></a>
 
