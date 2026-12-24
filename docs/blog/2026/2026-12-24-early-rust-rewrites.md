@@ -13,17 +13,20 @@ Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** the drivers were already the ones seen in 2025–2026:
   - *Garbage-collection pauses:* [Discord](#discord-read-states), [Bearer](#bearer-log-ingestion), [Magic Pocket](#dropbox-magic-pocket).
-  - *Memory safety:* [Binder](#google-android-binder), [pVM firmware](#google-android-pvm-firmware), [Windows GDI](#microsoft-windows-gdi), [ROFL](#cloudflare-rofl), [vodozemac](#matrix-vodozemac), [rav1d](#prossimo-rav1d), [Let's Encrypt](#lets-encrypt-ntpd-rs), [RPM](#fedora-rpm-sequoia), [MP4 parser](#mozilla-mp4-parser).
+  - *Memory safety:* [Binder](#google-android-binder), [pVM firmware](#google-android-pvm-firmware), [Windows GDI](#microsoft-windows-gdi), [ROFL](#cloudflare-rofl), [vodozemac](#matrix-vodozemac), [rav1d](#prossimo-rav1d), [Let's Encrypt](#lets-encrypt-ntpd-rs), [RPM](#fedora-rpm-sequoia), [MP4 parser](#mozilla-mp4-parser), [LOL HTML](#cloudflare-lol-html).
+  - *Memory use:* [Linkerd](#linkerd-2) (off the JVM), [Skylight](#tilde-skylight) (off Ruby).
+  - *CPU-bound work:* [npm](#npm-authorization-service), [Deliveroo](#deliveroo-dispatcher).
+  - *Using all CPU cores:* [Stylo](#mozilla-stylo), after two failed attempts in C++.
   - *Leaving C or C++ pain:* [RisingWave](#risingwave), [Lance](#lancedb-lance), [YJIT](#shopify-yjit), [Arti](#tor-arti), [Firefox crash reporter](#mozilla-crash-reporter).
   - *JavaScript tools hitting Node.js limits:* [Parcel](#parcel-2-compiler), [Next.js](#vercel-nextjs-12), [Relay](#facebook-relay-compiler), [Rspack](#bytedance-rspack), [Tailwind](#tailwind-css-v4).
   - *Python packages with a Rust core:* [Pydantic](#pydantic-v2), [cryptography](#pyca-cryptography), [Qiskit](#ibm-qiskit), [Sentry](#sentry-source-maps).
   - *One core instead of several clients:* [1Password](#1password-8), [Element X](#element-x).
 - **The first ones often moved only the hot path:** [Figma](#figma-multiplayer), [Deliveroo](#deliveroo-dispatcher), [Sentry](#sentry-source-maps) and [source-map](#mozilla-source-map) kept the rest in Node.js, Ruby, Python or JavaScript. Mozilla, where Rust grew up, moved whole Firefox components.
 - **Outgrowing NGINX and Envoy:** [Pingora](#cloudflare-pingora), [ROFL](#cloudflare-rofl) and [ztunnel](#istio-ztunnel) replaced parts of general-purpose proxies with purpose-built code.
-- **The architecture often changed too (🏗️ in the timeline):** [Dropbox](#dropbox-sync-engine), [Bearer](#bearer-log-ingestion), [Pingora](#cloudflare-pingora), [Element X](#element-x) and [Pelikan](#twitter-pelikan) redesigned the system at the same time, so the gains are not Rust's alone.
+- **The architecture often changed too (🏗️ in the timeline):** [Dropbox](#dropbox-sync-engine), [Bearer](#bearer-log-ingestion), [Pingora](#cloudflare-pingora), [Element X](#element-x), [Pelikan](#twitter-pelikan), [Linkerd](#linkerd-2) and [Stylo](#mozilla-stylo) redesigned the system at the same time, so the gains are not Rust's alone.
 - **Many sources publish no numbers (❓ in the timeline):** about half give no before/after performance figures. Often speed was not the goal: safety or maintainability was.
 - **By hand, so slower:** [Turborepo](#vercel-turborepo) took 15 months, [rav1d](#prossimo-rav1d) over 20 person-months against 7 planned. Young codebases were quick: [Lance](#lancedb-lance) 3 weeks, [RisingWave](#risingwave) 2 months.
-- **Verification habits were already there:** [BigPineapple](#cloudflare-bigpineapple) compared live queries in shadow mode, [rust-minidump](#mozilla-rust-minidump) diffed output against Breakpad, [Kraken](#kraken-core-backend) ran one test suite against both versions, and [Turborepo](#vercel-turborepo) compared hashes in CI.
+- **Verification habits were already there:** [BigPineapple](#cloudflare-bigpineapple) compared live queries in shadow mode, [rust-minidump](#mozilla-rust-minidump) diffed output against Breakpad, [Kraken](#kraken-core-backend) ran one test suite against both versions, [Turborepo](#vercel-turborepo) compared hashes in CI, and [Deliveroo](#deliveroo-dispatcher) ran the same tests on Ruby and Rust.
 - **Not every rewrite stuck:**
   - *[curl](https://daniel.haxx.se/blog/2024/12/21/dropping-hyper/) (Dec 2024):* dropped its Rust HTTP backend, `hyper`, after four years. It was about 95% done, but "there simply were no users asking for it".
   - *[Prisma](https://www.prisma.io/blog/from-rust-to-typescript-a-new-chapter-for-prisma-orm) (Jan 2025):* announced a move of its query engine from Rust back to TypeScript, because of per-platform binaries, serverless limits and a contributor base that writes TypeScript.
