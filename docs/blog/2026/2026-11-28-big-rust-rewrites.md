@@ -18,7 +18,7 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** drivers that show up repeatedly:
-  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust), [Wasmer](#wasmer-backend), [PostHog](#posthog-feature-flags).
+  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust), [Wasmer](#wasmer-backend), [PostHog](#posthog-feature-flags), [Xbox](#microsoft-xbox-pc-app).
   - *Cold starts on AWS Lambda:* [Datadog](#datadog-lambda-extension), [New Relic](#new-relic-lambda-extension), [OTTO](#otto-benefit-platform).
   - *Leaving C++ and CMake:* [fish](#fish-shell).
   - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
@@ -48,6 +48,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Failures happen:** [Confluent](#confluent-kafka-client) restarted after 3 months; [Momento](#momento-data-plane)'s first version didn't cut latency; [tsc-rs](#cloudflare-tsrs-typescript-compiler) (merging into tsrs) restarted.
 - **Counterpoints:** a rewrite is cheap; the project around the code isn't:
   - *[curl](https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/) (Daniel Stenberg, Nov 2026):* agent forks turned 185K lines of C into 340K lines of Rust in weeks, but miss 300+ upstream commits, about 200 of them bugfixes.
+  - *[RSCode](https://github.com/rokartur/rscode) (Artur Rok, Dec 2026):* a third-party port of VS Code to Rust on GPUI, its README logs about $11K of agent calls; extensions still run in VS Code's own extension host. Not affiliated with Microsoft, so upstream stays with the VS Code team.
   - *[Heng Li](https://lh3.github.io/2026/04/17/the-ai-rewrite-dilemma) (Apr 2026):* agents port a tool like minimap2 in days; the original maintainers are left uneasy, and long-term maintenance is unclear.
   - *[ClickHouse](https://clickhouse.com/blog/rust) (Jun 2026):* adds Rust components to its C++ codebase; a full rewrite "would be a waste of time". Its Rust components brought [672 vendored Rust dependencies](https://clickhouse.com/blog/alexey-p99-2025-rust-in-clickhouse), against 156 C++ libraries.
 
@@ -77,6 +78,7 @@ Interpretation, not data. Small, success-biased sample.
 | --- | --- | --- | --- | --- |
 | **2026** | | | | |
 | Dec | [**OpenCode**: Desktop and Web UI](#opencode-desktop-and-web-ui) | Rewrite | Electron / SolidJS | Up to 100x faster, per release notes (no baseline) |
+| Dec | [**Microsoft**: Xbox PC app](#microsoft-xbox-pc-app) | Rewrite | React Native for Windows | Preview; up to 60% faster load, up to 70% less memory |
 | Dec | [**Shopify**: storefront renderer](#shopify-storefront-renderer) | Rewrite 🤖 | Ruby | Half the CPU, 48% lower median response time |
 | Dec | [**Laravel**: Laravel Rust](#laravel-laravel-rust) | Rewrite 🤖 | PHP | Beta; ~18x throughput in a simple benchmark; PHP continues in parallel |
 | Nov | [**Anthropic**: Messages API](#anthropic-messages-api) | Rewrite 🤖 | Python | 70% less CPU, 80% less memory per request |
@@ -143,7 +145,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Cloudflare:** [tsrs](#cloudflare-tsrs-typescript-compiler), [FL2 proxy](#cloudflare-fl2-proxy)
 - **Google:** [Chrome XML](#google-chrome-xml-parser), [giflib](#google-giflib), [Pixel baseband](#google-pixel-baseband-dns-parser), [Chrome PNG](#google-chrome-png-decoder), [Chrome fonts](#google-chrome-fonts)
 - **Meta:** [Flow](#meta-flow-type-checker), [React Compiler](#meta-react-compiler), [messaging library](#meta-messaging-library), [WhatsApp](#whatsapp-media-library), [Pyrefly](#meta-pyrefly)
-- **Microsoft:** [research program](#microsoft-research-program), [DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt)
+- **Microsoft:** [Xbox PC app](#microsoft-xbox-pc-app), [research program](#microsoft-research-program), [DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt)
 - **OpenAI:** [Habitat storage](#openai-habitat-storage), [Codex CLI](#openai-codex-cli)
 - **OpenCode:** [Desktop and Web UI](#opencode-desktop-and-web-ui), [Browse CLI](#opencode-browse-cli)
 
@@ -167,6 +169,19 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
   - The Web UI needs WebAssembly JSPI (Chrome/Edge 137+, Firefox 153+, Safari 27+).
 - **AI:** Not stated.
 - **Source:** [OpenCode v2.6.0 changelog](https://opencode.ai/changelog/v2.6.0) and [pull request #70567](https://github.com/anomalyco/opencode/pull/70567)
+
+<a id="microsoft-xbox-pc-app"></a>
+
+### Microsoft: Xbox PC app [↑](#timeline)
+
+- **When:** Dec 2026 (announced Dec 14)
+- **Status:** Experimental preview for Xbox Insiders (Xbox Labs); no general release date
+- **What:** The Xbox PC app for Windows, rewritten in Rust; the previous app ran its UI on React Native for Windows (per press coverage).
+- **Why:** Faster startup and lower memory; "Rust is gaining momentum across Microsoft and Xbox."
+- **How:** A small team, per the announcement; no process details published.
+- **Result:** Home screen in 1.7 s vs 10.7 s for the current app and 4.6 s for the November redesign (ASUS ROG Ally X20, internal testing). Up to 60% faster load, up to 70% less memory.
+- **AI:** Not stated.
+- **Source:** [Xbox Labs](https://labs.xbox.com/xbox-pc-app/), reported by [TechSpot](https://www.techspot.com/news/114980-xbox-pc-app-rewritten-rust-launches-17-seconds.html)
 
 <a id="shopify-storefront-renderer"></a>
 
