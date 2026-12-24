@@ -54,6 +54,8 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Timeline
 
+🏗️ architecture redesigned too · ❓ no before/after figures
+
 | Month | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
 | **2024** | | | | |
@@ -125,8 +127,6 @@ Interpretation, not data. Small, success-biased sample.
 | Oct | [**Sentry**: source map processing](#sentry-source-maps) | Rewrite | Python | Worst case 20 s → under 0.5 s |
 | Jul | [**Mozilla**: Firefox MP4 parser](#mozilla-mp4-parser) | Rewrite ❓ | C++ | First Rust code in Firefox; no issues in over a billion uses |
 
-🏗️ = the architecture was redesigned too, so the gains are not Rust's alone. ❓ = the source gives no before/after performance figures. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
-
 **Same company:**
 
 - **Cloudflare:** [1.1.1.1 DNS resolver](#cloudflare-bigpineapple), [ROFL HTML rewriter](#cloudflare-rofl), [Pingora proxy](#cloudflare-pingora), [LOL HTML rewriter](#cloudflare-lol-html)
@@ -140,7 +140,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Rewrites
 
-One snapshot per rewrite, in table order. Figures are as reported by each company.
+In table order. Figures are as reported by each company. ⭐ = worth reading in full.
 
 <a id="ibm-qiskit"></a>
 
