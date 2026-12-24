@@ -7,6 +7,8 @@ Public Rust rewrites since Feb 2025, newest first.
 
 **Scope:** rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
 
+**Before 2025:** [Rust Rewrites: The Early Years (2016–2024)](2026-12-24-early-rust-rewrites.md).
+
 Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md) (2025) and [Microsoft Gets Rusty](../2025/2025-06-04-ms-rusty.md) (2025).
 
 **Related:** [Leaving the JVM: Public Migrations (2023–2026)](2026-11-30-leaving-the-jvm.md) — JVM to Rust, Go and C++; shares the JVM → Rust entries.

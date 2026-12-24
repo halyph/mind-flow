@@ -2,14 +2,14 @@
 
 Browse blog posts by tag.
 
-**📊 187 posts • 85 tags**
+**📊 188 posts • 85 tags**
 
 **Top Tags**: [java (50)](#java) • [python (24)](#python) • [ruby (24)](#ruby) • [scala (21)](#scala) • [golang (17)](#golang) • [thoughts (15)](#thoughts) • [conference (14)](#conference)
 
 
 <div style="text-align: center;">
-  <object data="./cloud.svg" type="image/svg+xml" width="596" height="529" aria-label="Word Cloud">
-    <img src="./cloud.svg" width="596" alt="Word Cloud">
+  <object data="./cloud.svg" type="image/svg+xml" width="620" height="529" aria-label="Word Cloud">
+    <img src="./cloud.svg" width="620" alt="Word Cloud">
   </object>
 </div>
 
@@ -591,8 +591,9 @@ Browse blog posts by tag.
 - 2009-12-27 - [Why I've chosen Ruby as main scripting language for my toolbox](../blog/2009/2009-12-27-why-i-chosen-ruby-as-main-scripting.md)
 
 <a id="rust"></a>
-## rust (7) [↑](#tags)
+## rust (8) [↑](#tags)
 
+- 2026-12-24 - [Rust Rewrites: The Early Years (2016–2024)](../blog/2026/2026-12-24-early-rust-rewrites.md)
 - 2026-12-15 - [Rustify Everything](../blog/2026/2026-12-15-rustify-everything.md)
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](../blog/2026/2026-11-28-big-rust-rewrites.md)
@@ -627,8 +628,9 @@ Browse blog posts by tag.
 - 2015-02-02 - [Scripting in Scala](../blog/2015/2015-02-02-scripting-in-scala.md)
 
 <a id="snapshot"></a>
-## snapshot (2) [↑](#tags)
+## snapshot (3) [↑](#tags)
 
+- 2026-12-24 - [Rust Rewrites: The Early Years (2016–2024)](../blog/2026/2026-12-24-early-rust-rewrites.md)
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](../blog/2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](../blog/2026/2026-11-28-big-rust-rewrites.md)
 
