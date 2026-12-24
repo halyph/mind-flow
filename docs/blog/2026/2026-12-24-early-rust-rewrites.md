@@ -1,7 +1,7 @@
-# Rust Rewrites: The Early Years (2020–Feb 2025)
+# Rust Rewrites: The Early Years (2020–2024)
 <!-- tags: rust, snapshot -->
 
-Public Rust rewrites from January 2020 to February 2025, newest first. A prequel to [Rust Rewrites: Public Migrations (2025–2026)](2026-11-28-big-rust-rewrites.md), which starts in March 2025.
+Public Rust rewrites from 2020 to 2024, newest first. A prequel to [Rust Rewrites: Public Migrations (2025–2026)](2026-11-28-big-rust-rewrites.md), which starts in February 2025.
 
 **Scope:** same as the main post: rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
 
@@ -14,14 +14,14 @@ Interpretation, not data. Small, success-biased sample.
 - **Why Rust:** the drivers were already the ones seen in 2025–2026:
   - *Garbage-collection pauses:* [Discord](#discord-read-states), [Bearer](#bearer-log-ingestion).
   - *Memory safety:* [Binder](#google-android-binder), [pVM firmware](#google-android-pvm-firmware), [Windows GDI](#microsoft-windows-gdi), [ROFL](#cloudflare-rofl), [vodozemac](#matrix-vodozemac), [rav1d](#prossimo-rav1d), [Let's Encrypt](#lets-encrypt-ntpd-rs), [RPM](#fedora-rpm-sequoia).
-  - *Leaving C or C++ pain:* [fish](#fish-shell), [RisingWave](#risingwave), [Lance](#lancedb-lance), [YJIT](#shopify-yjit), [Arti](#tor-arti), [Firefox crash reporter](#mozilla-crash-reporter).
+  - *Leaving C or C++ pain:* [RisingWave](#risingwave), [Lance](#lancedb-lance), [YJIT](#shopify-yjit), [Arti](#tor-arti), [Firefox crash reporter](#mozilla-crash-reporter).
   - *JavaScript tools hitting Node.js limits:* [Parcel](#parcel-2-compiler), [Next.js](#vercel-nextjs-12), [Relay](#facebook-relay-compiler), [Rspack](#bytedance-rspack), [Tailwind](#tailwind-css-v4).
   - *Python packages with a Rust core:* [Pydantic](#pydantic-v2), [cryptography](#pyca-cryptography), [Qiskit](#ibm-qiskit).
   - *One core instead of several clients:* [1Password](#1password-8), [Element X](#element-x).
 - **Outgrowing NGINX and Envoy:** [Pingora](#cloudflare-pingora), [ROFL](#cloudflare-rofl) and [ztunnel](#istio-ztunnel) replaced parts of general-purpose proxies with purpose-built code.
 - **The architecture often changed too (🏗️ in the timeline):** [Dropbox](#dropbox-sync-engine), [Bearer](#bearer-log-ingestion), [Pingora](#cloudflare-pingora), [Element X](#element-x) and [Pelikan](#twitter-pelikan) redesigned the system at the same time, so the gains are not Rust's alone.
 - **Many sources publish no numbers (❓ in the timeline):** about half give no before/after performance figures. Often speed was not the goal: safety or maintainability was.
-- **By hand, so slower:** [fish](#fish-shell) took almost 2 years, [Turborepo](#vercel-turborepo) 15 months, [rav1d](#prossimo-rav1d) over 20 person-months against 7 planned. Young codebases were quick: [Lance](#lancedb-lance) 3 weeks, [RisingWave](#risingwave) 2 months.
+- **By hand, so slower:** [Turborepo](#vercel-turborepo) took 15 months, [rav1d](#prossimo-rav1d) over 20 person-months against 7 planned. Young codebases were quick: [Lance](#lancedb-lance) 3 weeks, [RisingWave](#risingwave) 2 months.
 - **Verification habits were already there:** [BigPineapple](#cloudflare-bigpineapple) compared live queries in shadow mode, [rust-minidump](#mozilla-rust-minidump) diffed output against Breakpad, [Kraken](#kraken-core-backend) ran one test suite against both versions, and [Turborepo](#vercel-turborepo) compared hashes in CI.
 - **Not every rewrite stuck:**
   - *[curl](https://daniel.haxx.se/blog/2024/12/21/dropping-hyper/) (Dec 2024):* dropped its Rust HTTP backend, `hyper`, after four years. It was about 95% done, but "there simply were no users asking for it".
@@ -52,8 +52,6 @@ Interpretation, not data. Small, success-biased sample.
 
 | Month | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
-| **2025** | | | | |
-| Feb | [**fish**: shell 4.0](#fish-shell) | Rewrite ❓ | C++ | 57K lines of C++ → 75K of Rust in almost 2 years |
 | **2024** | | | | |
 | Dec | [**IBM**: Qiskit SDK core](#ibm-qiskit) | Rewrite | Python | ~6x faster transpiling; Rust ~25% of core code |
 | Sep | [**Prossimo (ISRG)**: rav1d AV1 decoder](#prossimo-rav1d) | Rewrite | C (dav1d) | Drop-in for dav1d; ~6% slower at publication |
@@ -123,20 +121,6 @@ Interpretation, not data. Small, success-biased sample.
 ## Rewrites
 
 One snapshot per rewrite, in table order. Figures are as reported by each company.
-
-<a id="fish-shell"></a>
-
-### fish: shell 4.0 [↑](#timeline)
-
-- **When:** Jan 2023 (first PR) – Feb 27, 2025 (4.0 release)
-- **Status:** Shipped
-- **What:** The whole fish shell, C++ → Rust.
-- **Why:** C++ and CMake toolchain pain, difficulty attracting contributors, and thread safety for future concurrent execution.
-- **How:** "Fish of Theseus": component by component with `autocxx` bindings, keeping the C++ structure and a working shell at every step. The last C++ code was removed in January 2024.
-- **Result:** Meant to be invisible to users. 2,604 commits by over 200 authors; most of the port was done by 7 people. Enables single-file static Linux binaries.
-- **Trade-offs:** Cygwin support dropped (no Rust target); higher memory floor at rest (about 8M vs 7M) but a lower ceiling.
-- **Source:** [fish blog: The Fish Of Theseus](https://fishshell.com/blog/rustport/) — ⭐ *Must-read: an honest port diary, with what FFI bindings cost and what got worse.* Release: [new in 4.0](https://fishshell.com/blog/new-in-40/)
-- **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md): why the team chose Rust, quoted.
 
 <a id="ibm-qiskit"></a>
 
@@ -751,9 +735,9 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 
 | Item | Where |
 | --- | --- |
-| fish, YJIT, Dropbox, Discord, pydantic-core | In this post: [fish](#fish-shell), [YJIT](#shopify-yjit), [Dropbox](#dropbox-sync-engine), [Discord](#discord-read-states), [Pydantic](#pydantic-v2) |
+| YJIT, Dropbox, Discord, pydantic-core | In this post: [YJIT](#shopify-yjit), [Dropbox](#dropbox-sync-engine), [Discord](#discord-read-states), [Pydantic](#pydantic-v2) |
 | asciinema | The [web player](#asciinema-player) (2021) is here. The CLI moved from Python to Rust in [3.0](https://blog.asciinema.org/post/three-point-o/) (Sep 2025), after this post's window |
-| Codex CLI, Pyrefly | In the 2025–2026 post: [Codex CLI](2026-11-28-big-rust-rewrites.md#openai-codex-cli), [Pyrefly](2026-11-28-big-rust-rewrites.md#meta-pyrefly) |
+| fish, Codex CLI, Pyrefly | In the 2025–2026 post: [fish](2026-11-28-big-rust-rewrites.md#fish-shell), [Codex CLI](2026-11-28-big-rust-rewrites.md#openai-codex-cli), [Pyrefly](2026-11-28-big-rust-rewrites.md#meta-pyrefly) |
 | Cloudflare HTML parsing | [Nov 2019](https://blog.cloudflare.com/html-parsing-1/), just before this window. The follow-up is [ROFL](#cloudflare-rofl) |
 | ruff, uv, ty, Polars, tiktoken, PyO3, maturin | New tools and libraries, not rewrites of the team's own code |
 

@@ -3,13 +3,13 @@
 
 ![thumbnail](2026-11-28-big-rust-rewrites/pic0.jpg)
 
-Public Rust rewrites since Mar 2025, newest first.
+Public Rust rewrites since Feb 2025, newest first.
 
 **Scope:** rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
 
 Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md) (2025) and [Microsoft Gets Rusty](../2025/2025-06-04-ms-rusty.md) (2025).
 
-**Before March 2025:** [Rust Rewrites: The Early Years (2020–Feb 2025)](2026-12-24-early-rust-rewrites.md).
+**Before 2025:** [Rust Rewrites: The Early Years (2020–2024)](2026-12-24-early-rust-rewrites.md).
 
 **Related:** [Leaving the JVM: Public Migrations (2023–2026)](2026-11-30-leaving-the-jvm.md) — JVM to Rust, Go and C++; shares the JVM → Rust entries.
 
@@ -20,6 +20,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Why Rust:** drivers that show up repeatedly:
   - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust), [Wasmer](#wasmer-backend), [PostHog](#posthog-feature-flags).
   - *Cold starts on AWS Lambda:* [Datadog](#datadog-lambda-extension), [New Relic](#new-relic-lambda-extension), [OTTO](#otto-benefit-platform).
+  - *Leaving C++ and CMake:* [fish](#fish-shell).
   - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
   - *Native binaries for JS toolchains:* [pnpm](#pnpm-v12-package-manager), [Yarn](#yarn-yarn-6), [Vite](#vite-vite-8--rolldown), [Turbopack](#vercel-nextjs-16--turbopack), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [tsrs](#cloudflare-tsrs-typescript-compiler), [Astro](#astro-astro-7).
   - *Native binaries instead of Node.js:* [Codex CLI](#openai-codex-cli), [Copilot runtime](#github-copilot-runtime), [OpenCode Browse](#opencode-browse-cli).
@@ -27,7 +28,7 @@ Interpretation, not data. Small, success-biased sample.
   - *Simpler architecture, one language:* [InfluxData](#influxdata-account-and-resource-apis).
 - **Timing:** agent-driven rewrites start in 2026. The 2025 rewrites were done by hand, with AI at most for a prototype ([Agoda](#agoda-feature-store)) or as a research goal ([Microsoft](#microsoft-research-program)).
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
-  - *Component by component behind interop shims:* [GitHub Copilot runtime](#github-copilot-runtime), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (PyO3, with a dispatcher running both).
+  - *Component by component behind interop shims:* [fish](#fish-shell) (C++ bindings), [GitHub Copilot runtime](#github-copilot-runtime), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (PyO3, with a dispatcher running both).
   - *Opt-in first, default later:* [pnpm](#pnpm-v12-package-manager), [Next.js Turbopack](#vercel-nextjs-16--turbopack), [Vite (Rolldown)](#vite-vite-8--rolldown), [Chrome PNG](#google-chrome-png-decoder), [Codex CLI](#openai-codex-cli), [LiteLLM](#litellm-ai-gateway-core) (route by route).
   - *Built in parallel, then swapped:* [WhatsApp](#whatsapp-media-library), [Agoda](#agoda-feature-store), [Anthropic](#anthropic-messages-api), [Shopify](#shopify-storefront-renderer) (Strangler Fig behind Envoy, shop by shop), [InfluxData](#influxdata-account-and-resource-apis) (Strangler Fig behind a Rust proxy, endpoint by endpoint), [Wasmer](#wasmer-backend) (both backends on one database).
   - *Big-bang ports were the exception, and only with a strong test suite as a safety net:* [Bun](#bun-runtime), [Mold](#mold-linker).
@@ -133,6 +134,7 @@ Interpretation, not data. Small, success-biased sample.
 | Apr | [**Datadog**: Lambda extension](#datadog-lambda-extension) | Rewrite | Go | Cold start 450 → 70 ms, ~40% less memory |
 | Apr | [**Statsig**: server SDK core](#statsig-server-sdk-core) | Rewrite | Java (JVM), Node, Python, Elixir | Up to 5x faster evaluation |
 | Mar | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
+| Feb | [**fish**: shell 4.0](#fish-shell) | Rewrite | C++ | 57K lines of C++ → 75K of Rust in almost 2 years |
 
 🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
 
@@ -919,3 +921,18 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Result:** Removes whole classes of font vulnerabilities.
 - **AI:** Not stated.
 - **Source:** [Chrome for Developers blog](https://developer.chrome.com/blog/memory-safety-fonts) — ⭐ *Must-read: staged FreeType → Skrifa rollout, keeping `unsafe` to `bytemuck`, differential outline and pixel testing plus fuzzing.*
+
+<a id="fish-shell"></a>
+
+### fish: shell 4.0 [↑](#timeline)
+
+- **When:** Jan 2023 (first PR) – Feb 27, 2025 (4.0 release)
+- **Status:** Shipped
+- **What:** The whole fish shell, C++ → Rust.
+- **Why:** C++ and CMake toolchain pain, difficulty attracting contributors, and thread safety for future concurrent execution.
+- **How:** "Fish of Theseus": component by component with `autocxx` bindings, keeping the C++ structure and a working shell at every step. The last C++ code was removed in January 2024.
+- **Result:** Meant to be invisible to users. 2,604 commits by over 200 authors; most of the port was done by 7 people. Enables single-file static Linux binaries.
+- **Trade-offs:** Cygwin support dropped (no Rust target); higher memory floor at rest (about 8M vs 7M) but a lower ceiling.
+- **AI:** Not stated.
+- **Source:** [fish blog: The Fish Of Theseus](https://fishshell.com/blog/rustport/) — ⭐ *Must-read: an honest port diary, with what FFI bindings cost and what got worse.* Release: [new in 4.0](https://fishshell.com/blog/new-in-40/)
+- **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md): why the team chose Rust, quoted.
