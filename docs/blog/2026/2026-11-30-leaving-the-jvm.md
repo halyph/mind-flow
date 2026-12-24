@@ -111,7 +111,6 @@ Interpretation, not data. Small, success-biased sample.
 ## Migrations
 
 <a id="confluent-non-java-kafka-clients"></a>
-
 ### Confluent: Non-Java Kafka Clients [↑](#timeline)
 
 - **When:** Nov 2026
@@ -129,7 +128,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Using Agentic AI to create the next generation of non-Java Kafka clients](https://developer.confluent.io/blog/using-agentic-ai-to-create-non-java-clients)
 
 <a id="playmat-rules-engine--server"></a>
-
 ### Playmat: Rules Engine & Server [↑](#timeline)
 
 - **When:** Nov 2026
@@ -148,7 +146,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [playmat/docs/RustMigration.md](https://github.com/arcanite24/playmat/blob/master/docs/RustMigration.md)
 
 <a id="uber-presto-on-velox"></a>
-
 ### Uber: Presto on Velox [↑](#timeline)
 
 - **When:** Nov 2026
@@ -166,7 +163,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Velox at Uber: Rebuilding Presto's Execution Engine for Speed and Scale](https://www.uber.com/blog/velox-at-uber/)
 
 <a id="uber-spark-on-gluten"></a>
-
 ### Uber: Spark on Gluten [↑](#timeline)
 
 - **When:** Nov 2026 (post is mainly a Quanton benchmark)
@@ -178,7 +174,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Uber benchmarking Quanton](https://www.uber.com/blog/uber-benchmarking-quanton/)
 
 <a id="lambdaworks-microservices-platform"></a>
-
 ### LambdaWorks: Microservices Platform [↑](#timeline)
 
 - **When:** Oct 2026
@@ -194,7 +189,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Migrating JVM Microservices to Rust with a Software Factory](https://www.lambdaworks.io/blog/jvm-to-rust-migration-with-software-factory)
 
 <a id="croit-ceph-management-backend"></a>
-
 ### croit: Ceph Management Backend [↑](#timeline)
 
 - **When:** Sep 2026
@@ -209,7 +203,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Rewriting croit's backend from Kotlin to Go](https://www.croit.io/blog/kotlin-to-go)
 
 <a id="meta-presto-workers-prestissimo"></a>
-
 ### Meta: Presto Workers (Prestissimo) [↑](#timeline)
 
 - **When:** Aug 2026 (PVLDB 19(12); migration took ~2 years, Java workers retired Dec 2025)
@@ -225,7 +218,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [From Presto to Prestissimo: A Velox-Powered Modernization Journey (PVLDB vol. 19)](https://www.vldb.org/pvldb/vol19/p4399-dutta.pdf)
 
 <a id="eternal-logging--benchmarking-pipelines"></a>
-
 ### Eternal: Logging & Benchmarking Pipelines [↑](#timeline)
 
 - **When:** Aug 2026
@@ -241,7 +233,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Eternal Saves 60+%, Simplifies Ops, and Logs 25 GiB/s With WarpStream](https://www.warpstream.com/blog/eternal-case-study) *(vendor case study)*
 
 <a id="apache-datafusion-comet-spark-accelerator"></a>
-
 ### Apache DataFusion Comet: Spark Accelerator [↑](#timeline)
 
 - **When:** Aug 2026 (1.0.0 GA; 1.2.0 in Nov 2026)
@@ -256,7 +247,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Apache DataFusion Comet 1.0.0 Release](https://datafusion.apache.org/blog/output/2026/08/07/datafusion-comet-1.0.0/)
 
 <a id="goldsky-turbo-streaming-pipelines"></a>
-
 ### Goldsky: Turbo Streaming Pipelines [↑](#timeline)
 
 - **When:** Jun 2026 (Streamling open-sourced)
@@ -269,7 +259,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Open-sourcing Streamling: the data processing runtime for App teams](https://goldsky.com/blog/open-sourcing-streamling)
 
 <a id="locust-k8s-operator-v20-controller"></a>
-
 ### Locust K8s Operator: v2.0 Controller [↑](#timeline)
 
 - **When:** Feb 2026
@@ -284,7 +273,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Locust K8s Operator (GitHub)](https://github.com/AbdelrhmanHamouda/locust-k8s-operator) and [v2 migration guide](https://abdelrhmanhamouda.github.io/locust-k8s-operator/migration/)
 
 <a id="x-for-you-recommendation-algorithm"></a>
-
 ### X: "For You" Recommendation Algorithm [↑](#timeline)
 
 - **When:** Jan 2026 (open-sourced Jan 20; updated through Oct 2026)
@@ -296,7 +284,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [xai-org/x-algorithm (GitHub)](https://github.com/xai-org/x-algorithm)
 
 <a id="typedb-30-core-database-engine"></a>
-
 ### TypeDB: 3.0 Core Database Engine [↑](#timeline)
 
 - **When:** Jan 2026 (retrospective; Rust rebuild decided in 2023)
@@ -312,7 +299,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [From Java to Rust: Why we rebuilt TypeDB's core engine](https://typedb.com/blog/typedb-origins-podcast-from-java-to-rust)
 
 <a id="robinhood-logging-streaming-pipeline"></a>
-
 ### Robinhood: Logging Streaming Pipeline [↑](#timeline)
 
 - **When:** Dec 2025 (presented at Current New Orleans 2025)
@@ -327,7 +313,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs](https://www.warpstream.com/blog/robinhood-swaps-kafka-for-warpstream-to-tame-logging-workloads-and-costs) *(vendor case study)*
 
 <a id="momento-data-plane--control-plane"></a>
-
 ### Momento: Data Plane & Control Plane [↑](#timeline)
 
 - **When:** Nov 2025 (QCon SF talk)
@@ -340,7 +325,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [InfoQ talk](https://www.infoq.com/presentations/rust-lessons/) and [follow-up talk](https://infoq.com/presentations/rust-tps-service)
 
 <a id="agoda-feature-store-serving"></a>
-
 ### Agoda: Feature Store Serving [↑](#timeline)
 
 - **When:** Oct 2025
@@ -356,7 +340,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Why We Bet on Rust to Supercharge Feature Store at Agoda](https://medium.com/agoda-engineering/why-we-bet-on-rust-to-supercharge-feature-store-at-agoda-ed4a70d2efb7) and [ScyllaDB write-up](https://www.scylladb.com/2026/03/03/agoda-scaled-its-feature-store-50x)
 
 <a id="goldsky-blockchain-event-backbone"></a>
-
 ### Goldsky: Blockchain Event Backbone [↑](#timeline)
 
 - **When:** Aug 2025
@@ -368,7 +351,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [The road to 100 PiBs and hundreds of thousands of partitions: Goldsky case study](https://www.warpstream.com/blog/the-road-to-100pibs-and-hundreds-of-thousands-of-partitions-goldsky-case-study) *(vendor case study)*
 
 <a id="radar-horizondb-geocoding-engine"></a>
-
 ### Radar: HorizonDB Geocoding Engine [↑](#timeline)
 
 - **When:** Aug 2025
@@ -384,7 +366,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [How we replaced Elasticsearch and MongoDB with Rust and RocksDB](https://radar.com/blog/high-performance-geocoding-in-rust)
 
 <a id="open-edx-tutor-courseware-search"></a>
-
 ### Open edX (Tutor): Courseware Search [↑](#timeline)
 
 - **When:** Jun 2025 (Tutor v20.0.0)
@@ -397,7 +378,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Tutor v20.0.0 changelog](https://github.com/overhangio/tutor/blob/release/CHANGELOG.md) and [Evaluating Meilisearch — Open edX Architecture Discussion](https://discuss.openedx.org/t/evaluating-meilisearch/13205)
 
 <a id="aws-aurora-dsql-database"></a>
-
 ### AWS: Aurora DSQL Database [↑](#timeline)
 
 - **When:** May 2025
@@ -410,7 +390,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Just make it scale: An Aurora DSQL story](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html)
 
 <a id="statsig-server-side-sdk-core"></a>
-
 ### Statsig: Server-Side SDK Core [↑](#timeline)
 
 - **When:** Apr 2025 (Server Core v0.1.0; memory work Oct 2025)
@@ -423,7 +402,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Escaping SDK maintenance hell with a core Rust engine](https://www.statsig.com/blog/escaping-sdk-maintenance-hell) and [memory follow-up](https://statsig.com/blog/profiling-server-core-how-we-cut-memory-usage)
 
 <a id="freshworks-audit-log-storage"></a>
-
 ### Freshworks: Audit Log Storage [↑](#timeline)
 
 - **When:** Mar 2025 (Monster Scale Summit 2025)
@@ -436,7 +414,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Inside Freshworks' Migration from Cassandra to ScyllaDB](https://www.scylladb.com/tech-talk/inside-freshworks-migration-from-cassandra-to-scylladb/) *(vendor case study; video may require registration)*
 
 <a id="kalvad-multi-cloud-log-management"></a>
-
 ### Kalvad: Multi-Cloud Log Management [↑](#timeline)
 
 - **When:** 2024 (month unknown)
@@ -449,7 +426,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [How Kalvad scales log management while reducing TCO by 10x](https://quickwit.io/stories/kalvad-migration) *(vendor case study)*
 
 <a id="red-hat-openshift-logging-60"></a>
-
 ### Red Hat: OpenShift Logging 6.0 [↑](#timeline)
 
 - **When:** Sep 2024 (Logging 6.0.0, erratum [RHBA-2024:6693](https://access.redhat.com/errata/RHBA-2024:6693))
@@ -462,7 +438,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Chapter 1. Upgrading to logging 6 | Red Hat OpenShift Logging 6.0](https://docs.redhat.com/en/documentation/red_hat_openshift_logging/6.0/html/upgrading_logging/upgrading-to-logging-6)
 
 <a id="datadog-static-code-analyzer"></a>
-
 ### Datadog: Static Code Analyzer [↑](#timeline)
 
 - **When:** May 2024
@@ -475,7 +450,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [How we migrated our static analyzer from Java to Rust](https://www.datadoghq.com/blog/engineering/how-we-migrated-our-static-analyzer-from-java-to-rust/)
 
 <a id="didi-log-storage"></a>
-
 ### Didi: Log Storage [↑](#timeline)
 
 - **When:** Apr 2024
@@ -488,7 +462,6 @@ Interpretation, not data. Small, success-biased sample.
 - **Source:** [Didi Migrates from Elasticsearch to ClickHouse for a New Generation Log Storage System](https://clickhouse.com/blog/didi-migrates-from-elasticsearch-to-clickHouse-for-a-new-generation-log-storage-system) *(vendor case study)*
 
 <a id="trendyol-tech-perses-kafka-consumer"></a>
-
 ### Trendyol Tech: Perses Kafka Consumer [↑](#timeline)
 
 - **When:** Apr 2023
