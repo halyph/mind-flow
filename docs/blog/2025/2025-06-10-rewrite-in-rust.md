@@ -67,7 +67,7 @@ References
 | 0.1 - 0.9.8   | Python       | Original implementation, improved over time         |
 | 0.9.9 - 1.2.0 | Go           | First rewrite, performance-oriented                 |
 | 1.3.0+        | Python again | Rebased on Python with Go features reintroduced     |
-| 3.0.0 (WIP)   | Rust         | Latest rewrite for modern performance & reliability |
+| 3.0.0         | Rust         | Released in September 2025, for modern performance & reliability |
 
 
 #### From Go back to Python: v1.3.0
@@ -89,7 +89,11 @@ See: [“And Now for Something Completely Different”, 2016](https://blog.ascii
 
 #### From Python to Rust: v3.0.0
 
-See: [“4x smaller, 50x faster”, 2021](https://blog.asciinema.org/post/smaller-faster/)
+See: [“3.0”, 2025](https://blog.asciinema.org/post/three-point-o/) for the CLI rewrite.
+
+#### Web player: from ClojureScript to Rust
+
+The web player's terminal emulator moved to Rust earlier. See: [“4x smaller, 50x faster”, 2021](https://blog.asciinema.org/post/smaller-faster/)
 
 > At first I planned to implement the terminal emulation part in Rust without any optimizations, just write idiomatic Rust code, then revisit the tricks from the old implementation. The initial benchmarks blew my mind though, showing that spending additional time on optimizing the emulation part is absolutely unnecessary.
 
