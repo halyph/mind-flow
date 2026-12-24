@@ -9,6 +9,8 @@ Public Rust rewrites since Mar 2025, newest first.
 
 Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md) (2025) and [Microsoft Gets Rusty](../2025/2025-06-04-ms-rusty.md) (2025).
 
+**Before March 2025:** [Rust Rewrites: The Early Years (2020–Feb 2025)](2026-12-24-early-rust-rewrites.md).
+
 **Related:** [Leaving the JVM: Public Migrations (2023–2026)](2026-11-30-leaving-the-jvm.md) — JVM to Rust, Go and C++; shares the JVM → Rust entries.
 
 ## My read
@@ -16,7 +18,8 @@ Earlier posts on the topic: [The State of "Let's Rewrite It in Rust"](../2025/20
 Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** drivers that show up repeatedly:
-  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust).
+  - *Memory and CPU cost:* [Anthropic](#anthropic-messages-api), [OpenAI](#openai-habitat-storage), [Grab](#grab-counter-service), [Agoda](#agoda-feature-store), [AWS](#aws-aurora-dsql), [Goldsky](#goldsky-streaming-pipelines), [LambdaWorks](#lambdaworks-jvm-microservices), [Shopify](#shopify-storefront-renderer), [GitGuardian](#gitguardian-secret-detection-engine), [LiteLLM](#litellm-ai-gateway-core), [Laravel](#laravel-laravel-rust), [Wasmer](#wasmer-backend), [PostHog](#posthog-feature-flags).
+  - *Cold starts on AWS Lambda:* [Datadog](#datadog-lambda-extension), [New Relic](#new-relic-lambda-extension), [OTTO](#otto-benefit-platform).
   - *Memory safety:* [WhatsApp](#whatsapp-media-library), Chrome ([XML](#google-chrome-xml-parser), [PNG](#google-chrome-png-decoder), [fonts](#google-chrome-fonts)), [giflib](#google-giflib), [Pixel](#google-pixel-baseband-dns-parser), Microsoft ([DirectWriteCore](#microsoft-directwritecore), [SymCrypt](#microsoft-symcrypt), [research program](#microsoft-research-program)), [Ubuntu sudo](#canonical-ubuntu-sudo-and-coreutils), [Bun](#bun-runtime), [Ladybird](#ladybird-libjs-frontend), [Mold](#mold-linker).
   - *Native binaries for JS toolchains:* [pnpm](#pnpm-v12-package-manager), [Yarn](#yarn-yarn-6), [Vite](#vite-vite-8--rolldown), [Turbopack](#vercel-nextjs-16--turbopack), [React Compiler](#meta-react-compiler), [Flow](#meta-flow-type-checker), [tsrs](#cloudflare-tsrs-typescript-compiler), [Astro](#astro-astro-7).
   - *Native binaries instead of Node.js:* [Codex CLI](#openai-codex-cli), [Copilot runtime](#github-copilot-runtime), [OpenCode Browse](#opencode-browse-cli).
@@ -26,7 +29,7 @@ Interpretation, not data. Small, success-biased sample.
 - **Incremental vs. big-bang:** most teams avoided a flag-day cutover and ran old and new side by side:
   - *Component by component behind interop shims:* [GitHub Copilot runtime](#github-copilot-runtime), [LambdaWorks](#lambdaworks-jvm-microservices), [GitGuardian](#gitguardian-secret-detection-engine) (PyO3, with a dispatcher running both).
   - *Opt-in first, default later:* [pnpm](#pnpm-v12-package-manager), [Next.js Turbopack](#vercel-nextjs-16--turbopack), [Vite (Rolldown)](#vite-vite-8--rolldown), [Chrome PNG](#google-chrome-png-decoder), [Codex CLI](#openai-codex-cli), [LiteLLM](#litellm-ai-gateway-core) (route by route).
-  - *Built in parallel, then swapped:* [WhatsApp](#whatsapp-media-library), [Agoda](#agoda-feature-store), [Anthropic](#anthropic-messages-api), [Shopify](#shopify-storefront-renderer) (Strangler Fig behind Envoy, shop by shop), [InfluxData](#influxdata-account-and-resource-apis) (Strangler Fig behind a Rust proxy, endpoint by endpoint).
+  - *Built in parallel, then swapped:* [WhatsApp](#whatsapp-media-library), [Agoda](#agoda-feature-store), [Anthropic](#anthropic-messages-api), [Shopify](#shopify-storefront-renderer) (Strangler Fig behind Envoy, shop by shop), [InfluxData](#influxdata-account-and-resource-apis) (Strangler Fig behind a Rust proxy, endpoint by endpoint), [Wasmer](#wasmer-backend) (both backends on one database).
   - *Big-bang ports were the exception, and only with a strong test suite as a safety net:* [Bun](#bun-runtime), [Mold](#mold-linker).
 - **Port first, optimize later:** a faithful port before idiomatic Rust:
   - *Teams:* [Bun](#bun-runtime), [Flow](#meta-flow-type-checker), [React Compiler](#meta-react-compiler), [Ladybird](#ladybird-libjs-frontend).
@@ -54,7 +57,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## About this snapshot
 
-- **As of:** 28 Nov 2026 (first published), last updated 19 Dec 2026.
+- **As of:** 28 Nov 2026 (first published), last updated 24 Dec 2026.
 - **How compiled:** AI-assisted web research, checked against each linked source.
 - **Month:** when the source was published, not when the work happened. **When** gives the actual timeline if known.
 - **Type:** who wrote the new Rust code?
@@ -89,12 +92,14 @@ Interpretation, not data. Small, success-biased sample.
 | Sep | [**Google**: Chrome XML parser](#google-chrome-xml-parser) | Rewrite | C | Removes XML memory corruption classes |
 | Aug | [**pnpm**: v12 package manager](#pnpm-v12-package-manager) | Rewrite | TypeScript (Node.js) | 2–3x faster cyclic peer resolution |
 | Aug | [**Google**: giflib](#google-giflib) | Rewrite 🤖 | C | In production; sandbox removed; more libraries next |
+| Aug | [**OTTO**: Lambdas and microservices](#otto-benefit-platform) | Rewrite | Java and Kotlin (JVM) | Team's production standard; no measured figures |
 | Aug | [**DataFusion Comet**: Spark execution](#datafusion-comet-spark-execution) | Replace | Spark (JVM) | No Spark job changes; 24,000+ Spark tests in CI |
 | Jul | [**Bun**: runtime](#bun-runtime) | Rewrite 🤖 | Zig | 128 old bugs fixed; C/C++ libraries next (merged, unreleased) |
 | Jun | [**LiteLLM**: AI gateway core](#litellm-ai-gateway-core) | Rewrite | Python | In progress; ~15x throughput on the forwarding path (benchmark) |
 | Jun | [**Astro**: Astro 7](#astro-astro-7) | Rewrite | Go compiler + JS Markdown | 15–61% faster builds (compiler alone ~6%) |
 | Jun | [**Meta**: Flow type checker](#meta-flow-type-checker) | Rewrite 🤖 | OCaml | ~2x faster in most type-checking stages |
 | Jun | [**Meta**: React Compiler](#meta-react-compiler) | Rewrite 🤖 | TypeScript | 3x faster as a Babel plugin |
+| Jun | [**Wasmer**: backend](#wasmer-backend) | Rewrite 🤖 | Python (Django) | CPUs 220 → 24, RAM 800 → 64 GB |
 | Jun | [**GitGuardian**: secret-detection engine](#gitguardian-secret-detection-engine) | Rewrite 🤖 | Python | ~3x faster; ggshield CLI next (in progress) |
 | Jun | [**Goldsky**: streaming pipelines](#goldsky-streaming-pipelines) | Rewrite | Apache Flink (JVM) | CPU 10+ cores → 0.3 |
 | Apr | [**Google**: Pixel baseband DNS parser](#google-pixel-baseband-dns-parser) | Replace | C | Shipped in Pixel 10 modem; 371 KB footprint |
@@ -108,10 +113,12 @@ Interpretation, not data. Small, success-biased sample.
 | Jan | [**TypeDB**: 3.0 core engine](#typedb-30-core-engine) | Rewrite | Java (JVM) | No GC pauses, no RocksDB JNI copies |
 | **2025** | | | | |
 | Dec | [**Microsoft**: research program](#microsoft-research-program) | Rewrite 🤖 | C / C++ | Goal: 1M lines per engineer-month |
+| Dec | [**New Relic**: Lambda extension](#new-relic-lambda-extension) | Rewrite | Go | ~40% lower billed duration, 95% less data loss |
 | Nov | [**Momento**: data plane](#momento-data-plane) | Rewrite | Kotlin (JVM) | 3-year migration |
 | Oct | [**Vercel**: Next.js 16 / Turbopack](#vercel-nextjs-16--turbopack) | Rewrite | Webpack (JS) | 2–5x faster builds, up to 10x Fast Refresh |
 | Oct | [**Canonical**: Ubuntu sudo and coreutils](#canonical-ubuntu-sudo-and-coreutils) | Replace | C | Default in Ubuntu 25.10 |
 | Oct | [**Agoda**: Feature Store](#agoda-feature-store) | Rewrite 🤖 | Scala (JVM) | 84% lower cost at 5x traffic |
+| Oct | [**PostHog**: feature flags](#posthog-feature-flags) | Rewrite | Python (Django) | p99 904 → 85 ms, 68% lower cost |
 | Sep | [**Cloudflare**: FL2 proxy](#cloudflare-fl2-proxy) | Rewrite | NGINX / LuaJIT | 10 ms faster median, 25% boost |
 | Sep | [**Microsoft**: DirectWriteCore](#microsoft-directwritecore) | Rewrite | C++ | 154K lines in 6 months |
 | Sep | [**Proton**: Mail mobile apps](#proton-mail-mobile-apps) | Rewrite | Kotlin (Android) and Swift | 80% of code shared |
@@ -123,6 +130,7 @@ Interpretation, not data. Small, success-biased sample.
 | May | [**OpenAI**: Codex CLI](#openai-codex-cli) | Rewrite | TypeScript | No Node.js needed |
 | May | [**AWS**: Aurora DSQL](#aws-aurora-dsql) | Rewrite | Kotlin (JVM) | 10x throughput in one component vs tuned Kotlin |
 | May | [**Meta**: Pyrefly](#meta-pyrefly) | Rewrite | OCaml (Pyre) | Checks 1.8M lines/sec; succeeds Pyre |
+| Apr | [**Datadog**: Lambda extension](#datadog-lambda-extension) | Rewrite | Go | Cold start 450 → 70 ms, ~40% less memory |
 | Apr | [**Statsig**: server SDK core](#statsig-server-sdk-core) | Rewrite | Java (JVM), Node, Python, Elixir | Up to 5x faster evaluation |
 | Mar | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
 
@@ -374,6 +382,20 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Gemini.
 - **Source:** [Google Bug Hunters blog](https://bughunters.google.com/blog/scaling-memory-safety) and [giflib-rs repo](https://github.com/google/giflib-rs)
 
+<a id="otto-benefit-platform"></a>
+
+### OTTO: Lambdas and microservices [↑](#timeline)
+
+- **When:** Aug 18, 2026
+- **Status:** Shipped; the team's code is fully migrated
+- **What:** The Lambda functions and microservices of one OTTO team, previously built with Spring Boot in Java and Kotlin.
+- **Why:** JVM Lambdas were cumbersome to bundle and missed cold-start targets. Rust's type system mattered as much as speed.
+- **How:** Lambdas first, then long-running services, rolled out step by step next to the existing code.
+- **Result:** About 5,000 requests per second on average, with a p95 target under 10 ms. No production incidents from application-code errors since the migration. No before/after figures published.
+- **Trade-offs:** A steep learning curve; early code was not idiomatic and needed refactoring.
+- **AI:** Not stated for the migration; the post calls Rust well suited to agentic workflows.
+- **Source:** [OTTO tech blog](https://www.otto.de/jobs/en/blogs/techblog/rust-migration-lambdas-microservices/)
+
 <a id="datafusion-comet-spark-execution"></a>
 
 ### DataFusion Comet: Spark execution [↑](#timeline)
@@ -454,6 +476,21 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Result:** About 3x faster as a Babel plugin, up to 10x for the transform (AI-derived benchmarks, per the author); all 1,725 test fixtures pass.
 - **AI:** "Majority coded by AI", architecture set by humans.
 - **Source:** [React pull request #36173](https://github.com/react/react/pull/36173) — ⭐ *Must-read: porting a compiler pass by pass, with intermediate state compared after every pass; arenas and indices for the borrow checker.*
+
+<a id="wasmer-backend"></a>
+
+### Wasmer: backend [↑](#timeline)
+
+- **When:** Jun 3, 2026
+- **Status:** Shipped (before/after production metrics published)
+- **What:** Wasmer's backend, Python (Django) → Rust.
+- **Why:** The team knew Rust better than Python, plus stronger typing, faster startup and code shared with the Wasmer runtime.
+- **How:** Both backends lived in one repo on the same database. A check confirmed that the Python and Rust models matched at each migration step, and staging ran on a copy of production data.
+- **Result:** 89% fewer CPUs and 92% less memory; p95 API latency 120 ms → 30 ms; worst-case startup over 60 seconds → 1 second.
+- **By the numbers:** About 3 months of full-time work by one person, with others joining later.
+- **Trade-offs:** Longer builds, no easy replacement for Django's `manage.py shell`, and a rebuilt admin panel.
+- **AI:** Used for the mechanical port of models and business logic, and for the matching checks; no tool named.
+- **Source:** [Wasmer blog](https://wasmer.io/posts/ported-wasmer-backend-django-to-rust)
 
 <a id="gitguardian-secret-detection-engine"></a>
 
@@ -613,6 +650,20 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **AI:** Planned as the core of the approach.
 - **Source:** [The Register](https://www.theregister.com/2025/12/24/microsoft_rust_codebase_migration), reporting Hunt's LinkedIn post
 
+<a id="new-relic-lambda-extension"></a>
+
+### New Relic: Lambda extension [↑](#timeline)
+
+- **When:** Dec 9, 2025
+- **Status:** Shipped
+- **What:** The AWS Lambda extension that sends telemetry to New Relic, Go → Rust.
+- **Why:** Garbage-collector memory overhead, lost data when sends failed, and the need to never affect the customer's function.
+- **How:** Whole codebase rewritten with a new architecture: Tokio, buffered and batched telemetry, and retries with backoff.
+- **Result:** About 40% lower billed duration; memory down about 13% on cold starts and 9% on warm ones; 95% less data loss. Part of the gain comes from the new design.
+- **Trade-offs:** Some Go libraries had no Rust equivalent and needed custom code.
+- **AI:** Not stated.
+- **Source:** [New Relic blog](https://newrelic.com/blog/infrastructure-monitoring/a-new-era-for-new-relics-lambda-extension-from-go-to-rust)
+
 <a id="momento-data-plane"></a>
 
 ### Momento: data plane [↑](#timeline)
@@ -666,6 +717,20 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **By the numbers:** CPU at 40% and memory at 15% of Scala levels.
 - **AI:** The proof of concept was built with AI tools (Copilot) by a team with no Rust experience.
 - **Source:** [Agoda Engineering](https://medium.com/agoda-engineering/why-we-bet-on-rust-to-supercharge-feature-store-at-agoda-ed4a70d2efb7) and [ScyllaDB write-up](https://www.scylladb.com/2026/03/03/agoda-scaled-its-feature-store-50x)
+
+<a id="posthog-feature-flags"></a>
+
+### PostHog: feature flags [↑](#timeline)
+
+- **When:** Oct 7, 2025 (flag evaluation); May 25, 2026 (local evaluation endpoint)
+- **Status:** Shipped
+- **What:** The feature flag service, Python (Django) → Rust on axum. The endpoint that serves flag definitions to server SDKs followed in 2026.
+- **Why:** The Django service needed about 300 pods for 500K requests per minute, and database slowdowns caused cascading failures.
+- **How:** From scratch, with flag conditions evaluated in the app instead of SQL. For the 2026 endpoint, responses were compared first, then traffic moved 10% → 50% → 100% over two days.
+- **Result:** p99 904 ms → 85 ms, about 300 → 90 pods, about $8.8K → $2.8K a month. The 2026 endpoint: memory 270 GB → 4.8 GB, CPU 60 → 2.5 cores.
+- **Trade-offs:** Part of the gain comes from the redesign. Three bugs surfaced during the 2026 rollout.
+- **AI:** Not stated.
+- **Source:** [PostHog, Oct 2025](https://posthog.com/blog/even-faster-more-reliable-flags) and [PostHog, May 2026](https://posthog.com/blog/local-flag-evals-rust)
 
 <a id="cloudflare-fl2-proxy"></a>
 
@@ -814,6 +879,20 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Result:** Checks up to 1.8 million lines of code per second on large codebases.
 - **AI:** Not stated.
 - **Source:** [Engineering at Meta](https://engineering.fb.com/2025/05/15/developer-tools/introducing-pyrefly-a-new-type-checker-and-ide-experience-for-python/)
+
+<a id="datadog-lambda-extension"></a>
+
+### Datadog: Lambda extension [↑](#timeline)
+
+- **When:** Apr 9, 2025
+- **Status:** Rolling out at the time, with fallback to the Go version
+- **What:** The AWS Lambda extension that sends telemetry to Datadog, Go → Rust ("Bottlecap").
+- **Why:** After weeks of tuning, the Go version still added about 450–500 ms to cold starts.
+- **How:** A hackathon prototype, then a design built for Lambda, with benchmarks on every PR. AWS API calls are hand-written instead of using the SDK. Unsupported configurations fall back to the old extension at startup.
+- **Result:** Cold start 450 ms → 70 ms (82% less), memory 128 → 77 MiB, binary 55 → 7 MB.
+- **Trade-offs:** The old extension still ships for compatibility, so the full size gain is not realized yet.
+- **AI:** Not stated.
+- **Source:** [Datadog Engineering](https://www.datadoghq.com/blog/engineering/datadog-lambda-extension-rust)
 
 <a id="statsig-server-sdk-core"></a>
 
