@@ -9,8 +9,9 @@ hide:
 
 <div class="note inline end"> <p><img alt="assets/logo.png" src="../assets/images/logo.png"></p> </div>
 
-## 2026 · 18
+## 2026 · 19
 
+- 2026-12-24 - [Rust Rewrites: The Early Years (2020–Feb 2025)](2026/2026-12-24-early-rust-rewrites.md)
 - 2026-12-15 - [Rustify Everything](2026/2026-12-15-rustify-everything.md)
 - 2026-11-30 - [Leaving the JVM: Public Migrations (2023–2026)](2026/2026-11-30-leaving-the-jvm.md)
 - 2026-11-28 - [Rust Rewrites: Public Migrations (2025–2026)](2026/2026-11-28-big-rust-rewrites.md)
