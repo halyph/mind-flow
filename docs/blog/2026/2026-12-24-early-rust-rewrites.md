@@ -1,9 +1,9 @@
-# Rust Rewrites: The Early Years (2020–2024)
+# Rust Rewrites: The Early Years (2016–2024)
 <!-- tags: rust, snapshot -->
 
-Public Rust rewrites from 2020 to 2024, newest first. A prequel to [Rust Rewrites: Public Migrations (2025–2026)](2026-11-28-big-rust-rewrites.md), which starts in February 2025.
+Public Rust rewrites from 2016 to 2024, newest first. A prequel to [Rust Rewrites: Public Migrations (2025–2026)](2026-11-28-big-rust-rewrites.md), which starts in February 2025.
 
-**Scope:** same as the main post: rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects.
+**Scope:** same as the main post: rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects. 2016–2019 is a short selection, not a full search.
 
 **Related:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md) (2025), [Microsoft Gets Rusty](../2025/2025-06-04-ms-rusty.md) (2025) and [Leaving the JVM](2026-11-30-leaving-the-jvm.md).
 
@@ -12,12 +12,13 @@ Public Rust rewrites from 2020 to 2024, newest first. A prequel to [Rust Rewrite
 Interpretation, not data. Small, success-biased sample.
 
 - **Why Rust:** the drivers were already the ones seen in 2025–2026:
-  - *Garbage-collection pauses:* [Discord](#discord-read-states), [Bearer](#bearer-log-ingestion).
-  - *Memory safety:* [Binder](#google-android-binder), [pVM firmware](#google-android-pvm-firmware), [Windows GDI](#microsoft-windows-gdi), [ROFL](#cloudflare-rofl), [vodozemac](#matrix-vodozemac), [rav1d](#prossimo-rav1d), [Let's Encrypt](#lets-encrypt-ntpd-rs), [RPM](#fedora-rpm-sequoia).
+  - *Garbage-collection pauses:* [Discord](#discord-read-states), [Bearer](#bearer-log-ingestion), [Magic Pocket](#dropbox-magic-pocket).
+  - *Memory safety:* [Binder](#google-android-binder), [pVM firmware](#google-android-pvm-firmware), [Windows GDI](#microsoft-windows-gdi), [ROFL](#cloudflare-rofl), [vodozemac](#matrix-vodozemac), [rav1d](#prossimo-rav1d), [Let's Encrypt](#lets-encrypt-ntpd-rs), [RPM](#fedora-rpm-sequoia), [MP4 parser](#mozilla-mp4-parser).
   - *Leaving C or C++ pain:* [RisingWave](#risingwave), [Lance](#lancedb-lance), [YJIT](#shopify-yjit), [Arti](#tor-arti), [Firefox crash reporter](#mozilla-crash-reporter).
   - *JavaScript tools hitting Node.js limits:* [Parcel](#parcel-2-compiler), [Next.js](#vercel-nextjs-12), [Relay](#facebook-relay-compiler), [Rspack](#bytedance-rspack), [Tailwind](#tailwind-css-v4).
-  - *Python packages with a Rust core:* [Pydantic](#pydantic-v2), [cryptography](#pyca-cryptography), [Qiskit](#ibm-qiskit).
+  - *Python packages with a Rust core:* [Pydantic](#pydantic-v2), [cryptography](#pyca-cryptography), [Qiskit](#ibm-qiskit), [Sentry](#sentry-source-maps).
   - *One core instead of several clients:* [1Password](#1password-8), [Element X](#element-x).
+- **The first ones often moved only the hot path:** [Figma](#figma-multiplayer), [Deliveroo](#deliveroo-dispatcher), [Sentry](#sentry-source-maps) and [source-map](#mozilla-source-map) kept the rest in Node.js, Ruby, Python or JavaScript. Mozilla, where Rust grew up, moved whole Firefox components.
 - **Outgrowing NGINX and Envoy:** [Pingora](#cloudflare-pingora), [ROFL](#cloudflare-rofl) and [ztunnel](#istio-ztunnel) replaced parts of general-purpose proxies with purpose-built code.
 - **The architecture often changed too (🏗️ in the timeline):** [Dropbox](#dropbox-sync-engine), [Bearer](#bearer-log-ingestion), [Pingora](#cloudflare-pingora), [Element X](#element-x) and [Pelikan](#twitter-pelikan) redesigned the system at the same time, so the gains are not Rust's alone.
 - **Many sources publish no numbers (❓ in the timeline):** about half give no before/after performance figures. Often speed was not the goal: safety or maintainability was.
@@ -105,16 +106,32 @@ Interpretation, not data. Small, success-biased sample.
 | Jun | [**Bearer (now Cycode)**: log ingestion](#bearer-log-ingestion) | Rewrite 🏗️ | Node.js | Memory 1.5 GB → 100 MB, CPU 150% → 2.5% |
 | Mar | [**Dropbox**: sync engine (Nucleus)](#dropbox-sync-engine) | Rewrite 🏗️ ❓ | Python (mostly) | Shipped to all users; no figures |
 | Feb | [**Discord**: Read States service](#discord-read-states) | Rewrite ❓ | Go | No more GC latency spikes |
+| **2019** | | | | |
+| Nov | [**Cloudflare**: LOL HTML rewriter](#cloudflare-lol-html) | Rewrite 🏗️ | LazyHTML (C / Ragel) | Tag scanner typically twice as fast as LazyHTML |
+| Feb | [**npm**: authorization service](#npm-authorization-service) | Rewrite ❓ | Node.js | No alerts in 1.5 years of production |
+| Feb | [**Deliveroo**: order dispatcher](#deliveroo-dispatcher) | Rewrite | Ruby | Computation 17x faster, total dispatch ~5x |
+| **2018** | | | | |
+| Sep | [**Linkerd**: Linkerd 2.0 proxy](#linkerd-2) | Rewrite 🏗️ | Scala (JVM) | Proxy memory 150 MB → under 10 MB |
+| May | [**Figma**: multiplayer server](#figma-multiplayer) | Rewrite 🏗️ | TypeScript (Node.js) | Serialization over 10x faster |
+| Jan | [**Mozilla**: source-map library](#mozilla-source-map) | Rewrite | JavaScript | Up to 5.89x faster, later 10.8x in Firefox |
+| Jan | [**Tilde**: Skylight agent](#tilde-skylight) | Rewrite | Ruby | Agent memory down 92%, to 8 MB |
+| **2017** | | | | |
+| Nov | [**Mozilla**: Firefox CSS engine (Stylo)](#mozilla-stylo) | Rewrite 🏗️ | C++ | 160K lines of C++ → 85K of Rust; Amazon's homepage loads 30% faster |
+| **2016** | | | | |
+| Nov | [**Dropbox**: Magic Pocket storage nodes](#dropbox-magic-pocket) | Rewrite 🏗️ ❓ | Go | Bigger disks without higher CPU and memory cost |
+| Oct | [**Sentry**: source map processing](#sentry-source-maps) | Rewrite | Python | Worst case 20 s → under 0.5 s |
+| Jul | [**Mozilla**: Firefox MP4 parser](#mozilla-mp4-parser) | Rewrite ❓ | C++ | First Rust code in Firefox; no issues in over a billion uses |
 
 🏗️ = the architecture was redesigned too, so the gains are not Rust's alone. ❓ = the source gives no before/after performance figures. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
 
 **Same company:**
 
-- **Cloudflare:** [1.1.1.1 DNS resolver](#cloudflare-bigpineapple), [ROFL HTML rewriter](#cloudflare-rofl), [Pingora proxy](#cloudflare-pingora)
+- **Cloudflare:** [1.1.1.1 DNS resolver](#cloudflare-bigpineapple), [ROFL HTML rewriter](#cloudflare-rofl), [Pingora proxy](#cloudflare-pingora), [LOL HTML rewriter](#cloudflare-lol-html)
+- **Dropbox:** [sync engine](#dropbox-sync-engine), [Magic Pocket storage nodes](#dropbox-magic-pocket)
 - **Google:** [Android Binder driver](#google-android-binder), [Android pVM firmware](#google-android-pvm-firmware)
 - **Meta:** [Buck2 build system](#meta-buck2), [Relay compiler](#facebook-relay-compiler)
 - **Microsoft:** [Quantum Development Kit](#microsoft-qdk), [Windows GDI (win32k)](#microsoft-windows-gdi)
-- **Mozilla:** [Firefox crash reporter](#mozilla-crash-reporter), [crash report processing](#mozilla-rust-minidump), [Firefox Sync server](#mozilla-sync-server)
+- **Mozilla:** [Firefox crash reporter](#mozilla-crash-reporter), [crash report processing](#mozilla-rust-minidump), [Firefox Sync server](#mozilla-sync-server), [source-map library](#mozilla-source-map), [Firefox CSS engine](#mozilla-stylo), [Firefox MP4 parser](#mozilla-mp4-parser)
 - **Parcel:** [Parcel CSS (Lightning CSS)](#parcel-css), [Parcel 2 JS compiler](#parcel-2-compiler)
 - **Vercel:** [Turborepo](#vercel-turborepo), [Next.js 12 compiler](#vercel-nextjs-12)
 
@@ -729,6 +746,148 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Discord blog](https://discord.com/blog/why-discord-is-switching-from-go-to-rust) — ⭐ *Must-read: the classic garbage-collection case, with Go tuning tried first.*
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md).
 
+<a id="cloudflare-lol-html"></a>
+
+### Cloudflare: LOL HTML rewriter [↑](#timeline)
+
+- **When:** Nov 29, 2019
+- **Status:** Shipped; behind the Workers HTMLRewriter API, open source
+- **What:** The streaming HTML parser and rewriter, LazyHTML → LOL HTML.
+- **Why:** LazyHTML parsed fast enough, but passing every token through the Workers runtime was costly. Rust gave "native speed and the best guarantee of memory safety" for untrusted input.
+- **How:** Two parsers in one: a fast tag scanner skips what no CSS selector matches, and a full lexer handles the rest.
+- **Result:** The tag scanner is typically twice as fast as LazyHTML; the full lexer is comparable.
+- **Trade-offs:** Two parsers for one grammar cost more to develop and are error-prone; a macro-based DSL generates both.
+- **Source:** [Cloudflare blog, part 2](https://blog.cloudflare.com/html-parsing-2); background in [part 1](https://blog.cloudflare.com/html-parsing-1/) and the [LazyHTML code](https://github.com/cloudflare/lazyhtml) — ⭐ *Must-read: how the dual parser works and why existing Rust crates did not fit.*
+- **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md).
+
+<a id="npm-authorization-service"></a>
+
+### npm: authorization service [↑](#timeline)
+
+- **When:** Feb 2019 (white paper); in production for a year and a half by then
+- **Status:** Shipped
+- **What:** The service that decides whether a user may publish a given package, JavaScript on Node.js → Rust.
+- **Why:** CPU-bound work that was projected to become a bottleneck.
+- **How:** The team wrote it three times to compare: Node.js took about an hour, Go two days, Rust about a week including learning the language. C, C++ and Java were ruled out early.
+- **Result:** No alerts in a year and a half of production. No performance figures published.
+- **Trade-offs:** A second stack to maintain, with its own monitoring, logging and alerting.
+- **Source:** [Rust white paper on npm](https://www.rust-lang.org/static/pdfs/Rust-npm-Whitepaper.pdf) (PDF); summary by [InfoQ](https://www.infoq.com/news/2019/03/rust-npm-performance/)
+
+<a id="deliveroo-dispatcher"></a>
+
+### Deliveroo: order dispatcher [↑](#timeline)
+
+- **When:** Feb 14, 2019
+- **Status:** Shipped behind feature flags
+- **What:** The computation core of Dispatcher, the service that offers each order to a rider, Ruby → Rust.
+- **Why:** "Ruby was a bottleneck": dispatch was getting too slow as orders and riders grew.
+- **How:** Piece by piece as a native Ruby extension, not a full rewrite. Ruby and Rust versions shared the same tests, and the Ruby code stayed as a fallback.
+- **Result:** In one larger zone, computation went from about 3.4 s to 0.2 s and total dispatch from about 4 s to 0.8 s.
+- **Trade-offs:** Small modules sometimes got slower because of call overhead between the languages. Loading and saving data stayed in Ruby.
+- **Source:** [Deliveroo Engineering](https://deliveroo.engineering/2019/02/14/moving-from-ruby-to-rust.html) — ⭐ *Must-read: replacing a hot path inside a running Ruby service.*
+
+<a id="linkerd-2"></a>
+
+### Linkerd: Linkerd 2.0 proxy [↑](#timeline)
+
+- **When:** Late 2017 – Sep 18, 2018 (2.0 release)
+- **Status:** Shipped
+- **What:** The service mesh, Scala on the JVM → a Rust data-plane proxy and a Go control plane.
+- **Why:** High memory use, operations teams reluctant to run the JVM, and complex configuration.
+- **How:** A complete rewrite with a new sidecar design. It started as a separate project, [Conduit](https://www.infoq.com/news/2018/07/conduit-merges-linkerd2/).
+- **Result:** Linkerd 1.x was hard to get below 150 MB per instance; the 2.x proxy stays well under 10 MB, with p99 latency under 1 ms.
+- **Trade-offs:** 2.0 needed Kubernetes.
+- **Source:** [Linkerd 2.0 announcement](https://linkerd.io/2018/09/18/announcing-linkerd-2-0/) and the CEO's [InfoQ article](https://www.infoq.com/articles/linkerd-v2-production-adoption) (2019)
+
+<a id="figma-multiplayer"></a>
+
+### Figma: multiplayer server [↑](#timeline)
+
+- **When:** May 2, 2018
+- **Status:** Shipped to all users
+- **What:** The performance-critical part of the multiplayer editing server, TypeScript → Rust.
+- **Why:** The old server was single-threaded, so one slow operation locked up the whole worker.
+- **How:** One Rust process per document, talking to Node.js over stdin and stdout. Node.js kept the network handling. Progressive rollout.
+- **Result:** Serialization over 10x faster. The team reports server-side editing performance better "by an order of magnitude".
+- **Trade-offs:** Confusing lifetimes, hard-to-debug errors, immature async, and two compression libraries with bugs that could have lost data, so a C library was used instead.
+- **Source:** [Figma blog](https://figma.com/blog/rust-in-production-at-figma/), [author's copy](https://madebyevan.com/figma/rust-in-production-at-figma/) — ⭐ *Must-read: a balanced list of what went well and what didn't.*
+
+<a id="mozilla-source-map"></a>
+
+### Mozilla: source-map library [↑](#timeline)
+
+- **When:** Jan 18, 2018 (write-up), follow-up Feb 26, 2018
+- **Status:** Shipped
+- **What:** The hot path of the `source-map` npm library, the mappings parser, JavaScript → Rust compiled to WebAssembly.
+- **Why:** The JavaScript had become convoluted in the name of performance.
+- **How:** Only the parser moved. Parsed data stays on the WebAssembly side, to keep calls between the two languages few.
+- **Result:** Up to 5.89x faster on benchmarks. Later algorithm changes brought it to 10.8x in Firefox, 9.4x in Safari and 5.3x in Chrome.
+- **Trade-offs:** Part of the later gain is algorithmic. One developer got about 4x by tuning the JavaScript alone.
+- **Source:** [Mozilla Hacks](https://hacks.mozilla.org/2018/01/oxidizing-source-maps-with-rust-and-webassembly/) and [Speed Without Wizardry](https://fitzgen.com/2018/02/26/speed-without-wizardry.html) — ⭐ *Must-read together: how much was Rust and how much was the algorithm.*
+
+<a id="tilde-skylight"></a>
+
+### Tilde: Skylight agent [↑](#timeline)
+
+- **When:** 2013 (Ruby version) – Nov 2014 (switch to Rust). White paper Jan 2018
+- **Status:** Shipped
+- **What:** The monitoring agent that runs next to customers' Rails apps, Ruby → Rust.
+- **Why:** Every new feature cost too much memory in Ruby. A C++ prototype used less, but brought "an unacceptable risk of crashes".
+- **How:** Ruby data structures first, then the whole agent. Rust was not yet at 1.0.
+- **Result:** A steady 8 MB, 92% smaller. 63 releases in about 3.5 years with no segfaults reported by users.
+- **Also:** Its Java data-processing server was being rewritten too: up to 5 GB of RAM in Java, 50 MB in Rust.
+- **Source:** [Rust white paper on Tilde](https://www.rust-lang.org/static/pdfs/Rust-Tilde-Whitepaper.pdf) (PDF)
+
+<a id="mozilla-stylo"></a>
+
+### Mozilla: Firefox CSS engine (Stylo) [↑](#timeline)
+
+- **When:** Nov 14, 2017 (Firefox 57)
+- **Status:** Shipped
+- **What:** Firefox's CSS style engine, C++ → Stylo (Quantum CSS), taken from the experimental Servo browser.
+- **Why:** To use all CPU cores. Two earlier attempts to parallelize the C++ engine had failed.
+- **How:** Styles are computed in parallel with work stealing; Rust's compiler rules out data races.
+- **Result:** About 160,000 lines of C++ replaced by 85,000 lines of Rust. Page load 30% faster on Amazon's homepage.
+- **Trade-offs:** Rust doesn't catch logic bugs: the rewrite brought back a history leak already fixed in C++. Mozilla estimates that Rust would have prevented 51 of the component's 69 past security bugs.
+- **Source:** [Rust blog](https://blog.rust-lang.org/2017/11/14/Fearless-Concurrency-In-Firefox-Quantum/), [how it works](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/) and [security review](https://hacks.mozilla.org/2019/02/rewriting-a-browser-component-in-rust/) (2019) — ⭐ *Must-read: the security review counts which old bugs Rust would have stopped.*
+
+<a id="dropbox-magic-pocket"></a>
+
+### Dropbox: Magic Pocket storage nodes [↑](#timeline)
+
+- **When:** 2015 (project start) – Nov 2016 (talk and podcast)
+- **Status:** Shipped
+- **What:** The storage-node software (OSD) of Magic Pocket, Dropbox's multi-exabyte block store, Go → Rust.
+- **Why:** Garbage collection: the service is memory-intensive, and denser disks made it worse.
+- **How:** Part of Diskotech, a redesign of storage hardware and software together. The rest of Magic Pocket stayed in Go.
+- **Result:** More and larger disks per machine without higher CPU and memory costs. No figures published.
+- **Source:** [QCon talk abstract](https://qconsf.com/sf2016/node/24503.html), [InfoQ podcast](https://www.infoq.com/podcasts/preslav-le-dropbox) and [Dropbox Tech](https://dropbox.tech/infrastructure/extending-magic-pocket-innovation-with-the-first-petabyte-scale-smr-drive-deployment) (2018)
+
+<a id="sentry-source-maps"></a>
+
+### Sentry: source map processing [↑](#timeline)
+
+- **When:** Oct 19, 2016
+- **Status:** Shipped
+- **What:** Source map parsing for JavaScript error reports, Python → a Rust library called from Python.
+- **Why:** Each token became a Python object, so a 30 MB source map grew one process to about 800 MB.
+- **How:** Reused the Rust parser from Sentry's command-line tool, exposed through C functions and CFFI.
+- **Result:** One problematic map went from over 20 s to under 0.5 s; the worst times fell to a tenth.
+- **Trade-offs:** Slow compile times and brittle Python packaging.
+- **Source:** [Sentry blog](https://blog.sentry.io/fixing-python-performance-with-rust/) — ⭐ *Must-read: an early example of the "Python with a Rust core" pattern.*
+
+<a id="mozilla-mp4-parser"></a>
+
+### Mozilla: Firefox MP4 parser [↑](#timeline)
+
+- **When:** Jul 12, 2016 (Firefox 48)
+- **Status:** Shipped
+- **What:** The parser for MP4 headers and track metadata, C++ → Rust. Mozilla's first Rust component in Firefox.
+- **Why:** Media parsers read untrusted files, and memory bugs there become security holes.
+- **How:** The first parser took about 6 weeks. Build, test and platform integration took "the better part of a year".
+- **Result:** Identical results to the C++ parser, with no issues in over a billion uses.
+- **Source:** [Mozilla Hacks](https://hacks.mozilla.org/2016/07/shipping-rust-in-firefox/) and [Deploying Rust in a large codebase](https://medium.com/@rillian/deploying-rust-in-a-large-codebase-7e50328074e8) (2017)
+
 ## From my 2025 post
 
 [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md) (Jun 2025) was an opinion piece with a list, not a snapshot. Where its items live now:
@@ -738,14 +897,14 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 | YJIT, Dropbox, Discord, pydantic-core | In this post: [YJIT](#shopify-yjit), [Dropbox](#dropbox-sync-engine), [Discord](#discord-read-states), [Pydantic](#pydantic-v2) |
 | asciinema | The [web player](#asciinema-player) (2021) is here. The CLI moved from Python to Rust in [3.0](https://blog.asciinema.org/post/three-point-o/) (Sep 2025), after this post's window |
 | fish, Codex CLI, Pyrefly | In the 2025–2026 post: [fish](2026-11-28-big-rust-rewrites.md#fish-shell), [Codex CLI](2026-11-28-big-rust-rewrites.md#openai-codex-cli), [Pyrefly](2026-11-28-big-rust-rewrites.md#meta-pyrefly) |
-| Cloudflare HTML parsing | [Nov 2019](https://blog.cloudflare.com/html-parsing-1/), just before this window. The follow-up is [ROFL](#cloudflare-rofl) |
+| Cloudflare HTML parsing | In this post: [LOL HTML](#cloudflare-lol-html) (2019) and its follow-up [ROFL](#cloudflare-rofl) (2023) |
 | ruff, uv, ty, Polars, tiktoken, PyO3, maturin | New tools and libraries, not rewrites of the team's own code |
 
 ## Left out
 
 Widely cited, but outside the scope or without a source that supports it:
 
-- **Before 2020:** Figma's multiplayer server (2018), Deliveroo (2019), Firefox's Stylo CSS engine (2017).
+- **More from before 2020:** Firefox's [encoding_rs](https://hsivonen.fi/encoding_rs/) and [WebRender](https://hacks.mozilla.org/2019/05/firefox-67-dark-mode-css-webrender/), and VS Code's [switch to ripgrep](https://code.visualstudio.com/updates/v1_11). Left out to keep that part short.
 - **New tools rather than rewrites:** Ruff, uv, Polars, SWC, Deno, AWS Firecracker.
 - **Android Keystore2, UWB and DNS-over-HTTP/3:** often listed as rewrites, but [Google](https://security.googleblog.com/2022/12/memory-safe-languages-in-android-13.html) describes them as new code.
 - **Meta's Mononoke:** a new source-control server, [not presented as a rewrite](https://engineering.fb.com/2021/04/29/developer-tools/rust/).
