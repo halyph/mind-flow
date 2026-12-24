@@ -74,6 +74,8 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Timeline
 
+🤖 AI-assisted, per the source
+
 | Month | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
 | **2026** | | | | |
@@ -138,8 +140,6 @@ Interpretation, not data. Small, success-biased sample.
 | Mar | [**Google**: Chrome fonts](#google-chrome-fonts) | Rewrite | FreeType (C) | Removes font vulnerability classes |
 | Feb | [**fish**: shell 4.0](#fish-shell) | Rewrite | C++ | 57K lines of C++ → 75K of Rust in almost 2 years |
 
-🤖 = AI-assisted, per the source. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
-
 **Same company:**
 
 - **Cloudflare:** [tsrs](#cloudflare-tsrs-typescript-compiler), [FL2 proxy](#cloudflare-fl2-proxy)
@@ -151,7 +151,7 @@ Interpretation, not data. Small, success-biased sample.
 
 ## Rewrites
 
-One snapshot per rewrite, in table order. Figures are as reported by each company.
+In table order. Figures are as reported by each company. ⭐ = worth reading in full.
 
 <a id="opencode-desktop-and-web-ui"></a>
 
