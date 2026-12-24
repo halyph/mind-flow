@@ -19,7 +19,8 @@ Interpretation, not data. Small, success-biased sample.
   - *Python packages with a Rust core:* [Pydantic](#pydantic-v2), [cryptography](#pyca-cryptography), [Qiskit](#ibm-qiskit).
   - *One core instead of several clients:* [1Password](#1password-8), [Element X](#element-x).
 - **Outgrowing NGINX and Envoy:** [Pingora](#cloudflare-pingora), [ROFL](#cloudflare-rofl) and [ztunnel](#istio-ztunnel) replaced parts of general-purpose proxies with purpose-built code.
-- **The architecture often changed too:** [Dropbox](#dropbox-sync-engine), [Bearer](#bearer-log-ingestion), [Pingora](#cloudflare-pingora), [Element X](#element-x) and [Pelikan](#twitter-pelikan) redesigned the system at the same time, so the gains are not Rust's alone.
+- **The architecture often changed too (🏗️ in the timeline):** [Dropbox](#dropbox-sync-engine), [Bearer](#bearer-log-ingestion), [Pingora](#cloudflare-pingora), [Element X](#element-x) and [Pelikan](#twitter-pelikan) redesigned the system at the same time, so the gains are not Rust's alone.
+- **Many sources publish no numbers (❔ in the timeline):** about half give no before/after performance figures. Often speed was not the goal: safety or maintainability was.
 - **By hand, so slower:** [fish](#fish-shell) took almost 2 years, [Turborepo](#vercel-turborepo) 15 months, [rav1d](#prossimo-rav1d) over 20 person-months against 7 planned. Young codebases were quick: [Lance](#lancedb-lance) 3 weeks, [RisingWave](#risingwave) 2 months.
 - **Verification habits were already there:** [BigPineapple](#cloudflare-bigpineapple) compared live queries in shadow mode, [rust-minidump](#mozilla-rust-minidump) diffed output against Breakpad, [Kraken](#kraken-core-backend) ran one test suite against both versions, and [Turborepo](#vercel-turborepo) compared hashes in CI.
 - **Not every rewrite stuck:**
@@ -38,10 +39,9 @@ Interpretation, not data. Small, success-biased sample.
 - **Type:** who wrote the new Rust code?
   - **Rewrite** — the team or project did.
   - **Replace** — someone else; the team adopted an existing Rust project (SWC, ntpd-rs, Sequoia).
-- **From:** where a source does not name the old language, it is filled in from general knowledge.
+- **From:** the old language only where a linked source names it, otherwise the old product.
 - **Status** is as of the source unless a later date is given.
 - **AI:** not tracked here. These rewrites predate the agent-driven ones, which start in 2026.
-- **Second-hand sources:** [Windows GDI](#microsoft-windows-gdi) and [Pelikan](#twitter-pelikan) rely on press reports of talks.
 - **Bias:**
   - Wins get blogged, failures and reversals don't.
   - Most sources are the team's own write-up.
@@ -53,62 +53,62 @@ Interpretation, not data. Small, success-biased sample.
 | Month | Rewrite | Type | From | Result |
 | --- | --- | --- | --- | --- |
 | **2025** | | | | |
-| Feb | [**fish**: shell 4.0](#fish-shell) | Rewrite | C++ | 57K lines of C++ → 75K of Rust in almost 2 years |
+| Feb | [**fish**: shell 4.0](#fish-shell) | Rewrite ❔ | C++ | 57K lines of C++ → 75K of Rust in almost 2 years |
 | **2024** | | | | |
 | Dec | [**IBM**: Qiskit SDK core](#ibm-qiskit) | Rewrite | Python | ~6x faster transpiling; Rust ~25% of core code |
 | Sep | [**Prossimo (ISRG)**: rav1d AV1 decoder](#prossimo-rav1d) | Rewrite | C (dav1d) | Drop-in for dav1d; ~6% slower at publication |
-| Jun | [**Let's Encrypt**: ntpd-rs time sync](#lets-encrypt-ntpd-rs) | Replace | not stated | In production after a 2-month staging run |
+| Jun | [**Let's Encrypt**: ntpd-rs time sync](#lets-encrypt-ntpd-rs) | Replace ❔ | not stated | In production after a 2-month staging run |
 | May | [**Datadog**: static code analyzer](#datadog-static-analyzer) | Rewrite | Java (JVM) | ~3x faster, ~10x less memory |
-| Apr | [**Mozilla**: Firefox crash reporter](#mozilla-crash-reporter) | Rewrite | C++ / Objective-C | One codebase instead of three GUIs |
-| Mar | [**Tailwind**: CSS v4 engine](#tailwind-css-v4) | Rewrite | TypeScript / JavaScript | Up to 10x faster full builds (alpha) |
-| Feb | [**Vercel**: Turborepo](#vercel-turborepo) | Rewrite | Go | ~70K lines of Go ported in 15 months |
+| Apr | [**Mozilla**: Firefox crash reporter](#mozilla-crash-reporter) | Rewrite ❔ | C++ / Objective-C | One codebase instead of three GUIs |
+| Mar | [**Tailwind**: CSS v4 engine](#tailwind-css-v4) | Rewrite 🏗️ | Tailwind v3 engine | Up to 10x faster full builds (alpha) |
+| Feb | [**Vercel**: Turborepo](#vercel-turborepo) | Rewrite ❔ | Go | ~70K lines of Go ported in 15 months |
 | **2023** | | | | |
 | Nov | [**Google**: Android Binder driver](#google-android-binder) | Rewrite | C | On par with C; the C driver was deleted in 2026 |
-| Oct | [**Google**: Android pVM firmware](#google-android-pvm-firmware) | Rewrite | C (U-Boot) | Shipped in Android 14 |
+| Oct | [**Google**: Android pVM firmware](#google-android-pvm-firmware) | Rewrite ❔ | C (U-Boot) | Shipped in Android 14 |
 | Sep | [**Microsoft**: Quantum Development Kit](#microsoft-qdk) | Rewrite | .NET | "100x faster, 100x smaller" |
-| Jul | [**Element**: Element X mobile core](#element-x) | Rewrite | separate iOS and Android SDKs | "Up to 6,000x faster" (vendor claim) |
-| Apr | [**Fedora / RPM**: Sequoia OpenPGP](#fedora-rpm-sequoia) | Replace | C | Default in Fedora 38 |
-| Apr | [**Microsoft**: Windows GDI (win32k)](#microsoft-windows-gdi) | Rewrite | C++ | ~36K lines; passed all GDI tests |
-| Apr | [**Meta**: Buck2 build system](#meta-buck2) | Rewrite | Java (JVM) | 2x faster builds than Buck1 |
+| Jul | [**Element**: Element X mobile core](#element-x) | Rewrite 🏗️ | classic Element apps | "Up to 6,000x faster" (vendor claim) |
+| Apr | [**Fedora / RPM**: Sequoia OpenPGP](#fedora-rpm-sequoia) | Replace ❔ | RPM's internal parser | Default in Fedora 38 |
+| Apr | [**Microsoft**: Windows GDI (win32k)](#microsoft-windows-gdi) | Rewrite ❔ | C++ | ~36K lines; passed all GDI tests |
+| Apr | [**Meta**: Buck2 build system](#meta-buck2) | Rewrite 🏗️ | Java (JVM) | 2x faster builds than Buck1 |
 | Mar | [**ByteDance**: Rspack bundler](#bytedance-rspack) | Rewrite | webpack (JS) | 5–10x faster builds; 1,000+ internal apps by 2024 |
-| Feb | [**Cloudflare**: 1.1.1.1 DNS resolver](#cloudflare-bigpineapple) | Rewrite | Knot Resolver (C / Lua) | Resolver platform behind 1.1.1.1 |
-| Feb | [**Istio**: ambient mesh ztunnel](#istio-ztunnel) | Rewrite | Envoy (C++) | "Drastically simplified"; no figures |
-| Feb | [**Cloudflare**: ROFL HTML rewriter](#cloudflare-rofl) | Rewrite | C (NGINX module) | Millions of responses/sec; on par with C |
-| Feb | [**GitHub**: Blackbird code search](#github-code-search) | Rewrite | Elasticsearch (JVM) | ~640 queries/sec per 64-core host |
-| Feb | [**LanceDB**: Lance data format](#lancedb-lance) | Rewrite | C++ | Rewritten in ~3 weeks |
+| Feb | [**Cloudflare**: 1.1.1.1 DNS resolver](#cloudflare-bigpineapple) | Rewrite 🏗️ ❔ | Knot Resolver (Lua plugins) | Resolver platform behind 1.1.1.1 |
+| Feb | [**Istio**: ambient mesh ztunnel](#istio-ztunnel) | Rewrite 🏗️ ❔ | Envoy | "Drastically simplified"; no figures |
+| Feb | [**Cloudflare**: ROFL HTML rewriter](#cloudflare-rofl) | Rewrite ❔ | C (NGINX module) | Millions of responses/sec; on par with C |
+| Feb | [**GitHub**: Blackbird code search](#github-code-search) | Rewrite 🏗️ ❔ | Elasticsearch | ~640 queries/sec per 64-core host |
+| Feb | [**LanceDB**: Lance data format](#lancedb-lance) | Rewrite ❔ | C++ | Rewritten in ~3 weeks |
 | **2022** | | | | |
-| Sep | [**Cloudflare**: Pingora proxy](#cloudflare-pingora) | Rewrite | NGINX (C / Lua) | ~70% less CPU, 67% less memory |
-| Sep | [**Twitter**: Pelikan cache](#twitter-pelikan) | Rewrite | C | Matched or beat the C version and memcached |
-| Sep | [**Pinecone**: vector database](#pinecone-vector-database) | Rewrite | C++ / Python | No overall figures published |
-| Sep | [**Tor Project**: Arti client](#tor-arti) | Rewrite | C | 1.0 ready for production as a client |
+| Sep | [**Cloudflare**: Pingora proxy](#cloudflare-pingora) | Rewrite 🏗️ | NGINX (C / Lua) | ~70% less CPU, 67% less memory |
+| Sep | [**Twitter**: Pelikan cache](#twitter-pelikan) | Rewrite 🏗️ | C | Matched or beat the C version and memcached |
+| Sep | [**Pinecone**: vector database](#pinecone-vector-database) | Rewrite ❔ | C++ / Python | No overall figures published |
+| Sep | [**Tor Project**: Arti client](#tor-arti) | Rewrite ❔ | C | 1.0 ready for production as a client |
 | Jul | [**Pydantic**: V2 validation core](#pydantic-v2) | Rewrite | Python | 4–50x faster than V1 (benchmarks) |
 | Jun | [**Mozilla**: crash report processing](#mozilla-rust-minidump) | Rewrite | C++ (Breakpad) | "Runs in half the time" |
 | May | [**Matrix**: vodozemac encryption](#matrix-vodozemac) | Rewrite | C / C++ (libolm) | ~5–6x faster; independently audited |
 | May | [**RisingWave**: streaming database](#risingwave) | Rewrite | C++ | 276K lines of C++ deleted; rewritten in ~2 months |
-| May | [**Shopify**: YJIT Ruby compiler](#shopify-yjit) | Rewrite | C | Ported in 3 months by 4 developers |
-| Mar | [**Red Hat**: Podman network stack](#podman-netavark) | Rewrite | CNI plugins (Go) | New default in Podman 4.0 |
+| May | [**Shopify**: YJIT Ruby compiler](#shopify-yjit) | Rewrite ❔ | C | Ported in 3 months by 4 developers |
+| Mar | [**Red Hat**: Podman network stack](#podman-netavark) | Rewrite ❔ | CNI plugins | New default in Podman 4.0 |
 | Jan | [**Parcel**: Parcel CSS (Lightning CSS)](#parcel-css) | Rewrite | cssnano / PostCSS (JS) | Over 100x faster than cssnano (benchmark) |
 | Jan | [**Amazon**: Prime Video TV app](#amazon-prime-video) | Rewrite | JavaScript / TypeScript | Frame time 28 → 18 ms; later input latency ~250 → 33 ms |
 | **2021** | | | | |
 | Dec | [**Meta**: Relay compiler](#facebook-relay-compiler) | Rewrite | JavaScript | ~5x faster on average, ~7x at p95 |
 | Nov | [**asciinema**: web player](#asciinema-player) | Rewrite | ClojureScript | ~50x faster emulation, 4x smaller bundle |
-| Nov | [**Wayfair**: Tremor event processing](#wayfair-tremor) | Rewrite | Logstash (JVM), Telegraf (Go) | First version in 6 weeks |
+| Nov | [**Wayfair**: Tremor event processing](#wayfair-tremor) | Rewrite ❔ | Logstash, Telegraf | First version in 6 weeks |
 | Oct | [**Vercel**: Next.js 12 compiler](#vercel-nextjs-12) | Replace | Babel, Terser (JS) | ~5x faster builds, ~3x faster refresh |
 | Sep | [**PyCA**: cryptography library](#pyca-cryptography) | Rewrite | C (OpenSSL) | X.509 parsing 10x faster than OpenSSL 3 |
-| Sep | [**Rome**: JS toolchain (now Biome)](#rome-tools) | Rewrite | JavaScript / TypeScript | Prototype at the time; no figures |
-| Aug | [**1Password**: 1Password 8 core](#1password-8) | Rewrite | four separate native clients | One shared core for all platforms |
+| Sep | [**Rome**: JS toolchain (now Biome)](#rome-tools) | Rewrite 🏗️ ❔ | JavaScript / TypeScript | Prototype at the time; no figures |
+| Aug | [**1Password**: 1Password 8 core](#1password-8) | Rewrite ❔ | four separate native clients | One shared core for all platforms |
 | May | [**Parcel**: Parcel 2 JS compiler](#parcel-2-compiler) | Rewrite | JavaScript (Babel) | ~10x faster on a benchmark |
-| Feb | [**Kraken**: core backend](#kraken-core-backend) | Rewrite | PHP | ~150K requests/sec per instance, p99.9 under 3 ms |
-| Feb | [**GNOME**: librsvg](#gnome-librsvg) | Rewrite | C | No C implementation code left |
+| Feb | [**Kraken**: core backend](#kraken-core-backend) | Rewrite ❔ | PHP | ~150K requests/sec per instance, p99.9 under 3 ms |
+| Feb | [**GNOME**: librsvg](#gnome-librsvg) | Rewrite ❔ | C | No C implementation code left |
 | **2020** | | | | |
-| Nov | [**InfluxData**: InfluxDB 3 (IOx)](#influxdb-3) | Rewrite | Go | About 4.5 years to InfluxDB 3 Core |
-| Oct | [**Kata Containers**: guest agent](#kata-containers-agent) | Rewrite | Go (not named in the post) | Agent size 11 MB → 300 KB |
-| Sep | [**Mozilla**: Firefox Sync server](#mozilla-sync-server) | Rewrite | Python | Fewer servers; no figures published |
-| Jun | [**Bearer (now Cycode)**: log ingestion](#bearer-log-ingestion) | Rewrite | Node.js | Memory 1.5 GB → 100 MB, CPU 150% → 2.5% |
-| Mar | [**Dropbox**: sync engine (Nucleus)](#dropbox-sync-engine) | Rewrite | Python (not named in the post) | Shipped to all users; no figures |
-| Feb | [**Discord**: Read States service](#discord-read-states) | Rewrite | Go | No more GC latency spikes |
+| Nov | [**InfluxData**: InfluxDB 3 (IOx)](#influxdb-3) | Rewrite 🏗️ ❔ | Go | About 4.5 years to InfluxDB 3 Core |
+| Oct | [**Kata Containers**: guest agent](#kata-containers-agent) | Rewrite 🏗️ | Go | Agent size 11 MB → 300 KB |
+| Sep | [**Mozilla**: Firefox Sync server](#mozilla-sync-server) | Rewrite ❔ | Python | Fewer servers; no figures published |
+| Jun | [**Bearer (now Cycode)**: log ingestion](#bearer-log-ingestion) | Rewrite 🏗️ | Node.js | Memory 1.5 GB → 100 MB, CPU 150% → 2.5% |
+| Mar | [**Dropbox**: sync engine (Nucleus)](#dropbox-sync-engine) | Rewrite 🏗️ ❔ | Python (mostly) | Shipped to all users; no figures |
+| Feb | [**Discord**: Read States service](#discord-read-states) | Rewrite ❔ | Go | No more GC latency spikes |
 
-Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
+🏗️ = the architecture was redesigned too, so the gains are not Rust's alone. ❔ = the source gives no before/after performance figures. Names link to details. ⭐ in a Source line = detailed write-up worth reading in full.
 
 **Same company:**
 
@@ -298,7 +298,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **How:** Internal C++ data types converted to Rust equivalents, plus one system call implemented in Rust.
 - **Result:** About 36,000 lines of Rust. No regressions reported against C++.
 - **Trade-offs:** Weston: "Rewriting Windows in Rust probably isn't going to happen anytime soon."
-- **Source:** David Weston's [BlueHat IL talk](https://www.youtube.com/watch?v=8T6ClX-y2AE), reported by [The Register](https://www.theregister.com/2023/04/27/microsoft_windows_rust/)
+- **Source:** David Weston's [BlueHat IL talk](https://www.youtube.com/watch?v=8T6ClX-y2AE), summarized by [The Register](https://www.theregister.com/2023/04/27/microsoft_windows_rust/)
 
 <a id="meta-buck2"></a>
 
@@ -411,7 +411,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Why:** Adding TLS was expected to be faster and cleaner in Rust.
 - **How:** Early prototypes were slower, so the storage design changed and the server became a simple single-threaded app.
 - **Result:** First tries: 25–50% higher p99.9 latency and 10–15% less throughput. The final all-Rust version matched or beat C.
-- **Source:** Brian Martin's talk, reported by [The New Stack](https://thenewstack.io/is-a-rust-rewrite-really-worth-it/)
+- **Source:** Brian Martin's talk [Whoops! I Rewrote It in Rust](https://resources.scylladb.com/videos/p99-conf-whoops-i-rewrote-it-in-rust), summarized by [The New Stack](https://thenewstack.io/is-a-rust-rewrite-really-worth-it/)
 
 <a id="pinecone-vector-database"></a>
 
@@ -689,7 +689,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Why:** Smaller attack surface and less memory overhead.
 - **How:** Rewritten together with a move from gRPC to the lighter ttRPC.
 - **Result:** 11 MB → 300 KB. The Rust runtime followed: added in 3.0 (Oct 2022), default in 4.0 (Jul 2026), with the Go runtime deprecated.
-- **Source:** [Kata 2.0](https://katacontainers.io/blog/kata-containers-version-2-0-ships-with-rust-agent-for-improved-security-performance-with-10x-footprint-reduction/) and [Kata 4.0](https://katacontainers.io/blog/kata-containers-4-0-0-release-overview/)
+- **Source:** [Kata 2.0](https://katacontainers.io/blog/kata-containers-version-2-0-ships-with-rust-agent-for-improved-security-performance-with-10x-footprint-reduction/) and [Kata 4.0](https://katacontainers.io/blog/kata-containers-4-0-0-release-overview/); [the 1.x Go agent](https://github.com/kata-containers/agent)
 
 <a id="mozilla-sync-server"></a>
 
@@ -728,7 +728,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **How:** A from-scratch redesign, tested nightly with tens of millions of randomized, reproducible runs.
 - **Result:** No performance figures published.
 - **Trade-offs:** The post warns that rewrites slow feature work.
-- **Source:** [Dropbox Tech](https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine) and [testing the new engine](https://dropbox.tech/infrastructure/-testing-our-new-sync-engine) — ⭐ *Must-read: when a rewrite is justified, and designing for testability first.*
+- **Source:** [Dropbox Tech](https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine) and [testing the new engine](https://dropbox.tech/infrastructure/-testing-our-new-sync-engine); [Python desktop app](https://dropbox.tech/application/how-we-rolled-out-one-of-the-largest-python-3-migrations-ever) (2018) — ⭐ *Must-read: when a rewrite is justified, and designing for testability first.*
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md).
 
 <a id="discord-read-states"></a>
