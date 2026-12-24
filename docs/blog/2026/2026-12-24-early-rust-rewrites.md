@@ -125,6 +125,7 @@ Names link to details. ⭐ in a Source line = detailed write-up worth reading in
 One snapshot per rewrite, in table order. Figures are as reported by each company.
 
 <a id="fish-shell"></a>
+
 ### fish: shell 4.0 [↑](#timeline)
 
 - **When:** Jan 2023 (first PR) – Feb 27, 2025 (4.0 release)
@@ -138,6 +139,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md): why the team chose Rust, quoted.
 
 <a id="ibm-qiskit"></a>
+
 ### IBM: Qiskit SDK core [↑](#timeline)
 
 - **When:** Dec 4, 2024 (v1.3)
@@ -149,6 +151,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [IBM Quantum blog](https://ibm.com/quantum/blog/qiskit-1-3-release-summary)
 
 <a id="prossimo-rav1d"></a>
+
 ### Prossimo (ISRG): rav1d AV1 decoder [↑](#timeline)
 
 - **When:** Sep 9, 2024
@@ -161,6 +164,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Prossimo blog](https://memorysafety.org/blog/porting-c-to-rust-for-av1) — ⭐ *Must-read: what an automatic C-to-Rust translation leaves for humans to do.*
 
 <a id="lets-encrypt-ntpd-rs"></a>
+
 ### Let's Encrypt: ntpd-rs time sync [↑](#timeline)
 
 - **When:** Apr 2024 (staging) – Jun 24, 2024 (production)
@@ -172,6 +176,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Let's Encrypt blog](https://letsencrypt.org/2024/06/24/ntpd-rs-deployment)
 
 <a id="datadog-static-analyzer"></a>
+
 ### Datadog: static code analyzer [↑](#timeline)
 
 - **When:** May 23, 2024
@@ -183,6 +188,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Datadog Engineering](https://www.datadoghq.com/blog/engineering/how-we-migrated-our-static-analyzer-from-java-to-rust/)
 
 <a id="mozilla-crash-reporter"></a>
+
 ### Mozilla: Firefox crash reporter [↑](#timeline)
 
 - **When:** Apr 23, 2024
@@ -194,6 +200,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Mozilla Hacks](https://hacks.mozilla.org/2024/04/porting-a-cross-platform-gui-application-to-rust/)
 
 <a id="tailwind-css-v4"></a>
+
 ### Tailwind: CSS v4 engine [↑](#timeline)
 
 - **When:** Mar 6, 2024 (alpha); Jan 22, 2025 (v4.0)
@@ -205,6 +212,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Tailwind v4 alpha](https://tailwindcss.com/blog/tailwindcss-v4-alpha) and [v4.0 release](https://tailwindcss.com/blog/tailwindcss-v4)
 
 <a id="vercel-turborepo"></a>
+
 ### Vercel: Turborepo [↑](#timeline)
 
 - **When:** Finished in Turborepo 1.11 (Dec 5, 2023); write-up Feb 12, 2024
@@ -216,6 +224,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Vercel blog](https://vercel.com/blog/finishing-turborepos-migration-from-go-to-rust) and [Turborepo 1.11](https://turborepo.dev/blog/turbo-1-11-0) — ⭐ *Must-read: where the incremental approach stopped working, and what they would do differently.*
 
 <a id="google-android-binder"></a>
+
 ### Google: Android Binder driver [↑](#timeline)
 
 - **When:** Nov 1, 2023 (RFC); C version removed in Linux 7.4 (reported Oct 30, 2026)
@@ -228,6 +237,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [RFC on LKML](https://lore.kernel.org/lkml/20231101-rust-binder-v1-0-08ba9197f637@google.com/) and [LWN on removing the C driver](https://lwn.net/Articles/1102982/)
 
 <a id="google-android-pvm-firmware"></a>
+
 ### Google: Android pVM firmware [↑](#timeline)
 
 - **When:** Oct 9, 2023
@@ -240,6 +250,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Google Security Blog](https://security.googleblog.com/2023/10/bare-metal-rust-in-android.html)
 
 <a id="microsoft-qdk"></a>
+
 ### Microsoft: Quantum Development Kit [↑](#timeline)
 
 - **When:** Sep 19, 2023 (preview); Jan 12, 2024 (1.0)
@@ -252,6 +263,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Microsoft Quantum blog](https://quantum.microsoft.com/en-us/insights/blogs/qir/introducing-the-azure-quantum-development-kit-preview)
 
 <a id="element-x"></a>
+
 ### Element: Element X mobile core [↑](#timeline)
 
 - **When:** Jul 6, 2023 (iOS); Sep 21, 2023 (iOS and Android)
@@ -263,6 +275,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Element blog, Jul 2023](https://element.io/blog/element-x-experience-the-future-of-element/) and [Sep 2023](https://element.io/blog/element-x-ignition/)
 
 <a id="fedora-rpm-sequoia"></a>
+
 ### Fedora / RPM: Sequoia OpenPGP [↑](#timeline)
 
 - **When:** Merged into RPM in Apr 2022; default in Fedora 38 (Apr 18, 2023)
@@ -275,6 +288,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Sequoia blog](https://sequoia-pgp.org/blog/2023/04/27/rpm-sequoia/)
 
 <a id="microsoft-windows-gdi"></a>
+
 ### Microsoft: Windows GDI (win32k) [↑](#timeline)
 
 - **When:** Apr 2023 (BlueHat IL talk)
@@ -287,6 +301,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** David Weston's [BlueHat IL talk](https://www.youtube.com/watch?v=8T6ClX-y2AE), reported by [The Register](https://www.theregister.com/2023/04/27/microsoft_windows_rust/)
 
 <a id="meta-buck2"></a>
+
 ### Meta: Buck2 build system [↑](#timeline)
 
 - **When:** Apr 6, 2023
@@ -298,6 +313,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Engineering at Meta](https://engineering.fb.com/2023/04/06/open-source/buck2-open-source-large-scale-build-system/)
 
 <a id="bytedance-rspack"></a>
+
 ### ByteDance: Rspack bundler [↑](#timeline)
 
 - **When:** Mar 6, 2023 (0.1); Aug 28, 2024 (1.0)
@@ -310,6 +326,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Rspack 0.1](https://rspack.rs/blog/announcing-0-1) and [Rspack 1.0](https://rspack.rs/blog/announcing-1-0)
 
 <a id="cloudflare-bigpineapple"></a>
+
 ### Cloudflare: 1.1.1.1 DNS resolver [↑](#timeline)
 
 - **When:** Feb 28, 2023 (public test endpoint since Dec 2019)
@@ -322,6 +339,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/big-pineapple-intro/)
 
 <a id="istio-ztunnel"></a>
+
 ### Istio: ambient mesh ztunnel [↑](#timeline)
 
 - **When:** Feb 28, 2023
@@ -334,6 +352,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Istio blog](https://istio.io/latest/blog/2023/rust-based-ztunnel/)
 
 <a id="cloudflare-rofl"></a>
+
 ### Cloudflare: ROFL HTML rewriter [↑](#timeline)
 
 - **When:** Feb 24, 2023
@@ -346,6 +365,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/rust-nginx-module/)
 
 <a id="github-code-search"></a>
+
 ### GitHub: Blackbird code search [↑](#timeline)
 
 - **When:** Feb 6, 2023 (public beta since Nov 2022)
@@ -357,6 +377,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [GitHub blog](https://github.blog/engineering/architecture-optimization/the-technology-behind-githubs-new-code-search/) and [history of code search](https://github.blog/engineering/architecture-optimization/a-brief-history-of-code-search-at-github/)
 
 <a id="lancedb-lance"></a>
+
 ### LanceDB: Lance data format [↑](#timeline)
 
 - **When:** Feb 9, 2023
@@ -369,6 +390,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Company blog on Medium](https://medium.com/etoai/please-pardon-our-appearance-during-renovations-da8c8f49b383)
 
 <a id="cloudflare-pingora"></a>
+
 ### Cloudflare: Pingora proxy [↑](#timeline)
 
 - **When:** Sep 14, 2022
@@ -380,6 +402,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Cloudflare blog](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/) — ⭐ *Must-read: the build-vs-extend decision, and why the architecture mattered as much as the language.* The later step is [FL2](2026-11-28-big-rust-rewrites.md#cloudflare-fl2-proxy).
 
 <a id="twitter-pelikan"></a>
+
 ### Twitter: Pelikan cache [↑](#timeline)
 
 - **When:** 2021 (P99 CONF talk); report Sep 19, 2022
@@ -391,6 +414,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** Brian Martin's talk, reported by [The New Stack](https://thenewstack.io/is-a-rust-rewrite-really-worth-it/)
 
 <a id="pinecone-vector-database"></a>
+
 ### Pinecone: vector database [↑](#timeline)
 
 - **When:** Sep 14, 2022
@@ -403,6 +427,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Pinecone blog](https://www.pinecone.io/blog/rust-rewrite/)
 
 <a id="tor-arti"></a>
+
 ### Tor Project: Arti client [↑](#timeline)
 
 - **When:** 2020 – Sep 2, 2022 (1.0.0)
@@ -415,6 +440,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Tor Project announcement](https://forum.torproject.org/t/arti-1-0-0-is-released-our-rust-tor-implementation-is-ready-for-production-use/4446)
 
 <a id="pydantic-v2"></a>
+
 ### Pydantic: V2 validation core [↑](#timeline)
 
 - **When:** Jul 10, 2022 (plan); Jun 30, 2023 (V2 release)
@@ -428,6 +454,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md).
 
 <a id="mozilla-rust-minidump"></a>
+
 ### Mozilla: crash report processing [↑](#timeline)
 
 - **When:** Production since about Dec 2021; write-up Jun 14, 2022
@@ -440,6 +467,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Mozilla Hacks](https://hacks.mozilla.org/2022/06/everything-is-broken-shipping-rust-minidump-at-mozilla/) — ⭐ *Must-read: diffing a rewrite against the old tool when the input itself is corrupted.*
 
 <a id="matrix-vodozemac"></a>
+
 ### Matrix: vodozemac encryption [↑](#timeline)
 
 - **When:** May 16, 2022; libolm deprecated in Aug 2024
@@ -451,6 +479,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Matrix blog](https://matrix.org/blog/2022/05/16/independent-public-audit-of-vodozemac-a-native-rust-reference-implementation-of-matrix-end-to-end-encryption/) and [libolm deprecation](https://matrix.org/blog/2024/08/libolm-deprecation/)
 
 <a id="risingwave"></a>
+
 ### RisingWave: streaming database [↑](#timeline)
 
 - **When:** About Aug–Sep 2021; write-up May 23, 2022
@@ -463,6 +492,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [RisingWave blog](https://risingwave.com/blog/building-a-cloud-database-from-scratch-why-we-moved-from-c-to-rust/) — ⭐ *Must-read: throwing away seven months of C++, with the downsides of Rust listed too.*
 
 <a id="shopify-yjit"></a>
+
 ### Shopify: YJIT Ruby compiler [↑](#timeline)
 
 - **When:** May 11, 2022
@@ -476,6 +506,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md): the reasons for leaving C, quoted.
 
 <a id="podman-netavark"></a>
+
 ### Red Hat: Podman network stack [↑](#timeline)
 
 - **When:** Mar 17, 2022
@@ -488,6 +519,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Red Hat blog](https://www.redhat.com/en/blog/podman-new-network-stack)
 
 <a id="parcel-css"></a>
+
 ### Parcel: Parcel CSS (Lightning CSS) [↑](#timeline)
 
 - **When:** Jan 12, 2022; default in Parcel 2.4.0 (Mar 22, 2022)
@@ -499,6 +531,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Parcel CSS announcement](https://parceljs.org/blog/parcel-css/) and [Parcel 2.4.0](https://parceljs.org/blog/v2-4-0/)
 
 <a id="amazon-prime-video"></a>
+
 ### Amazon: Prime Video TV app [↑](#timeline)
 
 - **When:** Jan 27, 2022 (engine); UI rewrite presented at QCon SF 2024
@@ -511,6 +544,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Amazon Science](https://www.amazon.science/blog/how-prime-video-updates-its-app-for-more-than-8-000-device-types) and [QCon talk on InfoQ](https://www.infoq.com/presentations/prime-video-rust) — ⭐ *Must-read: why the engine rewrite alone did not fix input latency.*
 
 <a id="facebook-relay-compiler"></a>
+
 ### Meta: Relay compiler [↑](#timeline)
 
 - **When:** Early 2020 – end of 2020 (internal); Dec 8, 2021 (open-source preview)
@@ -522,6 +556,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Relay blog](https://relay.dev/blog/2021/12/08/introducing-the-new-relay-compiler/) and [v13 release](https://github.com/facebook/relay/releases/tag/v13.0.0)
 
 <a id="asciinema-player"></a>
+
 ### asciinema: web player [↑](#timeline)
 
 - **When:** Nov 22, 2021 (beta at the time)
@@ -534,6 +569,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md): the project's history from Python to Go, back to Python, then Rust.
 
 <a id="wayfair-tremor"></a>
+
 ### Wayfair: Tremor event processing [↑](#timeline)
 
 - **When:** Nov 1, 2021 (retrospective)
@@ -545,6 +581,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Tremor blog](https://tremor.rs/blog/2021/11/01/wayfair-case-studies)
 
 <a id="vercel-nextjs-12"></a>
+
 ### Vercel: Next.js 12 compiler [↑](#timeline)
 
 - **When:** Oct 26, 2021
@@ -556,6 +593,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Next.js blog](https://nextjs.org/blog/next-12). The later step is [Turbopack](2026-11-28-big-rust-rewrites.md#vercel-nextjs-16--turbopack).
 
 <a id="pyca-cryptography"></a>
+
 ### PyCA: cryptography library [↑](#timeline)
 
 - **When:** Sep 29, 2021 (35.0.0); status update Jan 2026
@@ -568,6 +606,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [35.0.0 release](https://mail.python.org/pipermail/cryptography-dev/2021-September/001067.html) and [The State of OpenSSL](https://cryptography.io/en/latest/statements/state-of-openssl)
 
 <a id="rome-tools"></a>
+
 ### Rome: JS toolchain (now Biome) [↑](#timeline)
 
 - **When:** Sep 21, 2021
@@ -579,6 +618,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Rome blog, archived copy](https://tools-8rn.pages.dev/blog/2021/09/21/rome-will-be-rewritten-in-rust) (the original site is gone)
 
 <a id="1password-8"></a>
+
 ### 1Password: 1Password 8 core [↑](#timeline)
 
 - **When:** Apr 2020 – Aug 12, 2021 (write-up)
@@ -591,6 +631,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [1Password blog](https://1password.com/blog/1password-8-the-story-so-far)
 
 <a id="parcel-2-compiler"></a>
+
 ### Parcel: Parcel 2 JS compiler [↑](#timeline)
 
 - **When:** May 18, 2021 (beta 3)
@@ -602,6 +643,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Parcel blog](https://parceljs.org/blog/beta3/)
 
 <a id="kraken-core-backend"></a>
+
 ### Kraken: core backend [↑](#timeline)
 
 - **When:** Mid-2018 – Feb 19, 2021 (write-up)
@@ -614,6 +656,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Kraken blog](https://blog.kraken.com/product/engineering/oxidizing-kraken-improving-kraken-infrastructure-using-rust)
 
 <a id="gnome-librsvg"></a>
+
 ### GNOME: librsvg [↑](#timeline)
 
 - **When:** Feb 3, 2021 (2.51.0)
@@ -625,6 +668,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [librsvg 2.51.0 release note](https://lists.gnome.org/archives/ftp-release-list/2021-February/msg00006.html)
 
 <a id="influxdb-3"></a>
+
 ### InfluxData: InfluxDB 3 (IOx) [↑](#timeline)
 
 - **When:** Nov 10, 2020 (announced); Mar 2025 (InfluxDB 3 Core beta)
@@ -636,6 +680,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [InfluxData announcement](https://www.influxdata.com/blog/announcing-influxdb-iox), [founders on the rewrite](https://www.influxdata.com/blog/meet-founders-who-rewrote-in-rust/) and [The New Stack](https://thenewstack.io/influxdb-v3-why-rust-beat-go-for-time-series-database/)
 
 <a id="kata-containers-agent"></a>
+
 ### Kata Containers: guest agent [↑](#timeline)
 
 - **When:** Oct 19, 2020 (2.0)
@@ -647,6 +692,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Kata 2.0](https://katacontainers.io/blog/kata-containers-version-2-0-ships-with-rust-agent-for-improved-security-performance-with-10x-footprint-reduction/) and [Kata 4.0](https://katacontainers.io/blog/kata-containers-4-0-0-release-overview/)
 
 <a id="mozilla-sync-server"></a>
+
 ### Mozilla: Firefox Sync server [↑](#timeline)
 
 - **When:** Sep 15, 2020
@@ -659,6 +705,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Mozilla Services blog](https://blog.mozilla.org/services/2020/09/15/the-future-of-sync/)
 
 <a id="bearer-log-ingestion"></a>
+
 ### Bearer (now Cycode): log ingestion [↑](#timeline)
 
 - **When:** Jun 16, 2020
@@ -671,6 +718,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Source:** [Bearer/Cycode blog](https://cycode.com/blog/how-rust-lets-us-monitor-30k-api-calls-min/)
 
 <a id="dropbox-sync-engine"></a>
+
 ### Dropbox: sync engine (Nucleus) [↑](#timeline)
 
 - **When:** Mar 9, 2020
@@ -684,6 +732,7 @@ One snapshot per rewrite, in table order. Figures are as reported by each compan
 - **Earlier post:** [The State of "Let's Rewrite It in Rust"](../2025/2025-06-10-rewrite-in-rust.md).
 
 <a id="discord-read-states"></a>
+
 ### Discord: Read States service [↑](#timeline)
 
 - **When:** May 2019 (first port) – Feb 4, 2020 (write-up)
