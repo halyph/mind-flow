@@ -1,6 +1,8 @@
 # Rust Rewrites: The Early Years (2016–2024)
 <!-- tags: rust, snapshot -->
 
+![thumbnail](2026-12-24-early-rust-rewrites/pic0.jpg)
+
 Public Rust rewrites from 2016 to 2024, newest first. A prequel to [Rust Rewrites: Public Migrations (2025–2026)](2026-11-28-big-rust-rewrites.md), which starts in February 2025.
 
 **Scope:** same as the main post: rewrites, ports, or swaps to an existing Rust project, announced by the team itself. Mostly big companies and major toolchains, plus a few widely cited smaller projects. 2016–2019 is a short selection, not a full search.
