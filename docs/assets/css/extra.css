@@ -171,3 +171,12 @@
   display: block;
   border-radius: 12px;  /* Rounded corners - change to 0px (square) or 50% (circle) */
 }
+
+/* The links app on the Links page */
+.md-typeset iframe.links {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 10rem);
+  min-height: 30rem;
+  border: 0;
+}
