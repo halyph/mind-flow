@@ -177,28 +177,3 @@
   min-height: 30rem;
   border: 0;
 }
-
-/* Quotes on the About page */
-.md-typeset .quotes ul {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
-}
-
-.md-typeset .quotes ul li {
-  margin: 0 0 1.3rem;
-  padding: 0.1rem 0 0.1rem 0.9rem;
-  border-left: 0.15rem solid var(--md-primary-fg-color);
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-[data-md-color-scheme='slate'] .md-typeset .quotes ul li {
-  border-left-color: var(--md-accent-fg-color);
-}
-
-.md-typeset .quotes small {
-  color: var(--md-default-fg-color--light);
-  font-size: 0.65rem;
-  opacity: 1;
-}
