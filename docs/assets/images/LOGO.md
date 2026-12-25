@@ -2,7 +2,7 @@
 
 ## Files
 
-In `docs/assets/images/`:
+In this folder:
 
 | File | Use |
 | --- | --- |

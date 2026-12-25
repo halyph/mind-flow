@@ -68,7 +68,7 @@
 
 /* GitHub-style Tables end */
 
-/* Show the site name in the header as the logo lettering, see LOGO.md */
+/* Show the site name in the header as the logo lettering, see ../images/LOGO.md */
 .md-header__title .md-header__topic .md-ellipsis {
   font-size: 0;
 }

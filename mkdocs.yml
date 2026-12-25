@@ -110,5 +110,9 @@ plugins:
         - bookshelf.md
         - links.md
 
+# Notes for the repo, not published on the site
+exclude_docs: |
+  /assets/images/LOGO.md
+
 hooks:
   - scripts/hooks.py
