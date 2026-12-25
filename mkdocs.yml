@@ -18,8 +18,8 @@ theme:
   include_sidebar: false
 
   font:
-    text: Rubik
-    code: Rubik Mono
+    text: Google Sans
+    code: Google Sans Code
 
   # See https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/#color-palette
   palette:
