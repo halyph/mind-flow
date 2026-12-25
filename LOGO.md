@@ -17,10 +17,11 @@ In `docs/assets/images/`:
 | Word | Font | Notes |
 | --- | --- | --- |
 | mind | [Comfortaa](https://fonts.google.com/specimen/Comfortaa), Bold 700 | Lowercase. Free, SIL Open Font License 1.1 |
-| FLOW | No font, hand-drawn shapes | Capitals only. Traced from the original logo |
+| FLOW | [SignPainter HouseScript](https://www.typewolf.com/sign-painter), House Industries | Capitals only. Commercial font, installed on macOS |
 
-The font of the original FLOW is unknown. No Google font matches it.
-The closest free one is [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script).
+In the SVG files FLOW is drawn as shapes, traced from the original logo.
+Don't add the SignPainter font file to the site: it needs a [web licence](https://houseindustries.com/faq).
+A close free font is [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script).
 
 So use `wordmark.svg` for the title. It needs no web font.
 
