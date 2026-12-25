@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="mindFLOW">
+<title>mindFLOW</title>
+<clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath>
+<g clip-path="url(#c)">
+<path fill="#fae231" d="M0 0h64v64H0z"/>
+<path fill="none" stroke="#00a1ff" stroke-width="6.46" d="M42 32V38.5a5.7 5.7 0 0 0 11.4 0C53.4 34 58 32 68 32"/>
+<path transform="translate(8 19) scale(1.7) translate(-14.1 -73)" d="M14.1 73.5H17.6V75.6C18.6 74 20.2 73 22.2 73C24.2 73 25.7 73.9 26.4 75.5C27.4 73.9 29.1 73 31 73C34.2 73 36 75 36 78.4V81.4H32.2V79.3C32.2 77.1 31.3 76 29.6 76C27.9 76 26.9 77.3 26.9 79.5V88.6H23.2V79.3C23.2 77.1 22.3 76 20.6 76C18.9 76 17.9 77.3 17.9 79.5V88.6H14.1Z"/>
+</g>
+</svg>
