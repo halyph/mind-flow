@@ -68,23 +68,20 @@
 
 /* GitHub-style Tables end */
 
-/* Italicize "FLOW" in site name header */
+/* Show the site name in the header as the logo lettering, see LOGO.md */
 .md-header__title .md-header__topic .md-ellipsis {
   font-size: 0;
 }
 
 .md-header__title .md-header__topic .md-ellipsis::before {
-  content: "mind";
-  font-size: 1rem;
-  font-style: normal;
-  font-weight: 400;
-}
-
-.md-header__title .md-header__topic .md-ellipsis::after {
-  content: "FLOW";
-  font-size: 1rem;
-  font-style: italic;
-  font-weight: 400;
+  content: "";
+  display: inline-block;
+  height: 1.2rem;
+  aspect-ratio: 135 / 24;
+  vertical-align: middle;
+  background: currentColor;
+  -webkit-mask: url("../images/wordmark.svg") center / contain no-repeat;
+  mask: url("../images/wordmark.svg") center / contain no-repeat;
 }
 
 /* Darker blog titles */
