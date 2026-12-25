@@ -108,6 +108,7 @@ plugins:
         - blog/**/*
         - about.md
         - bookshelf.md
+        - links.md
 
 hooks:
   - scripts/hooks.py
