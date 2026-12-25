@@ -14,7 +14,7 @@ copyright: © 2009 Orest Ivasiv
 theme:
   name: material
   favicon: assets/images/favicon.ico
-  logo: assets/images/logo.png
+  logo: assets/images/logo-small.svg
   include_sidebar: false
 
   font:
@@ -109,6 +109,10 @@ plugins:
         - about.md
         - bookshelf.md
         - links.md
+
+# Notes for the repo, not published on the site
+exclude_docs: |
+  /assets/images/LOGO.md
 
 hooks:
   - scripts/hooks.py

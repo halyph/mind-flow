@@ -15,7 +15,7 @@ from collections import defaultdict
 
 README_HEADER = """# mind<i>FLOW</i>
 
-<img src="docs/assets/images/logo.png" align="right"/>
+<img src="docs/assets/images/logo.svg" width="154" align="right"/>
 
 [`linkedin`](https://www.linkedin.com/in/halyph/) · [`bookshelf`](docs/bookshelf.md) · [`tags`](docs/tags/index.md)               ⟨ [`rss`](https://halyph.github.io/feed.xml) ✧ [`atom`](https://halyph.github.io/feed.atom) ⟩
 
@@ -32,7 +32,7 @@ hide:
 
 # Blog Posts
 
-<div class="note inline end"> <p><img alt="assets/logo.png" src="../assets/images/logo.png"></p> </div>
+<div class="note inline end"> <p><img alt="mindFLOW" src="../assets/images/logo.svg" width="154"></p> </div>
 """
 
 #-----------------------------------------------------------------------------------------

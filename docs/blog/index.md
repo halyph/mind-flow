@@ -7,7 +7,7 @@ hide:
 
 # Blog Posts
 
-<div class="note inline end"> <p><img alt="assets/logo.png" src="../assets/images/logo.png"></p> </div>
+<div class="note inline end"> <p><img alt="mindFLOW" src="../assets/images/logo.svg" width="154"></p> </div>
 
 ## 2026 · 19
 

@@ -1,6 +1,6 @@
 # mind<i>FLOW</i>
 
-<img src="docs/assets/images/logo.png" align="right"/>
+<img src="docs/assets/images/logo.svg" width="154" align="right"/>
 
 [`linkedin`](https://www.linkedin.com/in/halyph/) · [`bookshelf`](docs/bookshelf.md) · [`tags`](docs/tags/index.md)               ⟨ [`rss`](https://halyph.github.io/feed.xml) ✧ [`atom`](https://halyph.github.io/feed.atom) ⟩
 
