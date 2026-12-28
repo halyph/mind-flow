@@ -193,8 +193,7 @@
 }
 
 .md-typeset a.project strong,
-.md-typeset a.project span span,
-.md-typeset a.project small {
+.md-typeset a.project span span {
   display: block;
 }
 
@@ -204,8 +203,4 @@
 
 .md-typeset a.project:hover strong {
   color: var(--md-accent-fg-color);
-}
-
-.md-typeset a.project small {
-  color: var(--md-default-fg-color--light);
 }
