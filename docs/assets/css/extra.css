@@ -177,3 +177,30 @@
   min-height: 30rem;
   border: 0;
 }
+
+/* A project with its logo on the Projects page */
+.md-typeset a.project {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 32rem;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset a.project > img {
+  flex: none;
+  width: 4rem;
+}
+
+.md-typeset a.project strong,
+.md-typeset a.project span span {
+  display: block;
+}
+
+.md-typeset a.project strong {
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset a.project:hover strong {
+  color: var(--md-accent-fg-color);
+}

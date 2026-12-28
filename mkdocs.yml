@@ -109,6 +109,7 @@ plugins:
         - about.md
         - bookshelf.md
         - links.md
+        - projects.md
 
 # Notes for the repo, not published on the site
 exclude_docs: |
