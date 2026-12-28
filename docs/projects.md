@@ -7,7 +7,7 @@ hide:
 # Projects
 
 <a class="project" href="https://halyph.github.io/german-words-in-ukrainian/">
-  <img src="../assets/images/projects/german-words.svg" alt="">
+  <img src="https://halyph.github.io/german-words-in-ukrainian/icon.svg" alt="">
   <span>
     <strong>German words in Ukrainian</strong>
     <span>Dach became дах, Kneipe became кнайпа. More than 1000 Ukrainian words said to come from German, with meanings and sources.</span>
