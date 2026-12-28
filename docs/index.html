@@ -33,6 +33,29 @@
       transform: scaleX(1.15) !important;
       display: inline-block !important;
     }
+
+    .about .project {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4rem;
+      margin-top: 2rem;
+      padding: 1.2rem 2rem 1.2rem 1.2rem;
+      border: 1px solid #8884;
+      border-radius: 12px;
+      color: inherit;
+      text-align: left;
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+
+    .about .project:hover {
+      border-color: #42a5f5;
+      text-decoration: none;
+    }
+
+    .about .project img {
+      width: 5rem;
+    }
   </style>
 </head>
 
@@ -52,15 +75,23 @@
         <ul class="navigation-list">
 
           <li class="navigation-item">
-            <a class="navigation-link" href="/about/">About</a>
-          </li>
-
-          <li class="navigation-item">
             <a class="navigation-link" href="/blog/">Blog</a>
           </li>
 
           <li class="navigation-item">
             <a class="navigation-link" href="/bookshelf/">Bookshelf</a>
+          </li>
+
+          <li class="navigation-item">
+            <a class="navigation-link" href="/links/">Links</a>
+          </li>
+
+          <li class="navigation-item">
+            <a class="navigation-link" href="/projects/">Projects</a>
+          </li>
+
+          <li class="navigation-item">
+            <a class="navigation-link" href="/about/">About</a>
           </li>
 
         </ul>
@@ -95,6 +126,11 @@
             </li>
 
           </ul>
+
+          <a class="project" href="/german-words-in-ukrainian/">
+            <img src="/assets/images/projects/german-words.svg" alt="">
+            <span><strong>German words in Ukrainian</strong><br>Dach → дах, and 1000 more</span>
+          </a>
         </div>
       </section>
     </div>
